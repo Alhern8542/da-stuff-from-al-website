@@ -12,7 +12,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Grind Free" />
-    <title data-i18n="the_grind_app_title">The Grind App — Espresso Dial-In Log</title>
+    <title data-i18n="the_grind_app_title">Grind Free</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
@@ -94,14 +94,19 @@
         position: sticky; top: 0; z-index: 20;
         background: var(--bg);
         padding: 12px 0 10px;
-        display: flex; gap: 8px; flex-wrap: wrap;
+        display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
       }
       nav.tabs button {
         appearance: none; border: 1px solid var(--line); background: var(--surface);
         color: var(--ink); font: inherit; font-weight: 600; font-size: 15px;
-        padding: 8px 16px; border-radius: 999px; cursor: pointer; min-height: 40px;
+        padding: 8px 10px; border-radius: 999px; cursor: pointer; min-height: 40px; text-align: center;
       }
+      nav.tabs button:last-child { grid-column: 1 / -1; }
       nav.tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .timer-card { background: var(--surface-2); border-radius: 10px; padding: 14px; margin: 4px 0 16px; }
+      .timer-card h3 { margin: 0 0 2px; }
+      .timer-display { font-size: 56px; font-weight: 800; line-height: 1.1; margin: 6px 0 10px; font-variant-numeric: tabular-nums; }
+      .timer-display .timer-unit { font-size: 20px; font-weight: 700; color: var(--muted); }
       @media (prefers-color-scheme: dark) { nav.tabs button[aria-selected="true"] { color: #1d1208; } }
 
       section.panel { display: none; }
@@ -354,6 +359,11 @@
           <div class="card">
             <h2 data-i18n="log_a_shot">Log a shot</h2>
             <p class="sub" data-i18n="weigh_in_weigh_out_time_it_the_ratio_and">Weigh in, weigh out, time it. The ratio and a first verdict fill in as you type.</p>
+            <div class="timer-card">
+              <h3 data-i18n="shot_timer">Shot timer</h3>
+              <div class="timer-display"><span>0.0</span><span class="timer-unit"> s</span></div>
+              <p class="sub" data-i18n="live_shot_timer_paid_teaser">Live shot timer is part of the paid version.</p>
+            </div>
             <form id="shotForm" novalidate>
               <div class="field">
                 <label class="f" for="fBean" data-i18n="bean">Bean</label>
@@ -590,14 +600,17 @@
           <h2 data-i18n="setup_home_screen">Setup</h2>
         </div>
         <div class="card">
-          <h3 data-i18n="put_it_on_your_home_screen">Put it on your home screen</h3>
-          <p class="sub" data-i18n="two_ways_to_put_it_on_your_home_screen">How to put it on your home screen:</p>
+          <h3 data-i18n="put_it_on_your_home_screen">Install it like an app</h3>
+          <p class="sub" data-i18n="two_ways_to_put_it_on_your_home_screen">Tap Install when your browser offers it — it opens like an app, not a browser tab:</p>
           <ul class="plain">
-            <li><b data-i18n="second_method_chrome_android">Chrome (Android)</b><span data-i18n="open_grind_tap_to_bookmark_it_then_long_">Open Grind, tap ⋮ → Add to Home screen</span></li>
-            <li><b>Samsung Internet</b><span data-i18n="open_grind_tap_the_menu_add_page_to_home">Open Grind, tap the menu → Add page to → Home screen</span></li>
-            <li><b data-i18n="iphone_safari">iPhone (Safari)</b><span data-i18n="open_grind_in_safari_tap_share_add_to_">Open Grind in Safari, tap Share → Add to Home Screen</span></li>
+            <li><b data-i18n="second_method_chrome_android">Chrome (Android)</b><span data-i18n="open_grind_tap_to_bookmark_it_then_long_">Open Grind, tap ⋮ → Install app. If it asks, choose Install, not Create shortcut.</span></li>
+            <li><b>Samsung Internet</b><span data-i18n="open_grind_tap_the_menu_add_page_to_home">Open Grind, tap the + icon in the address bar if it shows. Otherwise tap the menu → Add page to → Home screen.</span></li>
+            <li><b>Firefox (Android)</b><span data-i18n="firefox_android_install">Open Grind, tap ⋮ → Install, then confirm with Add.</span></li>
+            <li><b>Edge (Android)</b><span data-i18n="edge_android_install">Open Grind, tap ⋮ → Add to phone → Install.</span></li>
+            <li><b data-i18n="iphone_safari">iPhone (Safari)</b><span data-i18n="open_grind_in_safari_tap_share_add_to_">Open Grind in Safari, tap Share → Add to Home Screen, then Add. Leave Open as Web App on.</span></li>
+            <li><b>Desktop (Chrome/Edge)</b><span data-i18n="desktop_install">Tap the install icon at the right of the address bar, or use the menu → Install page as app (Chrome) / Install this site as an app (Edge).</span></li>
           </ul>
-          <p class="sub" data-i18n="your_shots_stay_saved_on_this_device_eit">Your shots stay saved on this device either way — the shortcut just opens the same web address.</p>
+          <p class="sub" data-i18n="your_shots_stay_saved_on_this_device_eit">Your shots stay saved on this device either way.</p>
         </div>
 
         <div class="section-head">
@@ -1412,12 +1425,12 @@ var STRINGS = {
   "es": "Una variable por tiro, o no aprendes nada"
  },
  "open_grind_tap_the_menu_add_page_to_home": {
-  "en": "Open Grind, tap the menu → Add page to → Home screen",
-  "es": "Abre Grind, toca el menú → Añadir página a → Pantalla de inicio"
+  "en": "Open Grind, tap the + icon in the address bar if it shows. Otherwise tap the menu → Add page to → Home screen.",
+  "es": "Abre Grind, toca el icono + en la barra de direcciones si aparece. Si no, toca el menú → Añadir página a → Pantalla de inicio."
  },
  "open_grind_tap_to_bookmark_it_then_long_": {
-  "en": "Open Grind, tap ⋮ → Add to Home screen",
-  "es": "Abre Grind, toca ⋮ → Añadir a pantalla de inicio"
+  "en": "Open Grind, tap ⋮ → Install app. If it asks, choose Install, not Create shortcut.",
+  "es": "Abre Grind, toca ⋮ → Instalar app. Si te pregunta, elige Instalar, no Crear acceso directo."
  },
  "open_the_shortcuts_app_and_tap": {
   "en": "Open the Shortcuts app and tap +",
@@ -1472,8 +1485,8 @@ var STRINGS = {
   "es": "Purga antes y después de vaporizar; limpia la leche de inmediato: se pega con el calor"
  },
  "put_it_on_your_home_screen": {
-  "en": "Put it on your home screen",
-  "es": "Ponlo en tu pantalla de inicio"
+  "en": "Install it like an app",
+  "es": "Instálala como una app"
  },
  "put_on_the_grinder": {
   "en": "\">Put on the grinder</button>",
@@ -1752,8 +1765,8 @@ var STRINGS = {
   "es": "Los clásicos"
  },
  "the_grind_app_title": {
-  "en": "The Grind App — Espresso Dial-In Log",
-  "es": "The Grind App — Registro de Espresso"
+  "en": "Grind Free",
+  "es": "Grind Free"
  },
  "the_word_that_keeps_showing_up_in_your_n": {
   "en": ". The word that keeps showing up in your notes is <strong>",
@@ -1796,8 +1809,8 @@ var STRINGS = {
   "es": "Solución de problemas"
  },
  "two_ways_to_put_it_on_your_home_screen": {
-  "en": "How to put it on your home screen:",
-  "es": "Cómo ponerlo en tu pantalla de inicio:"
+  "en": "Tap Install when your browser offers it — it opens like an app, not a browser tab:",
+  "es": "Toca Instalar cuando tu navegador lo ofrezca — se abre como una app, no como una pestaña del navegador:"
  },
  "under_extracted": {
   "en": "<span class=\"badge warn\">Under-extracted</span>",
@@ -1900,8 +1913,28 @@ var STRINGS = {
   "es": "<p class=\"last-shot\" style=\"margin-top:6px\">Tu nota para la próxima: <strong>"
  },
  "your_shots_stay_saved_on_this_device_eit": {
-  "en": "The shortcut just opens the same web address.",
-  "es": "El acceso directo solo abre la misma dirección web."
+  "en": "Your shots stay saved on this device either way.",
+  "es": "Tus tiros quedan guardados en este dispositivo de cualquier forma."
+ },
+ "firefox_android_install": {
+  "en": "Open Grind, tap ⋮ → Install, then confirm with Add.",
+  "es": "Abre Grind, toca ⋮ → Instalar y luego confirma con Añadir."
+ },
+ "edge_android_install": {
+  "en": "Open Grind, tap ⋮ → Add to phone → Install.",
+  "es": "Abre Grind, toca ⋮ → Añadir al teléfono → Instalar."
+ },
+ "desktop_install": {
+  "en": "Tap the install icon at the right of the address bar, or use the menu → Install page as app (Chrome) / Install this site as an app (Edge).",
+  "es": "Toca el icono de instalación a la derecha de la barra de direcciones, o usa el menú → Instalar página como app (Chrome) / Instalar este sitio como app (Edge)."
+ },
+ "shot_timer": {
+  "en": "Shot timer",
+  "es": "Temporizador"
+ },
+ "live_shot_timer_paid_teaser": {
+  "en": "Live shot timer is part of the paid version.",
+  "es": "El temporizador en vivo es parte de la versión de pago."
  },
  "your_taste_profile": {
   "en": "Your taste profile",
@@ -1916,8 +1949,8 @@ var STRINGS = {
   "es": "iPhone (Safari)"
  },
  "open_grind_in_safari_tap_share_add_to_": {
-  "en": "Open Grind in Safari, tap Share → Add to Home Screen",
-  "es": "Abre Grind en Safari, toca Compartir → Añadir a pantalla de inicio"
+  "en": "Open Grind in Safari, tap Share → Add to Home Screen, then Add. Leave Open as Web App on.",
+  "es": "Abre Grind en Safari, toca Compartir → Añadir a pantalla de inicio y luego Añadir. Deja activado Abrir como app web."
  }
 };
 function i18n(key) { var s = STRINGS[key]; if (!s) return key; var v = s[lang]; return v == null ? s.en : v; }

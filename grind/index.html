@@ -109,15 +109,12 @@
       #gate { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; background: var(--bg); padding: 20px; }
       #gate[hidden] { display: none; }
       #gate .gate-card { max-width: 420px; width: 100%; text-align: center; }
-      #gate .word { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: clamp(56px, 16vw, 96px); line-height: 1; color: var(--ink); margin: 0 0 8px; }
+      #gate .word { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: clamp(64px, 18vw, 108px); line-height: 1; color: var(--ink); margin: 0 0 8px; }
       #gate .word .dot { color: var(--accent); }
       #gate h2 { margin: 0 0 8px; }
       #gate .gate-key { display: flex; gap: 8px; margin: 16px 0 8px; }
       #gate .gate-key input { flex: 1; min-width: 0; font-size: 17px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-transform: uppercase; }
       #gate .gate-error { color: var(--accent); font-weight: 700; min-height: 1.4em; margin: 8px 0 0; }
-      #gate .gate-lang { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; }
-      #gate .gate-lang button { font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
-      #gate .gate-lang button.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
       body.gated .wrap { display: none; }
       .top-controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 14px; flex-wrap: wrap; }
       .lang-toggle, .theme-toggle { display: flex; gap: 6px; }
@@ -434,10 +431,6 @@
     <div id="splash" role="presentation" aria-hidden="true"><div class="word">Grind<span class="dot">.</span></div></div>
     <div id="gate" hidden>
       <div class="gate-card">
-        <div class="gate-lang" role="group" aria-label="Language / Idioma">
-          <button type="button" data-gate-lang-btn="en" aria-pressed="true">EN</button>
-          <button type="button" data-gate-lang-btn="es" aria-pressed="false">ES</button>
-        </div>
         <p class="word">Grind<span class="dot">.</span></p>
         <h2 data-i18n="unlock_grind">Unlock Grind</h2>
         <p class="sub" data-i18n="enter_the_license_key_from_your_gumro">Enter the license key from your Gumroad purchase.</p>
@@ -3973,10 +3966,6 @@ function gateSubmit() {
   if (!gateIsHosted()) return;
   var btn = document.getElementById("gateUnlockBtn");
   var input = document.getElementById("gateKey");
-  var gateLangBtns = document.querySelectorAll("[data-gate-lang-btn]");
-  function gateSyncLang() { gateLangBtns.forEach(function (b) { var on = b.getAttribute("data-gate-lang-btn") === lang; b.setAttribute("aria-pressed", on ? "true" : "false"); b.classList.toggle("active", on); }); }
-  gateLangBtns.forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-gate-lang-btn")); gateSyncLang(); }); });
-  gateSyncLang();
   if (btn) btn.addEventListener("click", gateSubmit);
   if (input) input.addEventListener("keydown", function (ev) { if (ev.key === "Enter") gateSubmit(); });
   var stored = gateStored();

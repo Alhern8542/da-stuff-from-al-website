@@ -314,10 +314,10 @@
         table.fix td.sym { font-weight: 800; font-size: 16px; padding-top: 2px; }
       }
 
-      ul.dots { list-style: disc; margin: 0; padding-left: 20px; }
-      ul.dots li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; }
-      ul.dots li:first-child { border-top: 0; }
-      ul.dots li b { display: block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 1px; }
+      ul.plain { list-style: none; margin: 0; padding: 0; }
+      ul.plain li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; }
+      ul.plain li:first-child { border-top: 0; }
+      ul.plain li b { display: block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 1px; }
 
       .wish-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
       .wish-item:first-of-type { border-top: 0; }
@@ -494,7 +494,7 @@
             <div class="card">
               <h3 data-i18n="the_1_2_starting_point">The 1:2 starting point</h3>
               <p class="sub" style="margin-bottom:10px" data-i18n="new_bean_start_here_then_adjust_by_taste">New bean? Start here, then adjust by taste — not the other way around.</p>
-              <ul class="dots">
+              <ul class="plain">
                 <li><b data-i18n="dose">Dose</b><span data-i18n="18g_in_the_basket_level_and_tamped_evenl">18g in the basket, level and tamped evenly</span></li>
                 <li><b data-i18n="yield">Yield</b><span data-i18n="36g_out_a_1_2_ratio">36g out — a 1:2 ratio</span></li>
                 <li><b data-i18n="time">Time</b><span data-i18n="25_30_seconds_from_pump_on">25–30 seconds from pump on</span></li>
@@ -650,7 +650,7 @@
         <div class="card">
           <h3 data-i18n="put_it_on_your_home_screen">Put it on your home screen</h3>
           <p class="sub" data-i18n="two_ways_to_put_it_on_your_home_screen">How to put it on your home screen:</p>
-          <ul class="dots">
+          <ul class="plain">
             <li><b data-i18n="second_method_chrome_android">Chrome (Android)</b><span data-i18n="open_grind_tap_to_bookmark_it_then_long_">Open Grind, tap ⋮ → Add to Home screen</span></li>
             <li><b>Samsung Internet</b><span data-i18n="open_grind_tap_the_menu_add_page_to_home">Open Grind, tap the menu → Add page to → Home screen</span></li>
             <li><b data-i18n="iphone_safari">iPhone (Safari)</b><span data-i18n="open_grind_in_safari_tap_share_add_to_">Open Grind in Safari, tap Share → Add to Home Screen</span></li>
@@ -691,7 +691,7 @@
         <div class="grid two">
           <div class="card">
             <h3 data-i18n="every_day_you_pull_shots">Every day you pull shots</h3>
-            <ul class="dots">
+            <ul class="plain">
               <li><b data-i18n="after_each_shot">After each shot</b><span data-i18n="knock_out_the_puck_rinse_the_portafilter">Knock out the puck, rinse the portafilter, wipe the basket dry</span></li>
               <li><b data-i18n="group_head">Group head</b><span data-i18n="run_a_few_seconds_of_water_and_wipe_the_">Run a few seconds of water and wipe the shower screen with a cloth</span></li>
               <li><b data-i18n="steam_wand">Steam wand</b><span data-i18n="purge_before_and_after_steaming_wipe_mil">Purge before and after steaming; wipe milk off immediately — it bakes on</span></li>
@@ -700,7 +700,7 @@
           </div>
           <div class="card">
             <h3 data-i18n="weekly_monthly">Weekly &amp; monthly</h3>
-            <ul class="dots">
+            <ul class="plain">
               <li><b data-i18n="weekly">Weekly</b><span data-i18n="backflush_with_espresso_machine_detergen">Backflush with espresso-machine detergent; soak portafilter and baskets, scrub the grinder's chute</span></li>
               <li><b data-i18n="monthly">Monthly</b><span data-i18n="remove_and_scrub_the_shower_screen_brush">Remove and scrub the shower screen; brush out the grinder burrs; wipe the bean hopper</span></li>
               <li><b data-i18n="every_2_3_months">Every 2–3 months</b><span data-i18n="descale_if_your_water_is_hard_or_use_sof">Descale if your water is hard — or use soft water and descale far less often</span></li>
@@ -2296,6 +2296,14 @@ loadState();
 var formState = { taste: "", rating: 0, notes: [] };
 
 function $(id) { return document.getElementById(id); }
+function buzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+function buzzRight() { buzz([20, 50, 20]); }
+function buzzWrong() { buzz(70); }
+document.addEventListener("click", function (e) {
+  var t = e.target && e.target.closest ? e.target.closest("button") : null;
+  if (!t || t.closest("#puzBody")) return;
+  buzz(10);
+});
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -2543,7 +2551,7 @@ function renderAdvisor() {
     (s.taste ? i18n("tasted") + tasteLabel(s.taste).toLowerCase() : "") +
     (s.rating ? ' · <span class="star-show">' + starsStr(s.rating) + "</span>" : "") + "</p>";
   if (s.change) html += i18n("your_note_for_next_time") + esc(s.change) + "</strong></p>";
-  html += "<ul>" + tips.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+  html += '<ul class="plain">' + tips.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
   box.innerHTML = html;
 }
 
@@ -3016,7 +3024,7 @@ function puzSolvedList() { try { return JSON.parse(window.localStorage.getItem(P
 function puzIsSolved(d) { return puzSolvedList().indexOf(puzDateKey(d)) >= 0; }
 function puzMarkSolved(d) { var s = puzSolvedList(); var k = puzDateKey(d); if (s.indexOf(k) < 0) { s.push(k); try { window.localStorage.setItem(PUZ_KEY, JSON.stringify(s)); } catch (e) {} } }
 function puzShuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-function puzFinish(d) { puzMarkSolved(d); var st = $("puzStatus"); if (st) st.textContent = "\u2713 " + i18n("puzzle_solved"); toast(i18n("puzzle_solved")); }
+function puzFinish(d) { puzMarkSolved(d); buzz([20, 50, 20, 50, 40]); var st = $("puzStatus"); if (st) st.textContent = "\u2713 " + i18n("puzzle_solved"); toast(i18n("puzzle_solved")); }
 
 function puzBuildGrid(words) {
   var N = 10, grid = [], r, c, i;
@@ -3070,7 +3078,7 @@ function puzRenderSearch(words) {
   puzState = { kind: "search", start: null, found: {},
     tap: function (r, c) {
       var st = puzState;
-      if (!st.start) { st.start = [r, c]; cells[r + "," + c].classList.add("sel"); return; }
+      if (!st.start) { st.start = [r, c]; cells[r + "," + c].classList.add("sel"); buzz(10); return; }
       var s = st.start; st.start = null;
       cells[s[0] + "," + s[1]].classList.remove("sel");
       if (s[0] === r && s[1] === c) return;
@@ -3084,7 +3092,7 @@ function puzRenderSearch(words) {
       var hit = null;
       st.placed.forEach(function (p) { if (!st.found[p.word] && (p.word === letters || p.word === rev)) hit = p; });
       if (!hit) return;
-      st.found[hit.word] = true; foundCount++;
+      st.found[hit.word] = true; foundCount++; buzzRight();
       hit.cells.forEach(function (k) { cells[k].classList.add("found"); });
       wordEls[hit.word].classList.add("done");
       refreshStatus();
@@ -3111,8 +3119,8 @@ function puzRenderTrivia(set) {
         if (b.disabled) return;
         var btns = box.querySelectorAll(".puz-opt");
         btns.forEach(function (x) { x.disabled = true; });
-        if (oi === q.answer) { b.classList.add("right"); correct++; }
-        else { b.classList.add("wrong"); btns[q.answer].classList.add("right"); }
+        if (oi === q.answer) { b.classList.add("right"); correct++; buzzRight(); }
+        else { b.classList.add("wrong"); btns[q.answer].classList.add("right"); buzzWrong(); }
         answered++;
         status.textContent = i18n("puzzle_score") + ": " + correct + " / " + set.questions.length;
         if (answered === set.questions.length) puzFinish(puzDayDate(puzOffset));
@@ -3143,10 +3151,10 @@ function puzRenderScramble(words) {
     btn.addEventListener("click", function () {
       if (inp.value.trim().toUpperCase() === w) {
         inp.disabled = true; btn.disabled = true; btn.textContent = "\u2713";
-        row.classList.add("right"); done++;
+        row.classList.add("right"); done++; buzzRight();
         status.textContent = done + " / " + words.length + " " + i18n("puzzle_found");
         if (done === words.length) puzFinish(puzDayDate(puzOffset));
-      } else { inp.classList.add("wrong"); setTimeout(function () { inp.classList.remove("wrong"); }, 600); }
+      } else { buzzWrong(); inp.classList.add("wrong"); setTimeout(function () { inp.classList.remove("wrong"); }, 600); }
     });
     row.appendChild(btn);
     body.appendChild(row);
@@ -3170,9 +3178,10 @@ function puzRenderMatch(set) {
     if (selTerm === selDef) {
       termEls[selTerm].classList.add("done"); defEls[selDef].classList.add("done");
       termEls[selTerm].disabled = true; defEls[selDef].disabled = true;
-      done++;
+      done++; buzzRight();
       if (done === set.pairs.length) puzFinish(puzDayDate(puzOffset));
     } else {
+      buzzWrong();
       termEls[selTerm].classList.remove("sel"); defEls[selDef].classList.remove("sel");
     }
     selTerm = null; selDef = null;

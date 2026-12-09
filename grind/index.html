@@ -4,7 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+    <link rel="apple-touch-icon" href="icon-512.png" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#004658" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Grind" />
     <title data-i18n="the_grind_app_espresso_dial_in_log">Grind</title>
     <script>try{var _t=localStorage.getItem("grind-theme");if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -750,7 +757,7 @@
       <section class="panel" id="panel-puzzles" role="tabpanel">
         <div class="section-head">
           <h2 data-i18n="daily_puzzle">Daily puzzle</h2>
-          <p data-i18n="a_new_coffee_puzzle_every_day_four_ki">A new coffee puzzle every day — four kinds that take turns all month. Play it with your coffee.</p>
+          <p data-i18n="a_new_coffee_puzzle_every_day_four_ki">A new puzzle every day — seven kinds that take turns over 60 days. Play it with your coffee.</p>
         </div>
         <div class="card">
           <div class="puz-nav">
@@ -797,8 +804,8 @@ var STRINGS = {
   "es": "Una máquina limpia es la mejora más barata que existe. Los aceites viejos del café se ponen rancios y hacen que cada tiro sepa sucio."
  },
  "a_new_coffee_puzzle_every_day_four_ki": {
-  "en": "A new coffee puzzle every day — four kinds that take turns all month. Play it with your coffee.",
-  "es": "Un rompecabezas de café cada día — cuatro tipos que se turnan todo el mes. Juégalo con tu café."
+  "en": "A new puzzle every day — seven kinds that take turns over 60 days. Play it with your coffee.",
+  "es": "Un rompecabezas nuevo cada día — siete tipos que se turnan durante 60 días. Juégalo con tu café."
  },
  "across_all_beans": {
   "en": "</div><div class=\"n\">across all beans</div></div>",
@@ -1465,7 +1472,7 @@ var STRINGS = {
   "es": "Nueve familias cubren casi todo lo que probarás en un tiro. Empieza por lo general — dulce, frutal, tostado — y luego afina hasta una palabra concreta."
  },
  "no_beans_added_yet_add_the_bag_you_re_wo": {
-  "en": "<div class=\"empty\"><strong>No beans added yet</strong>Add the bag you\\'re working on — name and roast date — and the app tracks freshness and remembers your grinder setting for it.</div>",
+  "en": "<div class=\"empty\"><strong>No beans added yet</strong>Add the bag you're working on — name and roast date — and the app tracks freshness and remembers your grinder setting for it.</div>",
   "es": "<div class=\"empty\"><strong>Aún no agregas granos</strong>Agrega la bolsa que estás usando — nombre y fecha de tueste — y la app sigue su frescura y recuerda el ajuste de tu molino para ese grano.</div>"
  },
  "no_roast_date_add_one_next_bag_so_freshn": {

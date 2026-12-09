@@ -87,7 +87,7 @@
         -webkit-font-smoothing: antialiased;
       }
       /* Splash screen: full Grind. wordmark on cream, fades out on load (tap to skip) */
-      #splash { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: var(--bg); cursor: pointer; animation: splashOut .6s ease 1.5s forwards; }
+      #splash { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: var(--bg); cursor: pointer; animation: splashOut .6s ease 2s forwards; }
       #splash .word { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: clamp(72px, 20vw, 128px); line-height: 1; color: var(--ink); margin: 0; }
       #splash .word .dot { color: var(--accent); }
       #splash.gone { animation: none; opacity: 0; visibility: hidden; }
@@ -2832,7 +2832,7 @@ setLang(lang);
   var splash = document.getElementById("splash");
   if (!splash) return;
   splash.addEventListener("click", function () { splash.classList.add("gone"); });
-  setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 2600);
+  setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 3100);
 })();
 </script>
 </body>

@@ -1,0 +1,2839 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title data-i18n="the_grind_app_espresso_dial_in_log">Grind</title>
+    <script>try{var _t=localStorage.getItem("grind-theme");if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #f6f1ea;
+        --surface: #fffdf8;
+        --surface-2: #efe5d6;
+        --ink: #2a1a10;
+        --muted: #7d6650;
+        --accent: #9a4a1f;
+        --accent-deep: #7c3a16;
+        --accent-soft: #f3e2d2;
+        --line: #e0d2bf;
+        --good: #35704a;
+        --good-bg: #e2efe3;
+        --warn: #a8741a;
+        --warn-bg: #f7ecd2;
+        --bad: #b03a2e;
+        --bad-bg: #f9e3df;
+        --chip: #efe7da;
+        --shadow: 0 1px 2px rgba(60, 35, 15, .06), 0 8px 24px rgba(60, 35, 15, .06);
+        --on-accent: #fff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #17100a;
+          --surface: #241a11;
+          --surface-2: #2f2115;
+          --ink: #f3e8d7;
+          --muted: #b89e83;
+          --accent: #e08d4e;
+          --accent-deep: #eda76a;
+          --accent-soft: #3a2817;
+          --line: #41301f;
+          --good: #7cc491;
+          --good-bg: #1e3325;
+          --warn: #e5b85c;
+          --warn-bg: #3a2f16;
+          --bad: #ef8d7d;
+          --bad-bg: #3d211c;
+          --chip: #332619;
+          --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.3);
+          --on-accent: #1d1208;
+        }
+      }
+      /* Manual theme override (Light / Dark / System): same dark values as above */
+      html[data-theme="dark"] {
+        --bg: #17100a;
+        --surface: #241a11;
+        --surface-2: #2f2115;
+        --ink: #f3e8d7;
+        --muted: #b89e83;
+        --accent: #e08d4e;
+        --accent-deep: #eda76a;
+        --accent-soft: #3a2817;
+        --line: #41301f;
+        --good: #7cc491;
+        --good-bg: #1e3325;
+        --warn: #e5b85c;
+        --warn-bg: #3a2f16;
+        --bad: #ef8d7d;
+        --bad-bg: #3d211c;
+        --chip: #332619;
+        --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.3);
+        --on-accent: #1d1208;
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* Splash screen: full Grind. wordmark on cream, fades out on load (tap to skip) */
+      #splash { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: var(--bg); cursor: pointer; animation: splashOut .6s ease 1.5s forwards; }
+      #splash .word { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: clamp(72px, 20vw, 128px); line-height: 1; color: var(--ink); margin: 0; }
+      #splash .word .dot { color: var(--accent); }
+      #splash.gone { animation: none; opacity: 0; visibility: hidden; }
+      @keyframes splashOut { to { opacity: 0; visibility: hidden; } }
+      .top-controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 14px; flex-wrap: wrap; }
+      .lang-toggle, .theme-toggle { display: flex; gap: 6px; }
+      .lang-toggle button, .theme-toggle button { font-family: "Public Sans", system-ui, sans-serif; font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
+      .lang-toggle button.active, .theme-toggle button.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px 64px; }
+
+      header.hero { padding: 28px 0 8px; text-align: center; }
+      .hero h1 {
+        font-family: "DM Serif Display", Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(48px, 9vw, 76px);
+        line-height: 1.05;
+        margin: 0 0 8px;
+        letter-spacing: .2px;
+      }
+      .hero h1 em { font-style: italic; color: var(--accent); }
+      .hero h1 .dot { color: var(--accent); }
+      .hero p { margin: 0 auto; color: var(--muted); max-width: 56ch; font-size: 17px; }
+      .hero p.slogan { font-family: "DM Serif Display", Georgia, serif; font-style: italic; font-size: 20px; color: var(--ink); }
+      .hero-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; font-size: 14px; color: var(--muted); justify-content: center; }
+      .hero-stats strong { color: var(--ink); font-size: 20px; font-weight: 800; margin-right: 4px; }
+      .save-note { margin: 10px 0 0; font-size: 14px; color: var(--muted); display: flex; align-items: flex-start; gap: 7px; justify-content: center; }
+      .save-note .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--good); flex: none; margin-top: 6px; }
+      .save-note.warn-note .dot { background: var(--warn); }
+
+      nav.tabs {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--bg);
+        padding: 12px 0 10px;
+        display: flex; gap: 8px; flex-wrap: wrap;
+      }
+      nav.tabs button {
+        appearance: none; border: 1px solid var(--line); background: var(--surface);
+        color: var(--ink); font: inherit; font-weight: 600; font-size: 15px;
+        padding: 8px 16px; border-radius: 999px; cursor: pointer; min-height: 40px;
+      }
+      nav.tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+      section.panel { display: none; }
+      section.panel.active { display: block; }
+      .grid { display: grid; gap: 16px; }
+      .grid.two { grid-template-columns: 1fr; }
+      @media (min-width: 760px) { .grid.two { grid-template-columns: 1fr 1fr; } .grid.two.wide-left { grid-template-columns: 1.35fr 1fr; } }
+
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 14px; padding: 20px; box-shadow: var(--shadow);
+      }
+      .card h2, .card h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; margin: 0 0 6px; }
+      .card h2 { font-size: 26px; }
+      .card h3 { font-size: 21px; }
+      .card .sub { color: var(--muted); margin: 0 0 14px; font-size: 15px; }
+      .section-head { margin: 26px 0 12px; }
+      .section-head h2 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 28px; margin: 0 0 4px; }
+      .section-head p { color: var(--muted); margin: 0; }
+
+      label.f { display: block; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+      .field { margin-bottom: 14px; }
+      input[type="text"], input[type="number"], input[type="date"], input[type="datetime-local"], select, textarea {
+        width: 100%; font: inherit; color: var(--ink);
+        background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+        padding: 9px 12px; min-height: 44px;
+      }
+      textarea { min-height: 76px; resize: vertical; }
+      input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+      .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      @media (max-width: 520px) { .row3 { grid-template-columns: 1fr 1fr; } }
+
+      .btn {
+        appearance: none; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent);
+        font: inherit; font-weight: 700; font-size: 15px; padding: 10px 20px; border-radius: 10px;
+        cursor: pointer; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      .btn:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+      .btn.ghost { background: transparent; color: var(--accent); }
+      .btn.ghost:hover { background: var(--accent-soft); }
+      .btn.small { min-height: 38px; padding: 6px 14px; font-size: 14px; }
+      .btn.danger { background: transparent; border-color: var(--bad); color: var(--bad); }
+      .btn.danger:hover { background: var(--bad-bg); }
+      .btn.danger.armed { background: var(--bad); color: #fff; }
+      .btn.block { width: 100%; }
+
+      .seg { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+      .seg button {
+        flex: 1; appearance: none; border: 0; background: var(--bg); color: var(--ink);
+        font: inherit; font-weight: 600; font-size: 15px; padding: 10px 6px; cursor: pointer; min-height: 44px;
+      }
+      .seg button + button { border-left: 1px solid var(--line); }
+      .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+
+      .stars { display: flex; gap: 4px; }
+      .stars button {
+        appearance: none; border: 0; background: transparent; cursor: pointer;
+        font-size: 30px; line-height: 1; padding: 4px; min-width: 40px; min-height: 40px;
+        color: var(--line);
+      }
+      .stars button.on { color: var(--accent); }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        appearance: none; border: 1px solid var(--line); background: var(--chip); color: var(--ink);
+        font: inherit; font-size: 14px; font-weight: 600; padding: 7px 13px; border-radius: 999px;
+        cursor: pointer; min-height: 38px;
+      }
+      .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+      .chip.static { cursor: default; }
+
+      .live-readout {
+        display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; margin: 4px 0 16px;
+      }
+      .readout {
+        flex: 1 1 130px; background: var(--surface-2); border-radius: 10px; padding: 10px 14px;
+      }
+      .readout .k { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+      .readout .v { font-size: 24px; font-weight: 800; line-height: 1.2; }
+      .readout .n { font-size: 13px; color: var(--muted); }
+      .verdict { border-radius: 10px; padding: 12px 14px; font-size: 15px; margin-bottom: 16px; display: none; }
+      .verdict.show { display: block; }
+      .verdict.good { background: var(--good-bg); color: var(--good); }
+      .verdict.warn { background: var(--warn-bg); color: var(--warn); }
+      .verdict.bad { background: var(--bad-bg); color: var(--bad); }
+      .verdict strong { display: block; font-size: 16px; }
+
+      .advisor { border-left: 5px solid var(--accent); }
+      .advisor ul { margin: 8px 0 0; padding-left: 20px; }
+      .advisor li { margin-bottom: 6px; }
+      .advisor .last-shot { font-size: 15px; color: var(--muted); margin: 0; }
+      .advisor .last-shot strong { color: var(--ink); }
+
+      .empty {
+        border: 1.5px dashed var(--line); border-radius: 14px; padding: 28px 20px;
+        text-align: center; color: var(--muted); background: var(--surface);
+      }
+      .empty strong { display: block; color: var(--ink); font-size: 17px; margin-bottom: 4px; }
+
+      .shot-card { padding: 16px 20px; }
+      .shot-top { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; justify-content: space-between; }
+      .shot-bean { font-weight: 800; font-size: 17px; }
+      .shot-when { color: var(--muted); font-size: 14px; }
+      .shot-nums { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 8px 0; font-size: 15px; }
+      .shot-nums b { font-weight: 800; }
+      .shot-meta { color: var(--muted); font-size: 14px; margin: 2px 0; }
+      .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .03em; padding: 2px 9px; border-radius: 999px; vertical-align: middle; }
+      .badge.good { background: var(--good-bg); color: var(--good); }
+      .badge.warn { background: var(--warn-bg); color: var(--warn); }
+      .badge.bad { background: var(--bad-bg); color: var(--bad); }
+      .badge.plain { background: var(--chip); color: var(--muted); }
+      .star-show { color: var(--accent); letter-spacing: 2px; font-size: 15px; }
+      .shot-actions { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+      .stat-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      @media (min-width: 700px) { .stat-tiles { grid-template-columns: repeat(4, 1fr); } }
+      .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
+      .tile .k { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+      .tile .v { font-size: 30px; font-weight: 800; line-height: 1.15; }
+      .tile .n { font-size: 13px; color: var(--muted); }
+
+      .match-row { padding: 12px 0; border-top: 1px solid var(--line); }
+      .match-row:first-of-type { border-top: 0; }
+      .match-top { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; }
+      .match-name { font-weight: 800; font-size: 16px; }
+      .match-score { font-weight: 800; font-size: 20px; color: var(--accent); }
+      .match-bar { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 8px; }
+      .match-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+      .match-meta { font-size: 14px; color: var(--muted); margin-top: 6px; }
+      .profile-line { font-size: 18px; line-height: 1.45; margin: 0 0 16px; }
+      .profile-line strong { color: var(--accent); }
+
+      .chart-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
+      .chart-box h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 20px; margin: 0 0 2px; }
+      .chart-box p { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+      .chart-box svg { width: 100%; height: auto; display: block; }
+      .chart-empty { color: var(--muted); font-size: 15px; padding: 18px 0 8px; text-align: center; }
+
+      .bean-card.current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
+      .bean-name { font-family: "DM Serif Display", Georgia, serif; font-size: 23px; margin: 0; }
+      .bean-sub { color: var(--muted); margin: 2px 0 10px; font-size: 15px; }
+      .fresh { border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 12px; }
+      .fresh.good { background: var(--good-bg); color: var(--good); }
+      .fresh.warn { background: var(--warn-bg); color: var(--warn); }
+      .fresh.bad { background: var(--bad-bg); color: var(--bad); }
+      .grind-row { display: flex; gap: 8px; align-items: end; }
+      .grind-row .field { flex: 1; margin-bottom: 0; }
+
+      .recipe-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+      @media (min-width: 640px) { .recipe-grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 920px) { .recipe-grid { grid-template-columns: 1fr 1fr 1fr 1fr; } }
+      .recipe { padding: 18px; }
+      .recipe h3 { font-size: 22px; margin-bottom: 2px; }
+      .recipe .ratio { color: var(--accent); font-weight: 800; font-size: 14px; letter-spacing: .03em; }
+      .recipe dl { margin: 10px 0 0; font-size: 14px; }
+      .recipe dl div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-top: 1px solid var(--line); }
+      .recipe dt { color: var(--muted); }
+      .recipe dd { margin: 0; font-weight: 700; text-align: right; }
+      .recipe p { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+
+      .wheel-wrap { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: start; }
+      @media (min-width: 760px) { .wheel-wrap { grid-template-columns: 340px 1fr; } }
+      #wheel { width: 100%; height: auto; display: block; }
+      #wheel path { cursor: pointer; stroke: var(--surface); stroke-width: 2; }
+      #wheel path.sel { stroke: var(--ink); stroke-width: 3; }
+      #wheel text { font-family: "Public Sans", sans-serif; font-weight: 700; pointer-events: none; }
+
+      table.fix { width: 100%; border-collapse: collapse; font-size: 15px; }
+      table.fix th, table.fix td { text-align: left; padding: 10px 12px; vertical-align: top; }
+      table.fix thead th { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--line); }
+      table.fix tbody tr + tr td { border-top: 1px solid var(--line); }
+      @media (max-width: 640px) {
+        table.fix thead { display: none; }
+        table.fix, table.fix tbody, table.fix tr, table.fix td { display: block; width: 100%; }
+        table.fix td { padding: 4px 12px; }
+        table.fix tbody tr { padding: 10px 0; border-top: 1px solid var(--line); }
+        table.fix td.sym { font-weight: 800; font-size: 16px; padding-top: 2px; }
+      }
+
+      ul.care { list-style: none; margin: 0; padding: 0; }
+      ul.care li { padding: 9px 0 9px 30px; position: relative; border-top: 1px solid var(--line); font-size: 15px; }
+      ul.care li:first-child { border-top: 0; }
+      ul.care li::before {
+        content: ""; position: absolute; left: 2px; top: 13px; width: 14px; height: 14px;
+        border-radius: 4px; background: var(--accent-soft); border: 1.5px solid var(--accent);
+      }
+      ul.care li b { display: block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 1px; }
+
+      .wish-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+      .wish-item:first-of-type { border-top: 0; }
+      .wish-item .nm { flex: 1; font-weight: 600; }
+      .wish-item .nm span { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+
+      .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .toolbar .spacer { flex: 1; }
+      select.filter { width: auto; min-width: 170px; }
+
+      #toast {
+        position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(80px);
+        background: var(--ink); color: var(--bg); font-weight: 600; font-size: 15px;
+        padding: 12px 20px; border-radius: 999px; box-shadow: var(--shadow);
+        opacity: 0; transition: transform .25s ease, opacity .25s ease; z-index: 50;
+        max-width: calc(100vw - 32px); text-align: center; pointer-events: none;
+      }
+      #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      @media (prefers-reduced-motion: reduce) { #toast { transition: none; } html { scroll-behavior: auto; } }
+
+      footer { margin-top: 40px; color: var(--muted); font-size: 14px; text-align: center; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div id="splash" role="presentation" aria-hidden="true"><div class="word">Grind<span class="dot">.</span></div></div>
+    <div class="wrap">
+      <div class="top-controls">
+        <div class="theme-toggle" role="group" aria-label="Theme / Tema">
+          <button type="button" data-theme-btn="light" data-i18n="theme_light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-btn="dark" data-i18n="theme_dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme-btn="system" data-i18n="theme_system" aria-pressed="true">System</button>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="es" aria-pressed="false">ES</button>
+        </div>
+      </div>
+      <header class="hero">
+        <h1>Grind<span class="dot">.</span></h1>
+        <p class="slogan" data-i18n="how_serious_do_you_take_your_coffee">How serious do you take your coffee?</p>
+        <div class="hero-stats" id="heroStats"></div>
+        <p class="save-note" id="saveNote" role="status"></p>
+      </header>
+
+      <nav data-i18n-aria="app_sections" class="tabs" role="tablist" aria-label="App sections">
+        <button role="tab" aria-selected="true" data-tab="log" data-i18n="log_a_shot">Log a shot</button>
+        <button role="tab" aria-selected="false" data-tab="history" data-i18n="history_trends">History &amp; trends</button>
+        <button role="tab" aria-selected="false" data-tab="profile" data-i18n="taste_profile">Taste profile</button>
+        <button role="tab" aria-selected="false" data-tab="beans" data-i18n="beans_grinder">Beans &amp; grinder</button>
+        <button role="tab" aria-selected="false" data-tab="recipes" data-i18n="recipes">Recipes</button>
+        <button role="tab" aria-selected="false" data-tab="guide" data-i18n="flavor_fixes_care">Flavor, fixes &amp; care</button>
+      </nav>
+
+      <!-- ============ LOG A SHOT ============ -->
+      <section class="panel active" id="panel-log" role="tabpanel">
+        <div class="grid two wide-left">
+          <div class="card">
+            <h2 data-i18n="log_a_shot">Log a shot</h2>
+            <p class="sub" data-i18n="weigh_in_weigh_out_time_it_the_ratio_and">Weigh in, weigh out, time it. The ratio and a first verdict fill in as you type.</p>
+            <form id="shotForm" novalidate>
+              <div class="field">
+                <label class="f" for="fBean" data-i18n="bean">Bean</label>
+                <input data-i18n-ph="e_g_ethiopia_guji_atomic_coffee" type="text" id="fBean" list="beanNames" placeholder="e.g. Ethiopia Guji — Atomic Coffee" autocomplete="off" />
+                <datalist id="beanNames"></datalist>
+              </div>
+              <div class="row3">
+                <div class="field">
+                  <label class="f" for="fDose" data-i18n="dose_in_g">Dose in (g)</label>
+                  <input type="number" id="fDose" inputmode="decimal" step="0.1" min="0" placeholder="18" required />
+                </div>
+                <div class="field">
+                  <label class="f" for="fYield" data-i18n="yield_out_g">Yield out (g)</label>
+                  <input type="number" id="fYield" inputmode="decimal" step="0.1" min="0" placeholder="36" required />
+                </div>
+                <div class="field">
+                  <label class="f" for="fTime" data-i18n="time_sec">Time (sec)</label>
+                  <input type="number" id="fTime" inputmode="decimal" step="1" min="0" placeholder="28" required />
+                </div>
+              </div>
+              <div class="live-readout">
+                <div class="readout"><div class="k" data-i18n="ratio">Ratio</div><div class="v" id="roRatio">—</div><div class="n" data-i18n="target_1_2">target 1 : 2</div></div>
+                <div class="readout"><div class="k" data-i18n="flow">Flow</div><div class="v" id="roFlow">—</div><div class="n" data-i18n="target_25_30_sec">target 25–30 sec</div></div>
+                <div class="readout"><div class="k" data-i18n="yield_pace">Yield pace</div><div class="v" id="roPace">—</div><div class="n" data-i18n="grams_per_second">grams per second</div></div>
+              </div>
+              <div class="verdict" id="liveVerdict" role="status"></div>
+              <div class="row3">
+                <div class="field">
+                  <label class="f" for="fGrind" data-i18n="grind_setting">Grind setting</label>
+                  <input data-i18n-ph="eg_14" type="text" id="fGrind" placeholder="e.g. 14" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label class="f" for="fTemp" data-i18n="water_temp_c">Water temp (°C)</label>
+                  <input type="number" id="fTemp" inputmode="decimal" step="0.5" min="0" placeholder="93" />
+                </div>
+                <div class="field">
+                  <label class="f" for="fPre" data-i18n="pre_infusion_sec">Pre-infusion (sec)</label>
+                  <input type="number" id="fPre" inputmode="decimal" step="1" min="0" placeholder="0" />
+                </div>
+              </div>
+              <div class="field">
+                <label class="f" data-i18n="how_did_it_taste">How did it taste?</label>
+                <div data-i18n-aria="taste_balance" class="seg" id="tasteSeg" role="group" aria-label="Taste balance">
+                  <button type="button" data-taste="sour" aria-pressed="false" data-i18n="taste_sour">Sour</button>
+                  <button type="button" data-taste="balanced" aria-pressed="false" data-i18n="taste_balanced">Balanced</button>
+                  <button type="button" data-taste="bitter" aria-pressed="false" data-i18n="taste_bitter">Bitter</button>
+                </div>
+              </div>
+              <div class="field">
+                <label class="f" data-i18n="rating">Rating</label>
+                <div data-i18n-aria="rate_this_shot_from_1_to_5_stars" class="stars" id="starRow" role="group" aria-label="Rate this shot from 1 to 5 stars"></div>
+              </div>
+              <div class="field">
+                <label class="f" data-i18n="flavor_notes">Flavor notes</label>
+                <div class="chips" id="noteChips"></div>
+              </div>
+              <div class="field">
+                <label class="f" for="fNotes" data-i18n="tasting_notes">Tasting notes</label>
+                <textarea data-i18n-ph="what_did_you_actually_taste_body_sweetne" id="fNotes" placeholder="What did you actually taste? Body, sweetness, aftertaste…"></textarea>
+              </div>
+              <div class="field">
+                <label class="f" for="fChange" data-i18n="change_next_time">Change next time</label>
+                <input data-i18n-ph="e_g_grind_one_step_finer_keep_dose_at_18" type="text" id="fChange" placeholder="e.g. Grind one step finer, keep dose at 18g" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label class="f" for="fWhen" data-i18n="date_time">Date &amp; time</label>
+                <input type="datetime-local" id="fWhen" />
+              </div>
+              <button class="btn block" type="submit" data-i18n="save_this_shot">Save this shot</button>
+            </form>
+          </div>
+
+          <div class="grid">
+            <div class="card advisor">
+              <h3 data-i18n="dial_in_advisor">Dial-in advisor</h3>
+              <div id="advisorBody">
+                <p class="sub" style="margin-bottom:0" data-i18n="log_your_first_shot_and_this_card_reads_">Log your first shot and this card reads it back — what the numbers say, and the one change most likely to fix it.</p>
+              </div>
+            </div>
+            <div class="card">
+              <h3 data-i18n="the_1_2_starting_point">The 1:2 starting point</h3>
+              <p class="sub" style="margin-bottom:10px" data-i18n="new_bean_start_here_then_adjust_by_taste">New bean? Start here, then adjust by taste — not the other way around.</p>
+              <ul class="care">
+                <li><b data-i18n="dose">Dose</b><span data-i18n="18g_in_the_basket_level_and_tamped_evenl">18g in the basket, level and tamped evenly</span></li>
+                <li><b data-i18n="yield">Yield</b><span data-i18n="36g_out_a_1_2_ratio">36g out — a 1:2 ratio</span></li>
+                <li><b data-i18n="time">Time</b><span data-i18n="25_30_seconds_from_pump_on">25–30 seconds from pump on</span></li>
+                <li><b data-i18n="taste_sour_2">Taste sour?</b><span data-i18n="extract_more_finer_grind_or_longer_ratio">Extract more: finer grind or longer ratio</span></li>
+                <li><b data-i18n="taste_bitter_2">Taste bitter?</b><span data-i18n="extract_less_coarser_grind_or_shorter_ra">Extract less: coarser grind or shorter ratio</span></li>
+                <li><b data-i18n="change_one_thing">Change one thing</b><span data-i18n="one_variable_per_shot_or_you_learn_nothi">One variable per shot, or you learn nothing</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HISTORY ============ -->
+      <section class="panel" id="panel-history" role="tabpanel">
+        <div class="section-head">
+          <h2 data-i18n="history_trends">History &amp; trends</h2>
+          <p data-i18n="every_shot_you_ve_logged_and_whether_the">Every shot you've logged, and whether the dial-in is converging.</p>
+        </div>
+        <div class="stat-tiles" id="statTiles"></div>
+        <div class="grid two" style="margin-top:16px">
+          <div class="chart-box">
+            <h3 data-i18n="extraction_time">Extraction time</h3>
+            <p data-i18n="seconds_per_shot_the_shaded_band_is_the_">Seconds per shot. The shaded band is the 25–30s window.</p>
+            <div id="chartTime"></div>
+          </div>
+          <div class="chart-box">
+            <h3 data-i18n="brew_ratio">Brew ratio</h3>
+            <p data-i18n="yield_dose_per_shot_the_shaded_band_is_1">Yield ÷ dose per shot. The shaded band is 1:1.8 – 1:2.2.</p>
+            <div id="chartRatio"></div>
+          </div>
+        </div>
+        <div class="toolbar" style="margin:22px 0 12px">
+          <select data-i18n-aria="filter_shots_by_bean" class="filter" id="beanFilter" aria-label="Filter shots by bean">
+            <option value="" data-i18n="all_beans">All beans</option>
+          </select>
+          <div class="spacer"></div>
+          <button class="btn ghost small" id="btnCsv" type="button" data-i18n="download_csv">Download CSV</button>
+          <button class="btn ghost small" id="btnBackup" type="button" data-i18n="download_backup">Download backup</button>
+          <label class="btn ghost small" for="importFile" style="cursor:pointer" data-i18n="restore_backup">Restore backup</label>
+          <input type="file" id="importFile" accept="application/json" class="hidden" />
+          <button class="btn danger small" id="btnClear" type="button" data-i18n="clear_all_data">Clear all data</button>
+        </div>
+        <div class="grid" id="shotList"></div>
+      </section>
+
+      <!-- ============ TASTE PROFILE ============ -->
+      <section class="panel" id="panel-profile" role="tabpanel">
+        <div class="section-head">
+          <h2 data-i18n="your_taste_profile">Your taste profile</h2>
+          <p data-i18n="built_from_your_own_log_what_you_actuall">Built from your own log — what you actually like, not what a bag promises. The more shots you rate, the sharper it gets.</p>
+        </div>
+        <div id="profileBody"></div>
+      </section>
+
+      <!-- ============ BEANS ============ -->
+      <section class="panel" id="panel-beans" role="tabpanel">
+        <div class="grid two wide-left">
+          <div>
+            <div class="section-head" style="margin-top:6px">
+              <h2 data-i18n="your_beans">Your beans</h2>
+              <p data-i18n="freshness_is_counted_from_roast_day_most">Freshness is counted from roast day. Most beans hit their stride 7–21 days out.</p>
+            </div>
+            <div class="grid" id="beanList"></div>
+          </div>
+          <div class="grid">
+            <div class="card">
+              <h3 data-i18n="add_a_bean">Add a bean</h3>
+              <p class="sub" data-i18n="name_and_roast_date_are_the_two_that_mat">Name and roast date are the two that matter most.</p>
+              <form id="beanForm" novalidate>
+                <div class="field">
+                  <label class="f" for="bName" data-i18n="bean_name">Bean name *</label>
+                  <input data-i18n-ph="e_g_ethiopia_guji" type="text" id="bName" placeholder="e.g. Ethiopia Guji" required />
+                </div>
+                <div class="row2">
+                  <div class="field">
+                    <label class="f" for="bRoaster" data-i18n="roaster">Roaster</label>
+                    <input data-i18n-ph="e_g_atomic_coffee" type="text" id="bRoaster" placeholder="e.g. Atomic Coffee" />
+                  </div>
+                  <div class="field">
+                    <label class="f" for="bOrigin" data-i18n="origin">Origin</label>
+                    <input data-i18n-ph="e_g_guji_ethiopia" type="text" id="bOrigin" placeholder="e.g. Guji, Ethiopia" />
+                  </div>
+                </div>
+                <div class="row2">
+                  <div class="field">
+                    <label class="f" for="bProcess" data-i18n="process">Process</label>
+                    <select id="bProcess">
+                      <option value="">—</option>
+                      <option value="Washed" data-i18n="washed">Washed</option>
+                      <option value="Natural / dry" data-i18n="natural_dry">Natural / dry</option>
+                      <option value="Honey">Honey</option>
+                      <option value="Anaerobic" data-i18n="anaerobic">Anaerobic</option>
+                      <option value="Wet-hulled" data-i18n="wet_hulled">Wet-hulled</option>
+                      <option value="Blend" data-i18n="blend">Blend</option>
+                      <option value="Other" data-i18n="other">Other</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="f" for="bRoast" data-i18n="roast_level">Roast level</label>
+                    <select id="bRoast">
+                      <option value="">—</option>
+                      <option value="Light" data-i18n="light">Light</option>
+                      <option value="Medium-light" data-i18n="medium_light">Medium-light</option>
+                      <option value="Medium" data-i18n="medium">Medium</option>
+                      <option value="Medium-dark" data-i18n="medium_dark">Medium-dark</option>
+                      <option value="Dark" data-i18n="dark">Dark</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="f" for="bRoastDate" data-i18n="roast_date">Roast date</label>
+                  <input type="date" id="bRoastDate" />
+                </div>
+                <div class="field">
+                  <label class="f" for="bNotes" data-i18n="notes">Notes</label>
+                  <textarea data-i18n-ph="bag_notes_what_you_paid_what_the_roaster" id="bNotes" placeholder="Bag notes, what you paid, what the roaster promises…"></textarea>
+                </div>
+                <button class="btn block" type="submit" data-i18n="add_bean">Add bean</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3 data-i18n="beans_to_try">Beans to try</h3>
+              <p class="sub" data-i18n="your_wishlist_when_a_bag_comes_home_move">Your wishlist. When a bag comes home, move it into your beans.</p>
+              <form id="wishForm" novalidate>
+                <div class="row2" style="grid-template-columns:1fr auto; align-items:end">
+                  <div class="field" style="margin-bottom:0">
+                    <label class="f" for="wName" data-i18n="bean_or_roaster">Bean or roaster</label>
+                    <input data-i18n-ph="e_g_colombia_huila_sey" type="text" id="wName" placeholder="e.g. Colombia Huila — Sey" />
+                  </div>
+                  <button class="btn" type="submit" data-i18n="add">Add</button>
+                </div>
+              </form>
+              <div id="wishList" style="margin-top:8px"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RECIPES ============ -->
+      <section class="panel" id="panel-recipes" role="tabpanel">
+        <div class="section-head">
+          <h2 data-i18n="the_classics">The classics</h2>
+          <p data-i18n="eight_drinks_one_basket_all_built_on_the">Eight drinks, one basket. All built on the same 18g double shot — only the ratio, water, and milk change.</p>
+        </div>
+        <div class="recipe-grid" id="recipeGrid"></div>
+      </section>
+
+      <!-- ============ GUIDE ============ -->
+      <section class="panel" id="panel-guide" role="tabpanel">
+        <div class="section-head">
+          <h2 data-i18n="setup_home_screen">Setup &amp; home screen</h2>
+          <p data-i18n="grind_is_a_file_not_a_store_app_it_runs_">Grind is a file, not a store app — it runs entirely on your device, and your shots save here automatically. To open it, tap the file in your Downloads and choose your browser.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="put_it_on_your_home_screen">Put it on your home screen</h3>
+          <p class="sub" data-i18n="two_ways_to_put_it_on_your_home_screen">Two ways to put it on your home screen:</p>
+          <ul class="care">
+            <li><b data-i18n="first_method_go_to_your_files">First method — go to your Files</b><span data-i18n="find_the_grind_file_tap_on_it_add_to_hom">Find the Grind file, tap ⋮ on it → Add to Home screen</span></li>
+            <li><b data-i18n="second_method_chrome_android">Second method — Chrome (Android)</b><span data-i18n="open_grind_tap_to_bookmark_it_then_long_">Open Grind, tap ☆ to bookmark it, then long-press your home screen → Widgets → Chrome → Bookmark, and pick Grind</span></li>
+            <li><b>Samsung Internet</b><span data-i18n="open_grind_tap_the_menu_add_page_to_home">Open Grind, tap the menu → Add page to → Home screen</span></li>
+          </ul>
+          <p class="sub" data-i18n="your_shots_stay_saved_on_this_device_eit">Your shots stay saved on this device either way — the shortcut just opens the same file.</p>
+        </div>
+
+        <div class="section-head">
+          <h2 data-i18n="flavor_wheel">Flavor wheel</h2>
+          <p data-i18n="tap_a_family_to_see_the_words_tasters_us">Tap a family to see the words tasters use for it — then use them in your shot notes.</p>
+        </div>
+        <div class="card">
+          <div class="wheel-wrap">
+            <svg data-i18n-aria="flavor_wheel_categories" id="wheel" viewBox="0 0 340 340" role="group" aria-label="Flavor wheel categories"></svg>
+            <div>
+              <h3 id="wheelTitle" data-i18n="pick_a_family">Pick a family</h3>
+              <p class="sub" id="wheelDesc" data-i18n="nine_families_cover_nearly_everything_yo">Nine families cover nearly everything you'll taste in a shot. Start broad — sweet, fruity, roasted — then narrow to a specific word.</p>
+              <div class="chips" id="wheelChips"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2 data-i18n="troubleshooting">Troubleshooting</h2>
+          <p data-i18n="taste_first_numbers_second_find_your_sym">Taste first, numbers second. Find your symptom, make the one fix, pull again.</p>
+        </div>
+        <div class="card" style="padding:8px 8px 14px">
+          <table class="fix">
+            <thead><tr><th style="width:26%" data-i18n="symptom">Symptom</th><th style="width:30%" data-i18n="likely_cause">Likely cause</th><th data-i18n="fix">Fix</th></tr></thead>
+            <tbody id="fixBody"></tbody>
+          </table>
+        </div>
+
+        <div class="section-head">
+          <h2 data-i18n="machine_care">Machine care</h2>
+          <p data-i18n="a_clean_machine_is_the_cheapest_upgrade_">A clean machine is the cheapest upgrade there is. Old coffee oils go rancid and make every shot taste dirty.</p>
+        </div>
+        <div class="grid two">
+          <div class="card">
+            <h3 data-i18n="every_day_you_pull_shots">Every day you pull shots</h3>
+            <ul class="care">
+              <li><b data-i18n="after_each_shot">After each shot</b><span data-i18n="knock_out_the_puck_rinse_the_portafilter">Knock out the puck, rinse the portafilter, wipe the basket dry</span></li>
+              <li><b data-i18n="group_head">Group head</b><span data-i18n="run_a_few_seconds_of_water_and_wipe_the_">Run a few seconds of water and wipe the shower screen with a cloth</span></li>
+              <li><b data-i18n="steam_wand">Steam wand</b><span data-i18n="purge_before_and_after_steaming_wipe_mil">Purge before and after steaming; wipe milk off immediately — it bakes on</span></li>
+              <li><b data-i18n="end_of_day">End of day</b><span data-i18n="backflush_with_plain_water_empty_and_rin">Backflush with plain water, empty and rinse the drip tray, refill with fresh water</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 data-i18n="weekly_monthly">Weekly &amp; monthly</h3>
+            <ul class="care">
+              <li><b data-i18n="weekly">Weekly</b><span data-i18n="backflush_with_espresso_machine_detergen">Backflush with espresso-machine detergent; soak portafilter and baskets, scrub the grinder's chute</span></li>
+              <li><b data-i18n="monthly">Monthly</b><span data-i18n="remove_and_scrub_the_shower_screen_brush">Remove and scrub the shower screen; brush out the grinder burrs; wipe the bean hopper</span></li>
+              <li><b data-i18n="every_2_3_months">Every 2–3 months</b><span data-i18n="descale_if_your_water_is_hard_or_use_sof">Descale if your water is hard — or use soft water and descale far less often</span></li>
+              <li><b data-i18n="yearly">Yearly</b><span data-i18n="check_the_group_gasket_and_shower_screen">Check the group gasket and shower screen for wear; a hard, cracked gasket leaks and channels</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2>iPhone</h2>
+          <p data-i18n="on_iphone_the_shortcuts_app_puts_grind_o">On iPhone, the Shortcuts app puts Grind on your home screen.</p>
+        </div>
+        <div class="card">
+          <ul class="care">
+            <li><b>1.</b><span data-i18n="open_the_shortcuts_app_and_tap">Open the Shortcuts app and tap +</span></li>
+            <li><b>2.</b><span data-i18n="add_the_open_file_action_and_pick_the_gr">Add the Open File action and pick the Grind file, choosing Safari to open it</span></li>
+            <li><b>3.</b><span data-i18n="tap_the_shortcut_name_rename_it_grind_th">Tap the shortcut name, rename it Grind, then choose Add to Home Screen</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        <p style="margin:0 0 6px"><span data-i18n="your_log_saves_automatically_in_this_bro">Your log saves automatically in this browser, on this device — close the file and everything is here when you come back. It lives in this browser only: a different browser or device starts empty, and clearing the browser's site data erases it. Download a backup from </span><strong data-i18n="history_trends">History &amp; trends</strong><span data-i18n="now_and_then_so_you_always_have_a_copy_y"> now and then so you always have a copy you own.</span></p>
+        <p style="margin:0">Grind · Da-Stuff From Al</p>
+        <p style="margin:6px 0 0">© 2026 Da-Stuff From Al</p>
+      </footer>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ================= Language (EN/ES) ================= */
+var LANG_KEY = "grind-lang";
+var lang = "en";
+try { var savedLang = window.localStorage.getItem(LANG_KEY); if (savedLang === "es" || savedLang === "en") lang = savedLang; } catch (err) {}
+var STRINGS = {
+ "18g_in_the_basket_level_and_tamped_evenl": {
+  "en": "18g in the basket, level and tamped evenly",
+  "es": "18 g en la canasta, nivelado y compactado parejo"
+ },
+ "25_30_seconds_from_pump_on": {
+  "en": "25–30 seconds from pump on",
+  "es": "25–30 segundos desde que arranca la bomba"
+ },
+ "36g_out_a_1_2_ratio": {
+  "en": "36g out — a 1:2 ratio",
+  "es": "36 g de salida — una proporción 1:2"
+ },
+ "a_clean_machine_is_the_cheapest_upgrade_": {
+  "en": "A clean machine is the cheapest upgrade there is. Old coffee oils go rancid and make every shot taste dirty.",
+  "es": "Una máquina limpia es la mejora más barata que existe. Los aceites viejos del café se ponen rancios y hacen que cada tiro sepa sucio."
+ },
+ "across_all_beans": {
+  "en": "</div><div class=\"n\">across all beans</div></div>",
+  "es": "</div><div class=\"n\">en todos los granos</div></div>"
+ },
+ "across_rated_shots": {
+  "en": " ★</div><div class=\"n\">across rated shots</div></div>",
+  "es": " ★</div><div class=\"n\">en tiros calificados</div></div>"
+ },
+ "add": {
+  "en": "Add",
+  "es": "Agregar"
+ },
+ "add_a_bean": {
+  "en": "Add a bean",
+  "es": "Agregar un grano"
+ },
+ "add_bean": {
+  "en": "Add bean",
+  "es": "Agregar grano"
+ },
+ "add_dose_yield_and_time_those_three_make": {
+  "en": "Add dose, yield, and time — those three make the log work.",
+  "es": "Agrega dosis, rendimiento y tiempo: esos tres hacen funcionar el registro."
+ },
+ "add_the_open_file_action_and_pick_the_gr": {
+  "en": "Add the Open File action and pick the Grind file, choosing Safari to open it",
+  "es": "Añade la acción Abrir archivo y elige el archivo de Grind, con Safari para abrirlo"
+ },
+ "added_to_beans_to_try": {
+  "en": "Added to beans to try.",
+  "es": "Agregado a granos por probar."
+ },
+ "added_to_your_beans": {
+  "en": " added to your beans.",
+  "es": " se agregó a tus granos."
+ },
+ "advisor_g_out": {
+  "en": "g out (1:",
+  "es": " g de salida (1:"
+ },
+ "after_each_shot": {
+  "en": "After each shot",
+  "es": "Después de cada tiro"
+ },
+ "all_beans": {
+  "en": "All beans",
+  "es": "Todos los granos"
+ },
+ "all_beans_2": {
+  "en": "<option value=\"\">All beans</option>",
+  "es": "<option value=\"\">Todos los granos</option>"
+ },
+ "all_data_cleared": {
+  "en": "All data cleared.",
+  "es": "Todos los datos se borraron."
+ },
+ "anaerobic": {
+  "en": "Anaerobic",
+  "es": "Anaeróbico"
+ },
+ "and": {
+  "en": ", and <strong>",
+  "es": ", y <strong>"
+ },
+ "app_sections": {
+  "en": "App sections",
+  "es": "Secciones de la app"
+ },
+ "auto_save_on_everything_is_stored_in_thi": {
+  "en": "<span class=\"dot\"></span><span>Auto-save on — everything is stored in this browser on this device. Last saved ",
+  "es": "<span class=\"dot\"></span><span>Guardado automático activado: todo se almacena en este navegador, en este dispositivo. Último guardado: "
+ },
+ "average_rating": {
+  "en": "<div class=\"tile\"><div class=\"k\">Average rating</div><div class=\"v\">",
+  "es": "<div class=\"tile\"><div class=\"k\">Calificación promedio</div><div class=\"v\">"
+ },
+ "average_ratio_1": {
+  "en": "<div class=\"tile\"><div class=\"k\">Average ratio</div><div class=\"v\">1:",
+  "es": "<div class=\"tile\"><div class=\"k\">Proporción promedio</div><div class=\"v\">1:"
+ },
+ "average_time": {
+  "en": "<div class=\"tile\"><div class=\"k\">Average time</div><div class=\"v\">",
+  "es": "<div class=\"tile\"><div class=\"k\">Tiempo promedio</div><div class=\"v\">"
+ },
+ "backflush_with_espresso_machine_detergen": {
+  "en": "Backflush with espresso-machine detergent; soak portafilter and baskets, scrub the grinder's chute",
+  "es": "Retrolavado con detergente para máquinas de espresso; remoja el portafiltro y las canastas, cepilla la salida del molino"
+ },
+ "backflush_with_plain_water_empty_and_rin": {
+  "en": "Backflush with plain water, empty and rinse the drip tray, refill with fresh water",
+  "es": "Retrolavado con agua sola, vacía y enjuaga la bandeja de goteo, rellena con agua fresca"
+ },
+ "backup_downloaded_restore_it_any_time_fr": {
+  "en": "Backup downloaded. Restore it any time from this tab.",
+  "es": "Copia descargada. Restáurala cuando quieras desde esta pestaña."
+ },
+ "backup_restored": {
+  "en": "Backup restored — ",
+  "es": "Copia restaurada: "
+ },
+ "bag_notes_what_you_paid_what_the_roaster": {
+  "en": "Bag notes, what you paid, what the roaster promises…",
+  "es": "Notas de la bolsa, cuánto pagaste, qué promete el tostador…"
+ },
+ "balanced_shots": {
+  "en": "<div class=\"tile\"><div class=\"k\">Balanced shots</div><div class=\"v\">",
+  "es": "<div class=\"tile\"><div class=\"k\">Tiros equilibrados</div><div class=\"v\">"
+ },
+ "balanced_taste_you_re_close_change_nothi": {
+  "en": "Balanced taste — you're close. Change nothing big.",
+  "es": "Sabor equilibrado: estás cerca. No cambies nada grande."
+ },
+ "bean": {
+  "en": "Bean",
+  "es": "Grano"
+ },
+ "bean_2": {
+  "en": "bean",
+  "es": "grano"
+ },
+ "bean_match_scores_your_average_rating_pe": {
+  "en": "<div class=\"card\"><h3>Bean match scores</h3><p class=\"sub\">Your average rating per bean, as a match score. Higher means the bean suits your taste.</p>",
+  "es": "<div class=\"card\"><h3>Coincidencia por grano</h3><p class=\"sub\">Tu calificación promedio por grano, como puntaje de coincidencia. Más alto significa que el grano va con tu gusto.</p>"
+ },
+ "bean_name": {
+  "en": "Bean name *",
+  "es": "Nombre del grano *"
+ },
+ "bean_or_roaster": {
+  "en": "Bean or roaster",
+  "es": "Grano o tostador"
+ },
+ "bean_removed_its_logged_shots_stay_in_yo": {
+  "en": "Bean removed. Its logged shots stay in your history.",
+  "es": "Grano eliminado. Sus tiros registrados se quedan en tu historial."
+ },
+ "bean_shots_one": {
+  "en": "shot logged with this bean",
+  "es": "tiro registrado con este grano"
+ },
+ "bean_shots_other": {
+  "en": "shots logged with this bean",
+  "es": "tiros registrados con este grano"
+ },
+ "beans": {
+  "en": " beans.",
+  "es": " granos."
+ },
+ "beans_grinder": {
+  "en": "Beans &amp; grinder",
+  "es": "Granos y molino"
+ },
+ "beans_to_try": {
+  "en": "Beans to try",
+  "es": "Granos por probar"
+ },
+ "best": {
+  "en": "best: ",
+  "es": "el mejor: "
+ },
+ "best_ratio_1": {
+  "en": "<div class=\"tile\"><div class=\"k\">Best ratio</div><div class=\"v\">1:",
+  "es": "<div class=\"tile\"><div class=\"k\">Mejor proporción</div><div class=\"v\">1:"
+ },
+ "blend": {
+  "en": "Blend",
+  "es": "Mezcla"
+ },
+ "bought_it": {
+  "en": "\">Bought it</button>",
+  "es": "\">Ya lo compré</button>"
+ },
+ "brew_ratio": {
+  "en": "Brew ratio",
+  "es": "Proporción de preparación"
+ },
+ "brew_ratio_per_shot": {
+  "en": "Brew ratio per shot",
+  "es": "Proporción de preparación por tiro"
+ },
+ "built_from_your_own_log_what_you_actuall": {
+  "en": "Built from your own log — what you actually like, not what a bag promises. The more shots you rate, the sharper it gets.",
+  "es": "Hecho a partir de tu propio registro — lo que realmente te gusta, no lo que promete la bolsa. Cuantos más tiros califiques, más preciso será."
+ },
+ "change_next": {
+  "en": "change_next",
+  "es": "cambio_siguiente"
+ },
+ "change_next_time": {
+  "en": "Change next time",
+  "es": "Cambiar la próxima vez"
+ },
+ "change_one_thing": {
+  "en": "Change one thing",
+  "es": "Cambia una sola cosa"
+ },
+ "change_one_variable_next_shot_grind_firs": {
+  "en": "Change one variable next shot — grind first, ratio second — and log it. The trend matters more than any single cup.",
+  "es": "Cambia una variable en el próximo tiro — primero la molienda, después la proporción — y regístralo. La tendencia importa más que cualquier taza sola."
+ },
+ "check_the_group_gasket_and_shower_screen": {
+  "en": "Check the group gasket and shower screen for wear; a hard, cracked gasket leaks and channels",
+  "es": "Revisa el desgaste del empaque del grupo y la ducha; un empaque duro y agrietado gotea y canaliza"
+ },
+ "clear_all_data": {
+  "en": "Clear all data",
+  "es": "Borrar todos los datos"
+ },
+ "close_small_tweaks": {
+  "en": "Close — small tweaks",
+  "es": "Cerca: ajustes pequeños"
+ },
+ "csv_downloaded_open_it_in_any_spreadshee": {
+  "en": "CSV downloaded — open it in any spreadsheet.",
+  "es": "CSV descargado: ábrelo en cualquier hoja de cálculo."
+ },
+ "dark": {
+  "en": "Dark",
+  "es": "Oscuro"
+ },
+ "date": {
+  "en": "date",
+  "es": "fecha"
+ },
+ "date_time": {
+  "en": "Date &amp; time",
+  "es": "Fecha y hora"
+ },
+ "day": {
+  "en": " day",
+  "es": " día"
+ },
+ "days_off_roast_fading_still_fine_for_mil": {
+  "en": " days off roast — fading. Still fine for milk drinks; save your best shots for a fresher bag.",
+  "es": " días desde el tueste: perdiendo fuerza. Aún sirve para bebidas con leche; guarda tus mejores tiros para una bolsa más fresca."
+ },
+ "days_off_roast_in_the_sweet_spot_this_is": {
+  "en": " days off roast — in the sweet spot. This is when the bean should taste its best.",
+  "es": " días desde el tueste: en el punto dulce. Es cuando el grano debería saber mejor."
+ },
+ "days_off_roast_past_peak_but_still_worka": {
+  "en": " days off roast — past peak but still workable. Grind a touch finer as it ages.",
+  "es": " días desde el tueste: pasó su mejor momento pero aún sirve. Muele un toque más fino conforme envejece."
+ },
+ "delete_shot": {
+  "en": "\">Delete shot</button></div></article>",
+  "es": "\">Borrar tiro</button></div></article>"
+ },
+ "delete_shot_2": {
+  "en": "Delete shot",
+  "es": "Borrar tiro"
+ },
+ "descale_if_your_water_is_hard_or_use_sof": {
+  "en": "Descale if your water is hard — or use soft water and descale far less often",
+  "es": "Descalcifica si tu agua es dura, o usa agua blanda y descalcifica mucho menos seguido"
+ },
+ "dial_in_advisor": {
+  "en": "Dial-in advisor",
+  "es": "Asesor de ajuste"
+ },
+ "dialed_in": {
+  "en": "<span class=\"badge good\">Dialed in</span>",
+  "es": "<span class=\"badge good\">En su punto</span>"
+ },
+ "dose": {
+  "en": "Dose",
+  "es": "Dosis"
+ },
+ "dose_2": {
+  "en": "<div><dt>Dose</dt><dd>",
+  "es": "<div><dt>Dosis</dt><dd>"
+ },
+ "dose_g": {
+  "en": "dose_g",
+  "es": "dosis_g"
+ },
+ "dose_in_g": {
+  "en": "Dose in (g)",
+  "es": "Dosis (g)"
+ },
+ "download_backup": {
+  "en": "Download backup",
+  "es": "Descargar copia"
+ },
+ "download_csv": {
+  "en": "Download CSV",
+  "es": "Descargar CSV"
+ },
+ "e_g_atomic_coffee": {
+  "en": "e.g. Atomic Coffee",
+  "es": "ej. Atomic Coffee"
+ },
+ "e_g_colombia_huila_sey": {
+  "en": "e.g. Colombia Huila — Sey",
+  "es": "ej. Colombia Huila — Sey"
+ },
+ "e_g_ethiopia_guji": {
+  "en": "e.g. Ethiopia Guji",
+  "es": "ej. Etiopía Guji"
+ },
+ "e_g_ethiopia_guji_atomic_coffee": {
+  "en": "e.g. Ethiopia Guji — Atomic Coffee",
+  "es": "ej. Etiopía Guji — Atomic Coffee"
+ },
+ "e_g_grind_one_step_finer_keep_dose_at_18": {
+  "en": "e.g. Grind one step finer, keep dose at 18g",
+  "es": "ej. Muele un punto más fino, mantén la dosis en 18 g"
+ },
+ "e_g_guji_ethiopia": {
+  "en": "e.g. Guji, Ethiopia",
+  "es": "ej. Guji, Etiopía"
+ },
+ "eg_14": {
+  "en": "e.g. 14",
+  "es": "ej. 14"
+ },
+ "eight_drinks_one_basket_all_built_on_the": {
+  "en": "Eight drinks, one basket. All built on the same 18g double shot — only the ratio, water, and milk change.",
+  "es": "Ocho bebidas, una sola canasta. Todas se construyen sobre el mismo tiro doble de 18 g: solo cambian la proporción, el agua y la leche."
+ },
+ "end_of_day": {
+  "en": "End of day",
+  "es": "Fin del día"
+ },
+ "espresso_log_backup_json": {
+  "en": "espresso-log-backup.json",
+  "es": "registro-espresso-copia.json"
+ },
+ "espresso_log_csv": {
+  "en": "espresso-log.csv",
+  "es": "registro-espresso.csv"
+ },
+ "every_2_3_months": {
+  "en": "Every 2–3 months",
+  "es": "Cada 2–3 meses"
+ },
+ "every_day_you_pull_shots": {
+  "en": "Every day you pull shots",
+  "es": "Cada día que prepares tiros"
+ },
+ "every_shot_you_ve_logged_and_whether_the": {
+  "en": "Every shot you've logged, and whether the dial-in is converging.",
+  "es": "Todos los tiros que has registrado, y si el ajuste está convergiendo."
+ },
+ "extract_less_coarser_grind_or_shorter_ra": {
+  "en": "Extract less: coarser grind or shorter ratio",
+  "es": "Extrae menos: molienda más gruesa o proporción más corta"
+ },
+ "extract_more_finer_grind_or_longer_ratio": {
+  "en": "Extract more: finer grind or longer ratio",
+  "es": "Extrae más: molienda más fina o proporción más larga"
+ },
+ "extraction_time": {
+  "en": "Extraction time",
+  "es": "Tiempo de extracción"
+ },
+ "extraction_time_per_shot_in_seconds": {
+  "en": "Extraction time per shot in seconds",
+  "es": "Tiempo de extracción por tiro en segundos"
+ },
+ "fast_and_bitter_or_slow_and_sour_togethe": {
+  "en": "Fast and bitter, or slow and sour, together usually mean channeling — work on distribution and a level tamp before touching the grinder.",
+  "es": "Rápido y amargo, o lento y ácido, juntos suelen significar canalización: trabaja la distribución y un compactado nivelado antes de tocar el molino."
+ },
+ "filter_shots_by_bean": {
+  "en": "Filter shots by bean",
+  "es": "Filtrar tiros por grano"
+ },
+ "find_the_grind_file_tap_on_it_add_to_hom": {
+  "en": "Find the Grind file, tap ⋮ on it → Add to Home screen",
+  "es": "Busca el archivo de Grind, toca ⋮ → Añadir a pantalla de inicio"
+ },
+ "first_method_go_to_your_files": {
+  "en": "First method — go to your Files",
+  "es": "Primer método — ve a tus Archivos"
+ },
+ "fix": {
+  "en": "Fix",
+  "es": "Solución"
+ },
+ "flavor_fixes_care": {
+  "en": "Flavor, fixes &amp; care",
+  "es": "Sabor, soluciones y cuidado"
+ },
+ "flavor_notes": {
+  "en": "Flavor notes",
+  "es": "Notas de sabor"
+ },
+ "flavor_wheel": {
+  "en": "Flavor wheel",
+  "es": "Rueda de sabores"
+ },
+ "flavor_wheel_categories": {
+  "en": "Flavor wheel categories",
+  "es": "Categorías de la rueda de sabores"
+ },
+ "flavors": {
+  "en": "<p class=\"shot-meta\">Flavors: ",
+  "es": "<p class=\"shot-meta\">Sabores: "
+ },
+ "flavors_2": {
+  "en": "flavors",
+  "es": "sabores"
+ },
+ "flavors_you_keep_finding_the_notes_you_t": {
+  "en": "<div class=\"card\"><h3>Flavors you keep finding</h3><p class=\"sub\">The notes you tag most on rated shots.</p><div class=\"chips\">",
+  "es": "<div class=\"card\"><h3>Sabores que sigues encontrando</h3><p class=\"sub\">Las notas que más marcas en tiros calificados.</p><div class=\"chips\">"
+ },
+ "flow": {
+  "en": "Flow",
+  "es": "Flujo"
+ },
+ "font_size_15_fill_var_ink_text_anchor_mi": {
+  "en": "\" font-size=\"15\" fill=\"var(--ink)\" text-anchor=\"middle\">FLAVOR</text>",
+  "es": "\" font-size=\"15\" fill=\"var(--ink)\" text-anchor=\"middle\">SABOR</text>"
+ },
+ "font_size_15_fill_var_ink_text_anchor_mi_2": {
+  "en": "\" font-size=\"15\" fill=\"var(--ink)\" text-anchor=\"middle\">WHEEL</text>",
+  "es": "\" font-size=\"15\" fill=\"var(--ink)\" text-anchor=\"middle\">RUEDA</text>"
+ },
+ "freshness_is_counted_from_roast_day_most": {
+  "en": "Freshness is counted from roast day. Most beans hit their stride 7–21 days out.",
+  "es": "La frescura se cuenta desde el día del tueste. La mayoría de los granos llegan a su mejor momento entre los 7 y 21 días."
+ },
+ "g_in": {
+  "en": "g in, ",
+  "es": " g de entrada, "
+ },
+ "g_in_2": {
+  "en": "g in · ",
+  "es": "g dentro · "
+ },
+ "g_in_3": {
+  "en": "g</b> in</span><span><b>",
+  "es": " g</b> entrada</span><span><b>"
+ },
+ "g_out_ratio_1": {
+  "en": "g</b> out</span><span>ratio <b>1:",
+  "es": " g</b> salida</span><span>proporción <b>1:"
+ },
+ "give_the_bean_a_name_first": {
+  "en": "Give the bean a name first.",
+  "es": "Primero dale un nombre al grano."
+ },
+ "grams_per_second": {
+  "en": "grams per second",
+  "es": "gramos por segundo"
+ },
+ "grind": {
+  "en": ", grind ",
+  "es": ", molienda "
+ },
+ "grind_2": {
+  "en": " · grind ",
+  "es": " · molienda "
+ },
+ "grind_3": {
+  "en": "Grind ",
+  "es": "Molienda "
+ },
+ "grind_4": {
+  "en": "grind",
+  "es": "molienda"
+ },
+ "grind_is_a_file_not_a_store_app_it_runs_": {
+  "en": "Grind is a file, not a store app — it runs entirely on your device, and your shots save here automatically. To open it, tap the file in your Downloads and choose your browser.",
+  "es": "Grind es un archivo, no una app de tienda: funciona por completo en tu dispositivo y tus shots se guardan aquí automáticamente. Para abrirlo, toca el archivo en tus Descargas y elige tu navegador."
+ },
+ "grind_one_step_coarser_and_keep_everythi": {
+  "en": "Grind one step coarser and keep everything else the same — the shot speeds up and bitterness backs off.",
+  "es": "Muele un punto más grueso y mantén todo lo demás igual: el tiro se acelera y el amargor retrocede."
+ },
+ "grind_one_step_finer_and_keep_dose_and_y": {
+  "en": "Grind one step finer and keep dose and yield the same — that slows the shot and extracts more sweetness.",
+  "es": "Muele un punto más fino y mantén dosis y rendimiento iguales: eso frena el tiro y extrae más dulzor."
+ },
+ "grind_setting": {
+  "en": "Grind setting",
+  "es": "Ajuste de molienda"
+ },
+ "grind_setting_worked": {
+  "en": "Grinder setting that worked",
+  "es": "Ajuste del molino que funcionó"
+ },
+ "grinder_setting_saved_for": {
+  "en": "Grinder setting saved for ",
+  "es": "Ajuste del molino guardado para "
+ },
+ "group_head": {
+  "en": "Group head",
+  "es": "Grupo"
+ },
+ "hero_avg_rating": {
+  "en": "average rating",
+  "es": "calificación promedio"
+ },
+ "hero_balanced_one": {
+  "en": "balanced shot",
+  "es": "tiro equilibrado"
+ },
+ "hero_balanced_other": {
+  "en": "balanced shots",
+  "es": "tiros equilibrados"
+ },
+ "hero_bean_one": {
+  "en": "bean on hand",
+  "es": "grano a la mano"
+ },
+ "hero_bean_other": {
+  "en": "beans on hand",
+  "es": "granos a la mano"
+ },
+ "hero_shot_one": {
+  "en": "shot logged",
+  "es": "tiro registrado"
+ },
+ "hero_shot_other": {
+  "en": "shots logged",
+  "es": "tiros registrados"
+ },
+ "highest": {
+  "en": "</strong> highest",
+  "es": "</strong> más alto"
+ },
+ "history_trends": {
+  "en": "History &amp; trends",
+  "es": "Historial y tendencias"
+ },
+ "how_did_it_taste": {
+  "en": "How did it taste?",
+  "es": "¿Qué tal supo?"
+ },
+ "how_serious_do_you_take_your_coffee": {
+  "en": "How serious do you take your coffee?",
+  "es": "¿Qué tan en serio te tomas tu café?"
+ },
+ "in_range": {
+  "en": "<span class=\"badge good\">In range</span>",
+  "es": "<span class=\"badge good\">En rango</span>"
+ },
+ "in_the_zone": {
+  "en": "In the zone",
+  "es": "En la zona ideal"
+ },
+ "is_long_risks_thin_bitter_cups": {
+  "en": " is long — risks thin, bitter cups.",
+  "es": " es larga: riesgo de tazas finas y amargas."
+ },
+ "is_on_the_grinder_it_s_filled_into_the_s": {
+  "en": " is on the grinder — it's filled into the shot form.",
+  "es": " está en el molino: ya se llenó en el formulario del tiro."
+ },
+ "is_tight_ristretto_range_can_taste_inten": {
+  "en": " is tight — ristretto range, can taste intense and sour.",
+  "es": " es corta: rango ristretto, puede saber intenso y ácido."
+ },
+ "is_your_best_origin_so_far": {
+  "en": "</strong> is your best origin so far",
+  "es": "</strong> es tu mejor origen hasta ahora"
+ },
+ "keep_the_streak_going": {
+  "en": "</div><div class=\"n\">keep the streak going</div></div>",
+  "es": "</div><div class=\"n\">mantén la racha</div></div>"
+ },
+ "knock_out_the_puck_rinse_the_portafilter": {
+  "en": "Knock out the puck, rinse the portafilter, wipe the basket dry",
+  "es": "Saca la pastilla, enjuaga el portafiltro y seca la canasta"
+ },
+ "last_shot": {
+  "en": "<p class=\"last-shot\">Last shot: <strong>",
+  "es": "<p class=\"last-shot\">Último tiro: <strong>"
+ },
+ "light": {
+  "en": "Light",
+  "es": "Claro"
+ },
+ "likely_cause": {
+  "en": "Likely cause",
+  "es": "Causa probable"
+ },
+ "log_a_shot": {
+  "en": "Log a shot",
+  "es": "Registrar un tiro"
+ },
+ "log_at_least_two_shots_and_your_trend_li": {
+  "en": "<p class=\"chart-empty\">Log at least two shots and your trend line appears here.</p>",
+  "es": "<p class=\"chart-empty\">Registra al menos dos tiros y tu línea de tendencia aparecerá aquí.</p>"
+ },
+ "log_your_first_shot_and_this_card_reads_": {
+  "en": "Log your first shot and this card reads it back — what the numbers say, and the one change most likely to fix it.",
+  "es": "Registra tu primer tiro y esta tarjeta te lo interpreta: qué dicen los números y el cambio con más probabilidades de arreglarlo."
+ },
+ "log_your_first_shot_and_this_card_reads__2": {
+  "en": "<p class=\"sub\" style=\"margin-bottom:0\">Log your first shot and this card reads it back — what the numbers say, and the one change most likely to fix it.</p>",
+  "es": "<p class=\"sub\" style=\"margin-bottom:0\">Registra tu primer tiro y esta tarjeta te lo interpreta: qué dicen los números y el cambio con más probabilidades de arreglarlo.</p>"
+ },
+ "logged": {
+  "en": "<span class=\"badge plain\">Logged</span>",
+  "es": "<span class=\"badge plain\">Registrado</span>"
+ },
+ "machine_care": {
+  "en": "Machine care",
+  "es": "Cuidado de la máquina"
+ },
+ "match_avg": {
+  "en": "average",
+  "es": "promedio"
+ },
+ "match_rated_one": {
+  "en": "rated shot",
+  "es": "tiro calificado"
+ },
+ "match_rated_other": {
+  "en": "rated shots",
+  "es": "tiros calificados"
+ },
+ "medium": {
+  "en": "Medium",
+  "es": "Medio"
+ },
+ "medium_dark": {
+  "en": "Medium-dark",
+  "es": "Medio oscuro"
+ },
+ "medium_light": {
+  "en": "Medium-light",
+  "es": "Medio claro"
+ },
+ "milk_water": {
+  "en": "<div><dt>Milk / water</dt><dd>",
+  "es": "<div><dt>Leche / agua</dt><dd>"
+ },
+ "monthly": {
+  "en": "Monthly",
+  "es": "Mensual"
+ },
+ "moved_to_your_beans_add_its_roast_date_t": {
+  "en": " moved to your beans — add its roast date there.",
+  "es": " pasó a tus granos: agrega ahí su fecha de tueste."
+ },
+ "name_and_roast_date_are_the_two_that_mat": {
+  "en": "Name and roast date are the two that matter most.",
+  "es": "El nombre y la fecha de tueste son los dos datos que más importan."
+ },
+ "natural_dry": {
+  "en": "Natural / dry",
+  "es": "Natural / seco"
+ },
+ "new_bean_start_here_then_adjust_by_taste": {
+  "en": "New bean? Start here, then adjust by taste — not the other way around.",
+  "es": "¿Grano nuevo? Empieza aquí y luego ajusta por sabor, no al revés."
+ },
+ "next_time": {
+  "en": "<p class=\"shot-meta\"><strong>Next time:</strong> ",
+  "es": "<p class=\"shot-meta\"><strong>La próxima vez:</strong> "
+ },
+ "nine_families_cover_nearly_everything_yo": {
+  "en": "Nine families cover nearly everything you'll taste in a shot. Start broad — sweet, fruity, roasted — then narrow to a specific word.",
+  "es": "Nueve familias cubren casi todo lo que probarás en un tiro. Empieza por lo general — dulce, frutal, tostado — y luego afina hasta una palabra concreta."
+ },
+ "no_beans_added_yet_add_the_bag_you_re_wo": {
+  "en": "<div class=\"empty\"><strong>No beans added yet</strong>Add the bag you\\'re working on — name and roast date — and the app tracks freshness and remembers your grinder setting for it.</div>",
+  "es": "<div class=\"empty\"><strong>Aún no agregas granos</strong>Agrega la bolsa que estás usando — nombre y fecha de tueste — y la app sigue su frescura y recuerda el ajuste de tu molino para ese grano.</div>"
+ },
+ "no_roast_date_add_one_next_bag_so_freshn": {
+  "en": "<div class=\"fresh warn\">No roast date — add one next bag so freshness can be tracked.</div>",
+  "es": "<div class=\"fresh warn\">Sin fecha de tueste: agrega una en la próxima bolsa para seguir la frescura.</div>"
+ },
+ "no_shots_logged_yet_pull_a_shot_weigh_it": {
+  "en": "<div class=\"empty\"><strong>No shots logged yet</strong>Pull a shot, weigh it, time it — then log it under “Log a shot.” Your history builds from there.</div>",
+  "es": "<div class=\"empty\"><strong>Aún no hay tiros registrados</strong>Prepara un tiro, pésalo y cronometra, y regístralo en «Registrar un tiro». Tu historial se construye desde ahí.</div>"
+ },
+ "no_shots_to_export_yet": {
+  "en": "No shots to export yet.",
+  "es": "Aún no hay tiros para exportar."
+ },
+ "no_taste_profile_yet_log_a_few_shots_and": {
+  "en": "<div class=\"empty\"><strong>No taste profile yet</strong>Log a few shots and give them a star rating — your profile builds itself from what you actually liked. Unrated shots do not count.</div>",
+  "es": "<div class=\"empty\"><strong>Aún no hay perfil de sabor</strong>Registra algunos tiros y califícalos con estrellas — tu perfil se crea solo a partir de lo que realmente te gustó. Los tiros sin calificar no cuentan.</div>"
+ },
+ "notes": {
+  "en": "Notes",
+  "es": "Notas"
+ },
+ "notes_2": {
+  "en": "notes",
+  "es": "notas"
+ },
+ "nothing_for_that_bean_no_logged_shots_ma": {
+  "en": "<div class=\"empty\"><strong>Nothing for that bean</strong>No logged shots match this filter yet.</div>",
+  "es": "<div class=\"empty\"><strong>Nada para ese grano</strong>Aún no hay tiros registrados que coincidan con este filtro.</div>"
+ },
+ "nothing_on_the_list_yet_hear_about_a_gre": {
+  "en": "<p class=\"sub\" style=\"margin:6px 0 0\">Nothing on the list yet. Hear about a great roaster? Park it here.</p>",
+  "es": "<p class=\"sub\" style=\"margin:6px 0 0\">Aún no hay nada en la lista. ¿Escuchaste de un gran tostador? Guárdalo aquí.</p>"
+ },
+ "now_and_then_so_you_always_have_a_copy_y": {
+  "en": " now and then so you always have a copy you own.",
+  "es": " de vez en cuando para tener siempre una copia tuya."
+ },
+ "off_roast_still_degassing_expect_extra_c": {
+  "en": " off roast — still degassing. Expect extra crema and uneven shots; most beans open up after day 4–7.",
+  "es": " desde el tueste: aún desgasificando. Espera crema extra y tiros disparejos; la mayoría de los granos se abre después del día 4–7."
+ },
+ "on_iphone_the_shortcuts_app_puts_grind_o": {
+  "en": "On iPhone, the Shortcuts app puts Grind on your home screen.",
+  "es": "En iPhone, la app Atajos pone Grind en tu pantalla de inicio."
+ },
+ "on_the_grinder": {
+  "en": " <span class=\"badge good\">On the grinder</span>",
+  "es": " <span class=\"badge good\">En el molino</span>"
+ },
+ "one_variable_per_shot_or_you_learn_nothi": {
+  "en": "One variable per shot, or you learn nothing",
+  "es": "Una variable por tiro, o no aprendes nada"
+ },
+ "open_grind_tap_the_menu_add_page_to_home": {
+  "en": "Open Grind, tap the menu → Add page to → Home screen",
+  "es": "Abre Grind, toca el menú → Añadir página a → Pantalla de inicio"
+ },
+ "open_grind_tap_to_bookmark_it_then_long_": {
+  "en": "Open Grind, tap ☆ to bookmark it, then long-press your home screen → Widgets → Chrome → Bookmark, and pick Grind",
+  "es": "Abre Grind, toca ☆ para guardarlo en marcadores, luego mantén presionada tu pantalla de inicio → Widgets → Chrome → Marcador, y elige Grind"
+ },
+ "open_the_shortcuts_app_and_tap": {
+  "en": "Open the Shortcuts app and tap +",
+  "es": "Abre la app Atajos y toca +"
+ },
+ "or_hold_the_grind_and_cut_the_yield_towa": {
+  "en": "Or hold the grind and cut the yield toward 1:1.8 — less water, less extraction.",
+  "es": "O mantén la molienda y corta el rendimiento hacia 1:1,8: menos agua, menos extracción."
+ },
+ "or_hold_the_grind_and_stretch_the_yield_": {
+  "en": "Or hold the grind and stretch the yield toward 1:2.2 — more water through the puck also extracts more.",
+  "es": "O mantén la molienda y estira el rendimiento hacia 1:2,2: más agua por la pastilla también extrae más."
+ },
+ "origin": {
+  "en": "Origin",
+  "es": "Origen"
+ },
+ "origins_ranked_average_rating_by_origin_": {
+  "en": "<div class=\"card\"><h3>Origins, ranked</h3><p class=\"sub\">Average rating by origin, from your beans.</p>",
+  "es": "<div class=\"card\"><h3>Orígenes, en orden</h3><p class=\"sub\">Calificación promedio por origen, según tus granos.</p>"
+ },
+ "other": {
+  "en": "Other",
+  "es": "Otro"
+ },
+ "over_extracted": {
+  "en": "<span class=\"badge bad\">Over-extracted</span>",
+  "es": "<span class=\"badge bad\">Sobreextraído</span>"
+ },
+ "pick_a_family": {
+  "en": "Pick a family",
+  "es": "Elige una familia"
+ },
+ "pre_infusion_s": {
+  "en": "pre_infusion_s",
+  "es": "preinfusion_s"
+ },
+ "pre_infusion_sec": {
+  "en": "Pre-infusion (sec)",
+  "es": "Preinfusión (seg)"
+ },
+ "process": {
+  "en": "Process",
+  "es": "Proceso"
+ },
+ "profile_g_out": {
+  "en": "g out (1:",
+  "es": "g fuera (1:"
+ },
+ "purge_before_and_after_steaming_wipe_mil": {
+  "en": "Purge before and after steaming; wipe milk off immediately — it bakes on",
+  "es": "Purga antes y después de vaporizar; limpia la leche de inmediato: se pega con el calor"
+ },
+ "put_it_on_your_home_screen": {
+  "en": "Put it on your home screen",
+  "es": "Ponlo en tu pantalla de inicio"
+ },
+ "put_on_the_grinder": {
+  "en": "\">Put on the grinder</button>",
+  "es": "\">Poner en el molino</button>"
+ },
+ "ran_fast_at": {
+  "en": "Ran fast at ",
+  "es": "Salió rápido: "
+ },
+ "ran_slow_at": {
+  "en": "Ran slow at ",
+  "es": "Salió lento: "
+ },
+ "rate_shots_to_find_your_best": {
+  "en": "rate shots to find your best",
+  "es": "califica tus tiros para encontrar el mejor"
+ },
+ "rate_this_shot_from_1_to_5_stars": {
+  "en": "Rate this shot from 1 to 5 stars",
+  "es": "Califica este tiro de 1 a 5 estrellas"
+ },
+ "rated": {
+  "en": " rated)</p>",
+  "es": " tiros)</p>"
+ },
+ "rated_shots": {
+  "en": "<div class=\"tile\"><div class=\"k\">Rated shots</div><div class=\"v\">",
+  "es": "<div class=\"tile\"><div class=\"k\">Tiros calificados</div><div class=\"v\">"
+ },
+ "rating": {
+  "en": "Rating",
+  "es": "Calificación"
+ },
+ "rating_2": {
+  "en": "rating",
+  "es": "calificacion"
+ },
+ "ratio": {
+  "en": "Ratio",
+  "es": "Proporción"
+ },
+ "ratio_1": {
+  "en": "Ratio 1:",
+  "es": "La proporción 1:"
+ },
+ "ratio_2": {
+  "en": "</h3><div class=\"ratio\">RATIO ",
+  "es": "</h3><div class=\"ratio\">PROPORCIÓN "
+ },
+ "ratio_3": {
+  "en": "ratio",
+  "es": "proporcion"
+ },
+ "recipes": {
+  "en": "Recipes",
+  "es": "Recetas"
+ },
+ "remove": {
+  "en": "\">Remove</button></div>",
+  "es": "\">Quitar</button></div>"
+ },
+ "remove_and_scrub_the_shower_screen_brush": {
+  "en": "Remove and scrub the shower screen; brush out the grinder burrs; wipe the bean hopper",
+  "es": "Retira y cepilla la ducha; limpia las muelas del molino con un cepillo; limpia la tolva de granos"
+ },
+ "remove_bean": {
+  "en": "\">Remove bean</button></div></article>",
+  "es": "\">Quitar grano</button></div></article>"
+ },
+ "remove_bean_2": {
+  "en": "Remove bean",
+  "es": "Quitar grano"
+ },
+ "restore_backup": {
+  "en": "Restore backup",
+  "es": "Restaurar copia"
+ },
+ "roast_date": {
+  "en": "Roast date",
+  "es": "Fecha de tueste"
+ },
+ "roast_date_is_in_the_future_double_check": {
+  "en": "Roast date is in the future — double-check the bag.",
+  "es": "La fecha de tueste está en el futuro: revisa la bolsa."
+ },
+ "roast_level": {
+  "en": "Roast level",
+  "es": "Nivel de tueste"
+ },
+ "roast_levels_ranked_average_rating_by_ro": {
+  "en": "<div class=\"card\"><h3>Roast levels, ranked</h3><p class=\"sub\">Average rating by roast.</p>",
+  "es": "<div class=\"card\"><h3>Niveles de tueste, en orden</h3><p class=\"sub\">Calificación promedio por tueste.</p>"
+ },
+ "roaster": {
+  "en": "Roaster",
+  "es": "Tostador"
+ },
+ "run_a_few_seconds_of_water_and_wipe_the_": {
+  "en": "Run a few seconds of water and wipe the shower screen with a cloth",
+  "es": "Deja correr unos segundos de agua y limpia la ducha con un paño"
+ },
+ "s": {
+  "en": "s",
+  "es": " s"
+ },
+ "s_2": {
+  "en": "s</b></span>",
+  "es": " s</b></span>"
+ },
+ "s_over_extraction_territory": {
+  "en": "s — over-extraction territory.",
+  "es": " s, territorio de sobreextracción."
+ },
+ "s_pre_infusion": {
+  "en": "s pre-infusion",
+  "es": " s de preinfusión"
+ },
+ "s_target_25_30s": {
+  "en": "s</div><div class=\"n\">target 25–30s</div></div>",
+  "es": " s</div><div class=\"n\">objetivo 25–30 s</div></div>"
+ },
+ "s_under_extraction_territory": {
+  "en": "s — under-extraction territory.",
+  "es": " s, territorio de subextracción."
+ },
+ "save_btn": {
+  "en": "Save",
+  "es": "Guardar"
+ },
+ "save_this_shot": {
+  "en": "Save this shot",
+  "es": "Guardar este tiro"
+ },
+ "second_method_chrome_android": {
+  "en": "Second method — Chrome (Android)",
+  "es": "Segundo método — Chrome (Android)"
+ },
+ "seconds_per_shot_the_shaded_band_is_the_": {
+  "en": "Seconds per shot. The shaded band is the 25–30s window.",
+  "es": "Segundos por tiro. La banda sombreada es la ventana de 25–30 s."
+ },
+ "setup_home_screen": {
+  "en": "Setup &amp; home screen",
+  "es": "Configuración y pantalla de inicio"
+ },
+ "shot_deleted": {
+  "en": "Shot deleted.",
+  "es": "Tiro borrado."
+ },
+ "shot_saved_check_the_advisor_for_your_ne": {
+  "en": "Shot saved. Check the advisor for your next move.",
+  "es": "Tiro guardado. Revisa el asesor para tu próximo movimiento."
+ },
+ "shots": {
+  "en": " shots, ",
+  "es": " tiros, "
+ },
+ "shots_logged": {
+  "en": "<div class=\"tile\"><div class=\"k\">Shots logged</div><div class=\"v\">",
+  "es": "<div class=\"tile\"><div class=\"k\">Tiros registrados</div><div class=\"v\">"
+ },
+ "sits_in_the_classic_range": {
+  "en": " sits in the classic range.",
+  "es": " está en el rango clásico."
+ },
+ "star": {
+  "en": " star",
+  "es": " estrella"
+ },
+ "steam_wand": {
+  "en": "Steam wand",
+  "es": "Lanza de vapor"
+ },
+ "symptom": {
+  "en": "Symptom",
+  "es": "Síntoma"
+ },
+ "tap_a_family_to_see_the_words_tasters_us": {
+  "en": "Tap a family to see the words tasters use for it — then use them in your shot notes.",
+  "es": "Toca una familia para ver las palabras que usan los catadores, y úsalas en las notas de tus tiros."
+ },
+ "tap_again_this_wipes_everything": {
+  "en": "Tap again — this wipes everything",
+  "es": "Toca de nuevo: esto borra todo"
+ },
+ "tap_again_to_delete": {
+  "en": "Tap again to delete",
+  "es": "Toca de nuevo para borrar"
+ },
+ "tap_again_to_remove": {
+  "en": "Tap again to remove",
+  "es": "Toca de nuevo para quitar"
+ },
+ "tap_the_shortcut_name_rename_it_grind_th": {
+  "en": "Tap the shortcut name, rename it Grind, then choose Add to Home Screen",
+  "es": "Toca el nombre del atajo, ponle Grind, luego elige Añadir a pantalla de inicio"
+ },
+ "target_1_2": {
+  "en": "target 1 : 2",
+  "es": "objetivo 1 : 2"
+ },
+ "target_25_30_sec": {
+  "en": "target 25–30 sec",
+  "es": "objetivo 25–30 seg"
+ },
+ "taste": {
+  "en": "taste",
+  "es": "sabor"
+ },
+ "taste_balance": {
+  "en": "Taste balance",
+  "es": "Equilibrio de sabor"
+ },
+ "taste_balanced": {
+  "en": "Balanced",
+  "es": "Equilibrado"
+ },
+ "taste_bitter": {
+  "en": "Bitter",
+  "es": "Amargo"
+ },
+ "taste_bitter_2": {
+  "en": "Taste bitter?",
+  "es": "¿Sabe amargo?"
+ },
+ "taste_first_numbers_second_find_your_sym": {
+  "en": "Taste first, numbers second. Find your symptom, make the one fix, pull again.",
+  "es": "Primero el sabor, después los números. Encuentra tu síntoma, haz el único arreglo y tira de nuevo."
+ },
+ "taste_profile": {
+  "en": "Taste profile",
+  "es": "Perfil de sabor"
+ },
+ "taste_sour": {
+  "en": "Sour",
+  "es": "Ácido"
+ },
+ "taste_sour_2": {
+  "en": "Taste sour?",
+  "es": "¿Sabe ácido?"
+ },
+ "tasted": {
+  "en": " · tasted ",
+  "es": " · sabor "
+ },
+ "tastes_bitter_the_classic_over_extractio": {
+  "en": "Tastes bitter: the classic over-extraction signal.",
+  "es": "Sabe amargo: la señal clásica de sobreextracción."
+ },
+ "tastes_sour_the_classic_under_extraction": {
+  "en": "Tastes sour: the classic under-extraction signal.",
+  "es": "Sabe ácido: la señal clásica de subextracción."
+ },
+ "tasting_notes": {
+  "en": "Tasting notes",
+  "es": "Notas de cata"
+ },
+ "that_file_doesn_t_look_like_a_backup_fro": {
+  "en": "That file doesn't look like a backup from this app.",
+  "es": "Ese archivo no parece una copia de esta app."
+ },
+ "the_1_2_starting_point": {
+  "en": "The 1:2 starting point",
+  "es": "El punto de partida 1:2"
+ },
+ "the_classics": {
+  "en": "The classics",
+  "es": "Los clásicos"
+ },
+ "the_grind_app_espresso_dial_in_log": {
+  "en": "Grind",
+  "es": "Grind"
+ },
+ "the_word_that_keeps_showing_up_in_your_n": {
+  "en": ". The word that keeps showing up in your notes is <strong>",
+  "es": ". La palabra que más se repite en tus notas es <strong>"
+ },
+ "theme_dark": {
+  "en": "Dark",
+  "es": "Oscuro"
+ },
+ "theme_light": {
+  "en": "Light",
+  "es": "Claro"
+ },
+ "theme_system": {
+  "en": "System",
+  "es": "Sistema"
+ },
+ "this_browser_is_blocking_automatic_savin": {
+  "en": "<span class=\"dot\"></span><span>This browser is blocking automatic saving (private mode can do that) — your log will last only while this file stays open. Use <strong>Download backup</strong> in History &amp; trends to keep a copy.</span>",
+  "es": "<span class=\"dot\"></span><span>Este navegador está bloqueando el guardado automático (el modo privado puede hacerlo): tu registro durará solo mientras este archivo esté abierto. Usa <strong>Descargar copia</strong> en Historial y tendencias para guardar una copia.</span>"
+ },
+ "this_is_a_dialed_in_shot_write_down_the_": {
+  "en": "This is a dialed-in shot. Write down the grind setting on the bean's card so you can find it again tomorrow.",
+  "es": "Este tiro está en su punto. Anota el ajuste de molienda en la tarjeta del grano para encontrarlo mañana."
+ },
+ "time": {
+  "en": "Time",
+  "es": "Tiempo"
+ },
+ "time_2": {
+  "en": "<div><dt>Time</dt><dd>",
+  "es": "<div><dt>Tiempo</dt><dd>"
+ },
+ "time_is_in_the_25_30s_window_s_neighborh": {
+  "en": "Time is in the 25–30s window's neighborhood.",
+  "es": "El tiempo está cerca de la ventana de 25–30 s."
+ },
+ "time_s": {
+  "en": "time_s",
+  "es": "tiempo_s"
+ },
+ "time_sec": {
+  "en": "Time (sec)",
+  "es": "Tiempo (seg)"
+ },
+ "top_match": {
+  "en": "<div class=\"tile\"><div class=\"k\">Top match</div><div class=\"v\">",
+  "es": "<div class=\"tile\"><div class=\"k\">Mejor coincidencia</div><div class=\"v\">"
+ },
+ "troubleshooting": {
+  "en": "Troubleshooting",
+  "es": "Solución de problemas"
+ },
+ "two_ways_to_put_it_on_your_home_screen": {
+  "en": "Two ways to put it on your home screen:",
+  "es": "Dos formas de ponerlo en tu pantalla de inicio:"
+ },
+ "under_extracted": {
+  "en": "<span class=\"badge warn\">Under-extracted</span>",
+  "es": "<span class=\"badge warn\">Subextraído</span>"
+ },
+ "unnamed": {
+  "en": "unnamed",
+  "es": "sin nombre"
+ },
+ "unnamed_bean": {
+  "en": "Unnamed bean",
+  "es": "Grano sin nombre"
+ },
+ "unrated_shots_do_not_count": {
+  "en": "</div><div class=\"n\">unrated shots do not count</div></div>",
+  "es": "</div><div class=\"n\">los tiros sin calificar no cuentan</div></div>"
+ },
+ "washed": {
+  "en": "Washed",
+  "es": "Lavado"
+ },
+ "water_temp_c": {
+  "en": "Water temp (°C)",
+  "es": "Temp. del agua (°C)"
+ },
+ "weekly": {
+  "en": "Weekly",
+  "es": "Semanal"
+ },
+ "weekly_monthly": {
+  "en": "Weekly &amp; monthly",
+  "es": "Semanal y mensual"
+ },
+ "weigh_in_weigh_out_time_it_the_ratio_and": {
+  "en": "Weigh in, weigh out, time it. The ratio and a first verdict fill in as you type.",
+  "es": "Pesa la dosis, pesa el resultado y cronometra. La proporción y un primer diagnóstico aparecen mientras escribes."
+ },
+ "wet_hulled": {
+  "en": "Wet-hulled",
+  "es": "Semi-lavado"
+ },
+ "what_did_you_actually_taste_body_sweetne": {
+  "en": "What did you actually taste? Body, sweetness, aftertaste…",
+  "es": "¿Qué probaste realmente? Cuerpo, dulzor, retrogusto…"
+ },
+ "worth_adjusting": {
+  "en": "Worth adjusting",
+  "es": "Vale la pena ajustar"
+ },
+ "yearly": {
+  "en": "Yearly",
+  "es": "Anual"
+ },
+ "yield": {
+  "en": "Yield",
+  "es": "Rendimiento"
+ },
+ "yield_2": {
+  "en": "<div><dt>Yield</dt><dd>",
+  "es": "<div><dt>Rendimiento</dt><dd>"
+ },
+ "yield_dose_per_shot_the_shaded_band_is_1": {
+  "en": "Yield ÷ dose per shot. The shaded band is 1:1.8 – 1:2.2.",
+  "es": "Rendimiento ÷ dosis por tiro. La banda sombreada es 1:1,8 – 1:2,2."
+ },
+ "yield_g": {
+  "en": "yield_g",
+  "es": "rendimiento_g"
+ },
+ "yield_out_g": {
+  "en": "Yield out (g)",
+  "es": "Rendimiento (g)"
+ },
+ "yield_pace": {
+  "en": "Yield pace",
+  "es": "Ritmo de salida"
+ },
+ "you_rate": {
+  "en": "You rate <strong>",
+  "es": "Calificas <strong>"
+ },
+ "your_beans": {
+  "en": "Your beans",
+  "es": "Tus granos"
+ },
+ "your_best_setup_the_highest_rated_shot_i": {
+  "en": "<div class=\"card\"><h3>Your best setup</h3><p class=\"sub\">The highest-rated shot in your log — the recipe to repeat.</p>",
+  "es": "<div class=\"card\"><h3>Tu mejor preparación</h3><p class=\"sub\">El tiro mejor calificado de tu registro — la receta a repetir.</p>"
+ },
+ "your_log_saves_automatically_in_this_bro": {
+  "en": "Your log saves automatically in this browser, on this device — close the file and everything is here when you come back. It lives in this browser only: a different browser or device starts empty, and clearing the browser's site data erases it. Download a backup from ",
+  "es": "Tu registro se guarda automáticamente en este navegador, en este dispositivo: cierra el archivo y todo estará aquí cuando vuelvas. Vive solo en este navegador: otro navegador u otro dispositivo empieza vacío, y borrar los datos del navegador lo elimina. Descarga una copia desde "
+ },
+ "your_note": {
+  "en": "<p class=\"shot-meta\" style=\"margin:8px 0 0\"><strong>Your note:</strong> ",
+  "es": "<p class=\"shot-meta\" style=\"margin:8px 0 0\"><strong>Tu nota:</strong> "
+ },
+ "your_note_for_next_time": {
+  "en": "<p class=\"last-shot\" style=\"margin-top:6px\">Your note for next time: <strong>",
+  "es": "<p class=\"last-shot\" style=\"margin-top:6px\">Tu nota para la próxima: <strong>"
+ },
+ "your_shots_stay_saved_on_this_device_eit": {
+  "en": "Your shots stay saved on this device either way — the shortcut just opens the same file.",
+  "es": "Tus shots quedan guardados en este dispositivo de cualquier forma — el acceso directo solo abre el mismo archivo."
+ },
+ "your_taste_profile": {
+  "en": "Your taste profile",
+  "es": "Tu perfil de sabor"
+ },
+ "your_wishlist_when_a_bag_comes_home_move": {
+  "en": "Your wishlist. When a bag comes home, move it into your beans.",
+  "es": "Tu lista de deseos. Cuando una bolsa llegue a casa, pásala a tus granos."
+ }
+};
+function i18n(key) { var s = STRINGS[key]; if (!s) return key; var v = s[lang]; return v == null ? s.en : v; }
+/* Stored values stay in English (canonical); only the display is translated. */
+function normTaste(v) {
+  if (v === "sour" || v === "Sour" || v === "Ácido" || v === "ácido") return "sour";
+  if (v === "bitter" || v === "Bitter" || v === "Amargo" || v === "amargo") return "bitter";
+  if (v === "balanced" || v === "Balanced" || v === "Equilibrado" || v === "equilibrado") return "balanced";
+  return "";
+}
+function tasteLabel(v) { var k = normTaste(v); return k ? i18n("taste_" + k) : (v || ""); }
+function normFlavor(v) {
+  var i = FLAVOR_NOTES_I18N.en.indexOf(v);
+  if (i >= 0) return v;
+  i = FLAVOR_NOTES_I18N.es.indexOf(v);
+  if (i >= 0) return FLAVOR_NOTES_I18N.en[i];
+  return v;
+}
+function flavorLabel(v) {
+  var c = normFlavor(v);
+  var i = FLAVOR_NOTES_I18N.en.indexOf(c);
+  return i >= 0 ? FLAVOR_NOTES_I18N[lang][i] : v;
+}
+var PROCESS_I18N = { en: ["Washed", "Natural / dry", "Honey", "Anaerobic", "Wet-hulled", "Blend", "Other"], es: ["Lavado", "Natural / seco", "Honey", "Anaeróbico", "Semi-lavado", "Mezcla", "Otro"] };
+var ROAST_I18N = { en: ["Light", "Medium-light", "Medium", "Medium-dark", "Dark"], es: ["Claro", "Medio claro", "Medio", "Medio oscuro", "Oscuro"] };
+function normProcess(v) { var i = PROCESS_I18N.es.indexOf(v); return i >= 0 ? PROCESS_I18N.en[i] : v; }
+function processLabel(v) { if (!v) return ""; var i = PROCESS_I18N.en.indexOf(v); return i >= 0 ? PROCESS_I18N[lang][i] : v; }
+function normRoast(v) { var i = ROAST_I18N.es.indexOf(v); return i >= 0 ? ROAST_I18N.en[i] : v; }
+function roastLabel(v) { if (!v) return ""; var i = ROAST_I18N.en.indexOf(v); return i >= 0 ? ROAST_I18N[lang][i] : v; }
+function normalizeLoadedData() {
+  state.shots.forEach(function (s) {
+    if (s.taste) s.taste = normTaste(s.taste) || s.taste;
+    if (s.flavors) s.flavors = s.flavors.map(function (f) { return normFlavor(f); });
+  });
+  state.beans.forEach(function (b) {
+    if (b.process) b.process = normProcess(b.process);
+    if (b.roast) b.roast = normRoast(b.roast);
+  });
+}
+function applyI18n() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(function (el) { el.innerHTML = i18n(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function (el) { el.setAttribute("placeholder", i18n(el.getAttribute("data-i18n-ph"))); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", i18n(el.getAttribute("data-i18n-aria"))); });
+  document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
+    var on = b.getAttribute("data-lang-btn") === lang;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.classList.toggle("active", on);
+  });
+}
+function setLang(l) {
+  if (l !== "en" && l !== "es") return;
+  lang = l;
+  try { window.localStorage.setItem(LANG_KEY, l); } catch (err) {}
+  RECIPES = RECIPES_I18N[lang];
+  WHEEL = WHEEL_I18N[lang];
+  FIXES = FIXES_I18N[lang];
+  FLAVOR_NOTES = FLAVOR_NOTES_I18N[lang];
+  applyI18n();
+  buildStars(); buildNoteChips();
+  renderRecipes(); renderFixes(); buildWheel(); selectWheel(0);
+  renderAll();
+}
+document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
+  b.addEventListener("click", function () { setLang(b.getAttribute("data-lang-btn")); });
+});
+/* ================= Theme (Light / Dark / System) ================= */
+var THEME_KEY = "grind-theme";
+function applyTheme(t) {
+  if (t !== "light" && t !== "dark") t = "system";
+  if (t === "system") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", t);
+  try { window.localStorage.setItem(THEME_KEY, t); } catch (err) {}
+  document.querySelectorAll("[data-theme-btn]").forEach(function (b) {
+    var on = b.getAttribute("data-theme-btn") === t;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.classList.toggle("active", on);
+  });
+}
+document.querySelectorAll("[data-theme-btn]").forEach(function (b) {
+  b.addEventListener("click", function () { applyTheme(b.getAttribute("data-theme-btn")); });
+});
+(function () {
+  var saved = "system";
+  try { var s = window.localStorage.getItem(THEME_KEY); if (s === "light" || s === "dark" || s === "system") saved = s; } catch (err) {}
+  applyTheme(saved);
+})();
+/* ================= Data ================= */
+var RECIPES_I18N = { en: [
+  { name: "Espresso", ratio: "1 : 2", dose: "18 g", yield_: "36 g", time: "25–30 sec", milk: "None", note: "The base drink everything else is built on. Balanced, syrupy, sweet when dialed in." },
+  { name: "Ristretto", ratio: "1 : 1.5", dose: "18 g", yield_: "27 g", time: "20–25 sec", milk: "None", note: "The first, sweetest part of the shot only. Cut the pump early — thicker, less bitter." },
+  { name: "Lungo", ratio: "1 : 3", dose: "18 g", yield_: "54 g", time: "35–45 sec", milk: "None", note: "A longer pull: lighter body, more bitterness. Some prefer it brewed as a coarse 1:2 plus hot water." },
+  { name: "Americano", ratio: "1 : 2 + water", dose: "18 g", yield_: "36 g", time: "25–30 sec", milk: "120 ml hot water", note: "Espresso poured over hot water keeps the crema on top. Closest thing to filter coffee from your machine." },
+  { name: "Macchiato", ratio: "1 : 2", dose: "18 g", yield_: "36 g", time: "25–30 sec", milk: "1 spoon foam", note: "Espresso 'marked' with a dollop of steamed-milk foam. The coffee still runs the show." },
+  { name: "Cortado", ratio: "1 : 2", dose: "18 g", yield_: "36 g", time: "25–30 sec", milk: "60 ml warm milk", note: "Equal parts espresso and silky warm milk in a small glass. Cuts acidity without hiding the coffee." },
+  { name: "Cappuccino", ratio: "1 : 2", dose: "18 g", yield_: "36 g", time: "25–30 sec", milk: "60 ml milk + 60 ml foam", note: "Thirds: espresso, steamed milk, airy foam. Dust with cocoa if that's your house style." },
+  { name: "Caffè Latte", ratio: "1 : 2", dose: "18 g", yield_: "36 g", time: "25–30 sec", milk: "180 ml milk, thin foam", note: "The milkiest of the classics. Mostly steamed milk with a whisper of foam — the espresso is a base note." }
+], es: [
+  { name: "Espresso", ratio: "1 : 2", dose: "18 g", yield_: "36 g", time: "25–30 seg", milk: "Nada", note: "La bebida base sobre la que se construye todo lo demás. Equilibrado, con cuerpo de jarabe y dulce cuando está bien ajustado." },
+  { name: "Ristretto", ratio: "1 : 1,5", dose: "18 g", yield_: "27 g", time: "20–25 seg", milk: "Nada", note: "Solo la primera parte del tiro, la más dulce. Corta la bomba antes: más denso y menos amargo." },
+  { name: "Lungo", ratio: "1 : 3", dose: "18 g", yield_: "54 g", time: "35–45 seg", milk: "Nada", note: "Un tiro más largo: cuerpo más ligero y más amargor. Algunos lo prefieren como un 1:2 grueso más agua caliente." },
+  { name: "Americano", ratio: "1 : 2 + agua", dose: "18 g", yield_: "36 g", time: "25–30 seg", milk: "120 ml de agua caliente", note: "El espresso servido sobre agua caliente mantiene la crema arriba. Lo más parecido a un café filtrado desde tu máquina." },
+  { name: "Macchiato", ratio: "1 : 2", dose: "18 g", yield_: "36 g", time: "25–30 seg", milk: "1 cucharada de espuma", note: "Espresso «marcado» con un toque de espuma de leche vaporizada. El café sigue siendo el protagonista." },
+  { name: "Cortado", ratio: "1 : 2", dose: "18 g", yield_: "36 g", time: "25–30 seg", milk: "60 ml de leche tibia", note: "Partes iguales de espresso y leche tibia y sedosa en un vaso pequeño. Corta la acidez sin esconder el café." },
+  { name: "Capuchino", ratio: "1 : 2", dose: "18 g", yield_: "36 g", time: "25–30 seg", milk: "60 ml de leche + 60 ml de espuma", note: "En tercios: espresso, leche vaporizada y espuma aireada. Espolvorea cacao si ese es el estilo de tu casa." },
+  { name: "Caffè Latte", ratio: "1 : 2", dose: "18 g", yield_: "36 g", time: "25–30 seg", milk: "180 ml de leche, espuma fina", note: "El más lechoso de los clásicos. Casi todo leche vaporizada con un susurro de espuma: el espresso es una nota de fondo." }
+] };
+var RECIPES = RECIPES_I18N[lang];
+
+var WHEEL_I18N = { en: [
+  { name: "Sweet", color: "#c98a2d", words: ["Vanilla", "Caramel", "Honey", "Brown sugar", "Molasses", "Milk chocolate"], desc: "The family you want front and center in a well-extracted shot. No sweetness at all usually means under-extraction." },
+  { name: "Fruity", color: "#b4502e", words: ["Berry", "Cherry", "Citrus", "Stone fruit", "Apple", "Tropical"], desc: "Bright and juicy notes, common in lighter roasts and African coffees. Fruit is good; sharp sourness is a different signal." },
+  { name: "Floral", color: "#a86a8c", words: ["Jasmine", "Rose", "Lavender", "Orange blossom", "Bergamot"], desc: "Delicate aromatics that show up in washed Ethiopians and geshas. First thing lost when beans go stale." },
+  { name: "Nutty & cocoa", color: "#8a5a33", words: ["Almond", "Hazelnut", "Cocoa", "Peanut", "Dark chocolate", "Walnut"], desc: "The comfort zone of medium roasts and most blends. If every shot tastes only like this, try a lighter, fresher bean." },
+  { name: "Roasted", color: "#6e4a2f", words: ["Toast", "Malt", "Smoke", "Tobacco", "Cedar wood"], desc: "Flavors from the roast itself. A little is depth; a lot usually means the roast is dark or the shot ran hot and long." },
+  { name: "Spices", color: "#9c6b1e", words: ["Cinnamon", "Clove", "Nutmeg", "Black pepper", "Cardamom"], desc: "Warm spice notes common in Indonesian and some Latin American coffees. Often appears in the finish." },
+  { name: "Sour & fermented", color: "#7d8c2f", words: ["Wine", "Yogurt", "Vinegar", "Green apple", "Funky", "Boozy"], desc: "A little wine-like brightness is prized in natural and anaerobic coffees. Vinegar or harsh sourness points to under-extraction." },
+  { name: "Green & vegetal", color: "#4f7a3a", words: ["Fresh herbs", "Grass", "Green pepper", "Cucumber", "Peas"], desc: "Usually a flaw in espresso — underdeveloped roast or under-extraction. Worth noting so you can spot it leaving." },
+  { name: "Earthy", color: "#5d5142", words: ["Soil", "Leather", "Mushroom", "Wet wood", "Pipe tobacco"], desc: "Heavy, deep notes typical of wet-hulled Indonesian coffees. Charming in balance, muddy when it takes over." }
+], es: [
+  { name: "Dulce", color: "#c98a2d", words: ["Vainilla", "Caramelo", "Miel", "Azúcar moreno", "Melaza", "Chocolate con leche"], desc: "La familia que quieres al frente en un tiro bien extraído. Si no hay nada de dulzor, casi siempre es subextracción." },
+  { name: "Frutal", color: "#b4502e", words: ["Bayas", "Cereza", "Cítricos", "Fruta de hueso", "Manzana", "Tropical"], desc: "Notas brillantes y jugosas, comunes en tuestes claros y cafés africanos. La fruta es buena; la acidez punzante es otra señal." },
+  { name: "Floral", color: "#a86a8c", words: ["Jazmín", "Rosa", "Lavanda", "Azahar", "Bergamota"], desc: "Aromas delicados que aparecen en etíopes lavados y geshas. Es lo primero que se pierde cuando el grano envejece." },
+  { name: "Nueces y cacao", color: "#8a5a33", words: ["Almendra", "Avellana", "Cacao", "Maní", "Chocolate oscuro", "Nuez"], desc: "La zona de confort de los tuestes medios y la mayoría de las mezclas. Si todos tus tiros saben solo a esto, prueba un grano más claro y fresco." },
+  { name: "Tostado", color: "#6e4a2f", words: ["Tostada", "Malta", "Humo", "Tabaco", "Madera de cedro"], desc: "Sabores que vienen del tueste mismo. Un poco es profundidad; mucho suele significar tueste oscuro o un tiro caliente y largo." },
+  { name: "Especias", color: "#9c6b1e", words: ["Canela", "Clavo", "Nuez moscada", "Pimienta negra", "Cardamomo"], desc: "Notas cálidas de especias, comunes en cafés de Indonesia y algunos latinoamericanos. Suelen aparecer en el final." },
+  { name: "Ácido y fermentado", color: "#7d8c2f", words: ["Vino", "Yogur", "Vinagre", "Manzana verde", "Fermentado", "Licoroso"], desc: "Un poco de brillo vinoso se aprecia en cafés naturales y anaeróbicos. El vinagre o la acidez áspera apuntan a subextracción." },
+  { name: "Verde y vegetal", color: "#4f7a3a", words: ["Hierbas frescas", "Pasto", "Pimiento verde", "Pepino", "Guisantes"], desc: "Casi siempre un defecto en espresso: tueste poco desarrollado o subextracción. Vale la pena anotarlo para notar cuando desaparece." },
+  { name: "Terroso", color: "#5d5142", words: ["Tierra", "Cuero", "Champiñón", "Madera húmeda", "Tabaco de pipa"], desc: "Notas pesadas y profundas, típicas de los cafés indonesios semi-lavados. Encantador en equilibrio, turbio cuando domina." }
+] };
+var WHEEL = WHEEL_I18N[lang];
+
+var FIXES_I18N = { en: [
+  { sym: "Sour, sharp, salty — shot ran fast (under ~22 sec)", cause: "Under-extraction: water rushed through and left the good flavors behind", fix: "Grind finer. If it's still sour at 30 seconds, raise yield toward 1:2.5 and check the water is hot enough (~93°C)." },
+  { sym: "Bitter, dry, harsh — shot ran slow (over ~33 sec)", cause: "Over-extraction: water sat too long and pulled out bitter compounds", fix: "Grind coarser. If time is already in range, shorten the ratio toward 1:1.8 or drop temperature a degree." },
+  { sym: "Sour AND bitter in the same cup", cause: "Channeling: water found a crack in the puck and blasted through it, over- and under-extracting at once", fix: "Fix puck prep, not the grinder: distribute grounds evenly (WDT if you have one), level, tamp flat and firm." },
+  { sym: "Thin, watery, no body", cause: "Ratio too long, or dose too low for the basket", fix: "Aim back at 1:2. Dose up 0.5g at a time and leave headroom — the puck shouldn't press the shower screen." },
+  { sym: "Little or no crema", cause: "Stale beans, most of the time", fix: "Use beans 7–21 days off roast, stored airtight away from light. Fresh beans fix this more than any setting." },
+  { sym: "Spraying, spurting, messy shot (bottomless portafilter)", cause: "Channeling from clumps or an uneven tamp", fix: "Break up clumps, distribute, tamp level. Don't knock the portafilter after tamping — it cracks the puck." },
+  { sym: "Tastes great one day, off the next", cause: "Beans aging and weather shifting the grind — normal, not your fault", fix: "Re-dial in small steps each morning. This log is exactly how you spot the drift: compare today's grind to the last good shot." },
+  { sym: "Rubbery, dirty, ashtray taste in every drink", cause: "Rancid coffee oils built up in the group and portafilter", fix: "Detergent backflush and soak the portafilter and baskets (see Machine care below). Milk drinks hide it; straight shots won't." }
+], es: [
+  { sym: "Ácido, punzante, salado — el tiro salió rápido (menos de ~22 seg)", cause: "Subextracción: el agua pasó demasiado rápido y dejó atrás los buenos sabores", fix: "Muele más fino. Si sigue ácido a los 30 segundos, sube el rendimiento hacia 1:2,5 y revisa que el agua esté bastante caliente (~93 °C)." },
+  { sym: "Amargo, seco, áspero — el tiro salió lento (más de ~33 seg)", cause: "Sobreextracción: el agua estuvo demasiado tiempo y sacó los compuestos amargos", fix: "Muele más grueso. Si el tiempo ya está en rango, acorta la proporción hacia 1:1,8 o baja la temperatura un grado." },
+  { sym: "Ácido Y amargo en la misma taza", cause: "Canalización: el agua encontró una grieta en la pastilla y pasó a chorro, sobreextrayendo y subextrayendo a la vez", fix: "Arregla la preparación de la pastilla, no el molino: distribuye el café parejo (con WDT si tienes), nivela y compacta plano y firme." },
+  { sym: "Fino, aguado, sin cuerpo", cause: "Proporción demasiado larga, o dosis demasiado baja para la canasta", fix: "Vuelve a apuntar a 1:2. Sube la dosis de 0,5 g en 0,5 g y deja espacio: la pastilla no debe presionar la ducha." },
+  { sym: "Poca crema o nada", cause: "Granos viejos, la mayoría de las veces", fix: "Usa granos de 7 a 21 días desde el tueste, guardados herméticos y lejos de la luz. El grano fresco arregla esto más que cualquier ajuste." },
+  { sym: "Salpicaduras y chorros desordenados (portafiltro sin fondo)", cause: "Canalización por grumos o un compactado disparejo", fix: "Rompe los grumos, distribuye y compacta nivelado. No golpees el portafiltro después de compactar: agrieta la pastilla." },
+  { sym: "Un día sabe increíble y al siguiente no", cause: "El grano envejece y el clima cambia la molienda: es normal, no es tu culpa", fix: "Reajusta en pasos pequeños cada mañana. Este registro es justo para detectar la deriva: compara la molienda de hoy con el último tiro bueno." },
+  { sym: "Sabor a goma, sucio, a cenicero en todas las bebidas", cause: "Aceites de café rancios acumulados en el grupo y el portafiltro", fix: "Retrolavado con detergente y remojo del portafiltro y las canastas (ver Cuidado de la máquina). Las bebidas con leche lo esconden; los tiros solos no." }
+] };
+var FIXES = FIXES_I18N[lang];
+
+var FLAVOR_NOTES_I18N = { en: ["Caramel", "Dark chocolate", "Milk chocolate", "Cherry", "Berry", "Citrus", "Stone fruit", "Vanilla", "Hazelnut", "Almond", "Honey", "Brown sugar", "Floral", "Smoky", "Earthy", "Spicy"], es: ["Caramelo", "Chocolate oscuro", "Chocolate con leche", "Cereza", "Bayas", "Cítricos", "Fruta de hueso", "Vainilla", "Avellana", "Almendra", "Miel", "Azúcar moreno", "Floral", "Ahumado", "Terroso", "Especiado"] };
+var FLAVOR_NOTES = FLAVOR_NOTES_I18N[lang];
+
+/* ================= State (saved automatically on this device) ================= */
+var STORAGE_KEY = "espresso-dial-in-log-v1";
+var STORAGE_KEY_ES = "espresso-dial-in-log-es-v1"; /* key used by the Spanish-only file; its saves are read and normalized on load */
+var storageOK = true;
+var state = { beans: [], shots: [], wishlist: [], currentBeanId: null };
+var uid = 1;
+function nextId() { return uid++; }
+
+function loadState() {
+  try {
+    var raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) raw = window.localStorage.getItem(STORAGE_KEY_ES);
+    if (!raw) return;
+    var data = JSON.parse(raw);
+    if (!data || !Array.isArray(data.shots) || !Array.isArray(data.beans)) return;
+    state = {
+      beans: data.beans || [],
+      shots: data.shots || [],
+      wishlist: data.wishlist || [],
+      currentBeanId: data.currentBeanId || null
+    };
+    state.shots.concat(state.beans, state.wishlist).forEach(function (x) {
+      if (x && typeof x.id === "number" && x.id >= uid) uid = x.id + 1;
+    });
+    normalizeLoadedData();
+  } catch (err) {
+    storageOK = false;
+  }
+}
+function saveState() {
+  if (!storageOK) { updateSaveNote(false); return; }
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    updateSaveNote(true);
+  } catch (err) {
+    storageOK = false;
+    updateSaveNote(false);
+  }
+}
+function updateSaveNote(saved) {
+  var el = document.getElementById("saveNote");
+  if (!el) return;
+  if (!storageOK || saved === false) {
+    el.className = "save-note warn-note";
+    el.innerHTML = i18n("this_browser_is_blocking_automatic_savin");
+    return;
+  }
+  var now = new Date();
+  var when = now.toLocaleTimeString(lang, { hour: "numeric", minute: "2-digit" });
+  el.className = "save-note";
+  el.innerHTML = i18n("auto_save_on_everything_is_stored_in_thi") + when + ".</span>";
+}
+loadState();
+
+var formState = { taste: "", rating: 0, notes: [] };
+
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function num(v) { var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+function ratioOf(shot) { return shot.dose > 0 ? shot.yieldOut / shot.dose : 0; }
+
+var toastTimer = null;
+function toast(msg) {
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+}
+
+/* ================= Tabs ================= */
+var tabBtns = document.querySelectorAll("nav.tabs button");
+tabBtns.forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    tabBtns.forEach(function (b) { b.setAttribute("aria-selected", "false"); });
+    btn.setAttribute("aria-selected", "true");
+    document.querySelectorAll("section.panel").forEach(function (p) { p.classList.remove("active"); });
+    $("panel-" + btn.getAttribute("data-tab")).classList.add("active");
+  });
+});
+function goTab(name) {
+  tabBtns.forEach(function (b) { if (b.getAttribute("data-tab") === name) b.click(); });
+}
+
+/* ================= Shot form ================= */
+function buildStars() {
+  var row = $("starRow"); row.innerHTML = "";
+  for (var i = 1; i <= 5; i++) {
+    (function (i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = "★";
+      b.setAttribute("aria-label", i + i18n("star") + (i > 1 ? "s" : ""));
+      b.setAttribute("aria-pressed", formState.rating >= i ? "true" : "false");
+      if (formState.rating >= i) b.classList.add("on");
+      b.addEventListener("click", function () {
+        formState.rating = (formState.rating === i) ? 0 : i;
+        buildStars();
+      });
+      row.appendChild(b);
+    })(i);
+  }
+}
+function buildNoteChips() {
+  var box = $("noteChips"); box.innerHTML = "";
+  FLAVOR_NOTES.forEach(function (n, i) {
+    var key = FLAVOR_NOTES_I18N.en[i]; /* flavors are stored by their English name */
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = n;
+    var on = formState.notes.indexOf(key) >= 0;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.addEventListener("click", function () {
+      var idx = formState.notes.indexOf(key);
+      if (idx >= 0) formState.notes.splice(idx, 1); else formState.notes.push(key);
+      buildNoteChips();
+    });
+    box.appendChild(b);
+  });
+}
+$("tasteSeg").querySelectorAll("button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var v = b.getAttribute("data-taste");
+    formState.taste = (formState.taste === v) ? "" : v;
+    $("tasteSeg").querySelectorAll("button").forEach(function (x) {
+      x.setAttribute("aria-pressed", x.getAttribute("data-taste") === formState.taste ? "true" : "false");
+    });
+    liveVerdict();
+  });
+});
+
+function assess(dose, yieldOut, time, taste) {
+  var issues = [], good = [];
+  var ratio = dose > 0 ? yieldOut / dose : 0;
+  if (time > 0) {
+    if (time < 22) issues.push(i18n("ran_fast_at") + time + i18n("s_under_extraction_territory"));
+    else if (time > 33) issues.push(i18n("ran_slow_at") + time + i18n("s_over_extraction_territory"));
+    else good.push(i18n("time_is_in_the_25_30s_window_s_neighborh"));
+  }
+  if (ratio > 0) {
+    if (ratio < 1.6) issues.push(i18n("ratio_1") + ratio.toFixed(1) + i18n("is_tight_ristretto_range_can_taste_inten"));
+    else if (ratio > 2.4) issues.push(i18n("ratio_1") + ratio.toFixed(1) + i18n("is_long_risks_thin_bitter_cups"));
+    else good.push(i18n("ratio_1") + ratio.toFixed(1) + i18n("sits_in_the_classic_range"));
+  }
+  if (taste === "sour") issues.push(i18n("tastes_sour_the_classic_under_extraction"));
+  if (taste === "bitter") issues.push(i18n("tastes_bitter_the_classic_over_extractio"));
+  if (taste === "balanced") good.push(i18n("balanced_taste_you_re_close_change_nothi"));
+  return { ratio: ratio, issues: issues, good: good };
+}
+function adviceFor(dose, yieldOut, time, taste) {
+  var tips = [];
+  var ratio = dose > 0 ? yieldOut / dose : 0;
+  var under = (taste === "sour") || time > 0 && time < 22;
+  var over = (taste === "bitter") || time > 0 && time > 33;
+  if (under && over) {
+    tips.push(i18n("fast_and_bitter_or_slow_and_sour_togethe"));
+  } else if (under) {
+    tips.push(i18n("grind_one_step_finer_and_keep_dose_and_y"));
+    if (ratio > 0 && ratio < 1.9) tips.push(i18n("or_hold_the_grind_and_stretch_the_yield_"));
+  } else if (over) {
+    tips.push(i18n("grind_one_step_coarser_and_keep_everythi"));
+    if (ratio > 2.1) tips.push(i18n("or_hold_the_grind_and_cut_the_yield_towa"));
+  }
+  if (time >= 22 && time <= 33 && ratio >= 1.6 && ratio <= 2.4 && taste === "balanced") {
+    tips.push(i18n("this_is_a_dialed_in_shot_write_down_the_"));
+  }
+  if (tips.length === 0) tips.push(i18n("change_one_variable_next_shot_grind_firs"));
+  return tips;
+}
+
+function liveVerdict() {
+  var dose = num($("fDose").value), y = num($("fYield").value), t = num($("fTime").value);
+  $("roRatio").textContent = dose > 0 && y > 0 ? "1 : " + (y / dose).toFixed(1) : "—";
+  $("roFlow").textContent = t > 0 ? t + " s" : "—";
+  $("roPace").textContent = t > 0 && y > 0 ? (y / t).toFixed(1) + " g/s" : "—";
+  var box = $("liveVerdict");
+  if (!(dose > 0 && y > 0 && t > 0)) { box.className = "verdict"; box.innerHTML = ""; return; }
+  var a = assess(dose, y, t, formState.taste);
+  var cls = a.issues.length === 0 ? "good" : (a.issues.length === 1 ? "warn" : "bad");
+  var head = a.issues.length === 0 ? i18n("in_the_zone") : (formState.taste === "balanced" ? i18n("close_small_tweaks") : i18n("worth_adjusting"));
+  box.className = "verdict show " + cls;
+  box.innerHTML = "<strong>" + head + "</strong>" + esc(a.issues.concat(a.good).join(" "));
+}
+["fDose", "fYield", "fTime"].forEach(function (id) { $(id).addEventListener("input", liveVerdict); });
+
+function setWhenDefault() {
+  var d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  $("fWhen").value = d.toISOString().slice(0, 16);
+}
+
+$("shotForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var dose = num($("fDose").value), y = num($("fYield").value), t = num($("fTime").value);
+  if (!(dose > 0 && y > 0 && t > 0)) { toast(i18n("add_dose_yield_and_time_those_three_make")); return; }
+  var whenVal = $("fWhen").value ? new Date($("fWhen").value) : new Date();
+  var shot = {
+    id: nextId(),
+    bean: $("fBean").value.trim(),
+    dose: dose, yieldOut: y, time: t,
+    grind: $("fGrind").value.trim(),
+    temp: num($("fTemp").value) || null,
+    pre: num($("fPre").value) || 0,
+    taste: formState.taste, rating: formState.rating,
+    notes: $("fNotes").value.trim(),
+    flavors: formState.notes.slice(),
+    change: $("fChange").value.trim(),
+    when: whenVal.toISOString()
+  };
+  state.shots.push(shot);
+  /* Keep the working setup, clear the per-shot fields */
+  $("fYield").value = ""; $("fTime").value = ""; $("fNotes").value = ""; $("fChange").value = "";
+  formState.taste = ""; formState.rating = 0; formState.notes = [];
+  $("tasteSeg").querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+  buildStars(); buildNoteChips(); setWhenDefault(); liveVerdict();
+  renderAll();
+  toast(i18n("shot_saved_check_the_advisor_for_your_ne"));
+});
+</script>
+
+<script>
+"use strict";
+/* ================= Rendering ================= */
+function fmtWhen(iso) {
+  var d = new Date(iso);
+  return d.toLocaleDateString(lang, { month: "short", day: "numeric" }) + ", " +
+         d.toLocaleTimeString(lang, { hour: "numeric", minute: "2-digit" });
+}
+function starsStr(n) {
+  var s = "";
+  for (var i = 1; i <= 5; i++) s += i <= n ? "★" : "☆";
+  return s;
+}
+function verdictBadge(shot) {
+  var a = assess(shot.dose, shot.yieldOut, shot.time, shot.taste);
+  if (shot.taste === "balanced" && a.issues.length <= 1) return i18n("dialed_in");
+  if (shot.taste === "sour") return i18n("under_extracted");
+  if (shot.taste === "bitter") return i18n("over_extracted");
+  if (a.issues.length === 0) return i18n("in_range");
+  return i18n("logged");
+}
+
+function renderHero() {
+  var n = state.shots.length;
+  var rated = state.shots.filter(function (s) { return s.rating > 0; });
+  var avgR = rated.length ? (rated.reduce(function (a, s) { return a + s.rating; }, 0) / rated.length).toFixed(1) : "—";
+  var dialed = state.shots.filter(function (s) { return s.taste === "balanced"; }).length;
+  $("heroStats").innerHTML =
+    "<span><strong>" + n + "</strong> " + (n === 1 ? i18n("hero_shot_one") : i18n("hero_shot_other")) + "</span>" +
+    "<span><strong>" + state.beans.length + "</strong> " + (state.beans.length === 1 ? i18n("hero_bean_one") : i18n("hero_bean_other")) + "</span>" +
+    "<span><strong>" + avgR + "</strong> " + i18n("hero_avg_rating") + "</span>" +
+    "<span><strong>" + dialed + "</strong> " + (dialed === 1 ? i18n("hero_balanced_one") : i18n("hero_balanced_other")) + "</span>";
+}
+
+function renderAdvisor() {
+  var box = $("advisorBody");
+  if (!state.shots.length) {
+    box.innerHTML = i18n("log_your_first_shot_and_this_card_reads__2");
+    return;
+  }
+  var s = state.shots[state.shots.length - 1];
+  var r = ratioOf(s);
+  var tips = adviceFor(s.dose, s.yieldOut, s.time, s.taste);
+  var html = i18n("last_shot") + esc(s.bean || i18n("unnamed_bean")) + "</strong> — " +
+    s.dose + i18n("g_in") + s.yieldOut + i18n("advisor_g_out") + r.toFixed(1) + "), " + s.time + i18n("s") +
+    (s.grind ? i18n("grind") + esc(s.grind) : "") +
+    (s.taste ? i18n("tasted") + tasteLabel(s.taste).toLowerCase() : "") +
+    (s.rating ? ' · <span class="star-show">' + starsStr(s.rating) + "</span>" : "") + "</p>";
+  if (s.change) html += i18n("your_note_for_next_time") + esc(s.change) + "</strong></p>";
+  html += "<ul>" + tips.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+  box.innerHTML = html;
+}
+
+function renderStats() {
+  var shots = state.shots;
+  var box = $("statTiles");
+  if (!shots.length) {
+    box.innerHTML = "";
+    return;
+  }
+  var avgRatio = shots.reduce(function (a, s) { return a + ratioOf(s); }, 0) / shots.length;
+  var avgTime = shots.reduce(function (a, s) { return a + s.time; }, 0) / shots.length;
+  var best = shots.slice().sort(function (a, b) { return b.rating - a.rating; })[0];
+  var dialed = shots.filter(function (s) { return s.taste === "balanced"; }).length;
+  box.innerHTML =
+    i18n("shots_logged") + shots.length + i18n("keep_the_streak_going") +
+    i18n("average_ratio_1") + avgRatio.toFixed(1) + i18n("across_all_beans") +
+    i18n("average_time") + avgTime.toFixed(0) + i18n("s_target_25_30s") +
+    i18n("balanced_shots") + dialed + '</div><div class="n">' +
+      (best && best.rating ? i18n("best") + esc(best.bean || i18n("unnamed")) + " " + starsStr(best.rating) : i18n("rate_shots_to_find_your_best")) + "</div></div>";
+}
+
+/* ================= Taste profile (built from the log itself) ================= */
+function renderProfile() {
+  var box = $("profileBody");
+  var rated = state.shots.filter(function (s) { return s.rating > 0; });
+  if (!rated.length) {
+    box.innerHTML = i18n("no_taste_profile_yet_log_a_few_shots_and");
+    return;
+  }
+  function beanFor(shotBean) {
+    if (!shotBean) return null;
+    var found = null;
+    state.beans.forEach(function (x) { if (x.label === shotBean) found = x; });
+    if (!found) state.beans.forEach(function (x) { if (x.name === shotBean) found = x; });
+    return found;
+  }
+  var byBean = {};
+  rated.forEach(function (s) {
+    var key = s.bean || i18n("unnamed_bean");
+    byBean[key] = byBean[key] || { name: key, total: 0, n: 0 };
+    byBean[key].total += s.rating; byBean[key].n++;
+  });
+  var beans = Object.keys(byBean).map(function (k) {
+    var b = byBean[k];
+    b.avg = b.total / b.n;
+    b.match = Math.round(b.avg / 5 * 100);
+    return b;
+  }).sort(function (a, b) { return b.avg - a.avg || b.n - a.n; });
+  var top = beans[0];
+  var flavors = {};
+  rated.forEach(function (s) { (s.flavors || []).forEach(function (f) { flavors[f] = (flavors[f] || 0) + 1; }); });
+  var topFlavors = Object.keys(flavors).map(function (k) { return { name: k, n: flavors[k] }; })
+    .sort(function (a, b) { return b.n - a.n; }).slice(0, 5);
+  function rankBy(field) {
+    var acc = {};
+    rated.forEach(function (s) {
+      var b = beanFor(s.bean);
+      if (!b || !b[field]) return;
+      var val = field === "roast" ? normRoast(b[field]) : b[field];
+      acc[val] = acc[val] || { total: 0, n: 0 };
+      acc[val].total += s.rating; acc[val].n++;
+    });
+    return Object.keys(acc).map(function (k) { return { name: k, avg: acc[k].total / acc[k].n, n: acc[k].n }; })
+      .sort(function (a, b) { return b.avg - a.avg; }).slice(0, 3);
+  }
+  var topOrigins = rankBy("origin");
+  var topRoasts = rankBy("roast");
+  var best = rated.slice().sort(function (a, b) { return b.rating - a.rating; })[0];
+  var avgRating = (rated.reduce(function (a, s) { return a + s.rating; }, 0) / rated.length).toFixed(1);
+  var line = i18n("you_rate") + esc(top.name) + i18n("highest");
+  if (topOrigins.length) line += i18n("and") + esc(topOrigins[0].name) + i18n("is_your_best_origin_so_far");
+  if (topFlavors.length) line += i18n("the_word_that_keeps_showing_up_in_your_n") + esc(flavorLabel(topFlavors[0].name).toLowerCase()) + "</strong>";
+  line += ".";
+  var html = '<p class="profile-line">' + line + "</p>";
+  html += '<div class="stat-tiles">' +
+    i18n("rated_shots") + rated.length + i18n("unrated_shots_do_not_count") +
+    i18n("average_rating") + avgRating + i18n("across_rated_shots") +
+    i18n("top_match") + top.match + '%</div><div class="n">' + esc(top.name) + "</div></div>" +
+    i18n("best_ratio_1") + ratioOf(best).toFixed(1) + '</div><div class="n">' + best.time + "s · " + esc(best.bean || i18n("unnamed")) + "</div></div></div>";
+  html += '<div class="grid two" style="margin-top:16px">';
+  html += i18n("bean_match_scores_your_average_rating_pe");
+  html += beans.map(function (b) {
+    return '<div class="match-row"><div class="match-top"><span class="match-name">' + esc(b.name) + '</span><span class="match-score">' + b.match + '%</span></div>' +
+      '<div class="match-bar"><div class="match-fill" style="width:' + b.match + '%"></div></div>' +
+      '<p class="match-meta">' + starsStr(Math.round(b.avg)) + " " + b.avg.toFixed(1) + " " + i18n("match_avg") + " · " + b.n + " " + (b.n === 1 ? i18n("match_rated_one") : i18n("match_rated_other")) + "</p></div>";
+  }).join("");
+  html += "</div>";
+  html += '<div class="grid">';
+  html += i18n("your_best_setup_the_highest_rated_shot_i") +
+    '<p style="margin:0 0 6px"><strong>' + esc(best.bean || i18n("unnamed_bean")) + '</strong> ' + starsStr(best.rating) + "</p>" +
+    '<p class="shot-meta" style="margin:0">' + best.dose + i18n("g_in_2") + best.yieldOut + i18n("profile_g_out") + ratioOf(best).toFixed(1) + ") · " + best.time + "s" +
+    (best.grind ? i18n("grind_2") + esc(best.grind) : "") + (best.temp ? " · " + best.temp + "°C" : "") + "</p>" +
+    (best.change ? i18n("your_note") + esc(best.change) + "</p>" : "") + "</div>";
+  if (topFlavors.length) {
+    html += i18n("flavors_you_keep_finding_the_notes_you_t") +
+      topFlavors.map(function (f) { return '<span class="chip static">' + esc(flavorLabel(f.name)) + " ×" + f.n + "</span>"; }).join("") + "</div></div>";
+  }
+  if (topOrigins.length) {
+    html += i18n("origins_ranked_average_rating_by_origin_") +
+      topOrigins.map(function (o) { return '<p class="shot-meta" style="margin:4px 0"><strong>' + esc(o.name) + "</strong> — " + o.avg.toFixed(1) + " ★ (" + o.n + i18n("rated"); }).join("") + "</div>";
+  }
+  if (topRoasts.length) {
+    html += i18n("roast_levels_ranked_average_rating_by_ro") +
+      topRoasts.map(function (o) { return '<p class="shot-meta" style="margin:4px 0"><strong>' + esc(roastLabel(o.name)) + "</strong> — " + o.avg.toFixed(1) + " ★ (" + o.n + i18n("rated"); }).join("") + "</div>";
+  }
+  html += "</div></div>";
+  box.innerHTML = html;
+}
+
+/* Line chart drawn as SVG from real logged values. band = [lo, hi] shaded target. */
+function lineChart(el, values, opts) {
+  if (values.length < 2) {
+    el.innerHTML = i18n("log_at_least_two_shots_and_your_trend_li");
+    return;
+  }
+  var W = 520, H = 190, padL = 38, padR = 12, padT = 14, padB = 26;
+  var lo = Math.min.apply(null, values.concat([opts.band[0]]));
+  var hi = Math.max.apply(null, values.concat([opts.band[1]]));
+  var span = hi - lo; lo -= span * 0.15 + 0.001; hi += span * 0.15 + 0.001;
+  function X(i) { return padL + (W - padL - padR) * (values.length === 1 ? 0.5 : i / (values.length - 1)); }
+  function Y(v) { return padT + (H - padT - padB) * (1 - (v - lo) / (hi - lo)); }
+  var pts = values.map(function (v, i) { return X(i).toFixed(1) + "," + Y(v).toFixed(1); }).join(" ");
+  var bandY1 = Y(opts.band[1]), bandY2 = Y(opts.band[0]);
+  var grid = "";
+  for (var g = 0; g <= 3; g++) {
+    var gv = lo + (hi - lo) * g / 3, gy = Y(gv);
+    grid += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="var(--line)" stroke-width="1"/>' +
+            '<text x="' + (padL - 6) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + gv.toFixed(opts.dec) + "</text>";
+  }
+  var dots = values.map(function (v, i) {
+    return '<circle cx="' + X(i) + '" cy="' + Y(v) + '" r="3.5" fill="var(--accent)"/>';
+  }).join("");
+  var labels = values.map(function (v, i) {
+    if (values.length > 14 && i % 2 === 1) return "";
+    return '<text x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="var(--muted)">#' + (i + 1) + "</text>";
+  }).join("");
+  el.innerHTML =
+    '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(opts.label) + '">' +
+    '<rect x="' + padL + '" y="' + bandY1 + '" width="' + (W - padL - padR) + '" height="' + Math.max(0, bandY2 - bandY1) + '" fill="var(--accent-soft)"/>' +
+    grid +
+    '<polyline points="' + pts + '" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+    dots + labels + "</svg>";
+}
+
+function beanNamesInShots() {
+  var seen = {}, out = [];
+  state.shots.forEach(function (s) { if (s.bean && !seen[s.bean]) { seen[s.bean] = 1; out.push(s.bean); } });
+  return out;
+}
+function renderFilter() {
+  var sel = $("beanFilter"), cur = sel.value;
+  sel.innerHTML = i18n("all_beans_2") + beanNamesInShots().map(function (n) {
+    return '<option' + (n === cur ? " selected" : "") + ">" + esc(n) + "</option>";
+  }).join("");
+}
+
+function renderShots() {
+  var list = $("shotList");
+  var filter = $("beanFilter").value;
+  var shots = state.shots.slice().reverse().filter(function (s) { return !filter || s.bean === filter; });
+  if (!state.shots.length) {
+    list.innerHTML = i18n("no_shots_logged_yet_pull_a_shot_weigh_it");
+    return;
+  }
+  if (!shots.length) {
+    list.innerHTML = i18n("nothing_for_that_bean_no_logged_shots_ma");
+    return;
+  }
+  list.innerHTML = shots.map(function (s) {
+    var r = ratioOf(s);
+    var meta = [];
+    if (s.grind) meta.push(i18n("grind_3") + esc(s.grind));
+    if (s.temp) meta.push(s.temp + "°C");
+    if (s.pre) meta.push(s.pre + i18n("s_pre_infusion"));
+    var html = '<article class="card shot-card">' +
+      '<div class="shot-top"><span class="shot-bean">' + esc(s.bean || i18n("unnamed_bean")) + '</span><span class="shot-when">' + fmtWhen(s.when) + "</span></div>" +
+      '<div class="shot-nums"><span><b>' + s.dose + i18n("g_in_3") + s.yieldOut + i18n("g_out_ratio_1") + r.toFixed(1) + '</b></span><span><b>' + s.time + i18n("s_2") +
+      (s.rating ? '<span class="star-show">' + starsStr(s.rating) + "</span>" : "") + " " + verdictBadge(s) + "</div>";
+    if (meta.length) html += '<p class="shot-meta">' + meta.join(" · ") + "</p>";
+    if (s.flavors && s.flavors.length) html += i18n("flavors") + esc(s.flavors.map(flavorLabel).join(", ")) + "</p>";
+    if (s.notes) html += '<p class="shot-meta">“' + esc(s.notes) + '”</p>';
+    if (s.change) html += i18n("next_time") + esc(s.change) + "</p>";
+    html += '<div class="shot-actions"><button class="btn danger small" type="button" data-del-shot="' + s.id + i18n("delete_shot");
+    return html;
+  }).join("");
+  list.querySelectorAll("[data-del-shot]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var id = num(b.getAttribute("data-del-shot"));
+      if (b.classList.contains("armed")) {
+        state.shots = state.shots.filter(function (s) { return s.id !== id; });
+        renderAll(); toast(i18n("shot_deleted"));
+      } else {
+        b.classList.add("armed"); b.textContent = i18n("tap_again_to_delete");
+        setTimeout(function () { b.classList.remove("armed"); b.textContent = i18n("delete_shot_2"); }, 3000);
+      }
+    });
+  });
+}
+$("beanFilter").addEventListener("change", renderShots);
+
+/* ================= Beans ================= */
+function daysOffRoast(bean) {
+  if (!bean.roastDate) return null;
+  var rd = new Date(bean.roastDate + "T12:00:00");
+  var now = new Date();
+  return Math.floor((now - rd) / 86400000);
+}
+function freshInfo(bean) {
+  var d = daysOffRoast(bean);
+  if (d === null) return null;
+  if (d < 0) return { cls: "warn", text: i18n("roast_date_is_in_the_future_double_check") };
+  if (d < 4) return { cls: "warn", text: d + i18n("day") + (d === 1 ? "" : "s") + i18n("off_roast_still_degassing_expect_extra_c") };
+  if (d <= 21) return { cls: "good", text: d + i18n("days_off_roast_in_the_sweet_spot_this_is") };
+  if (d <= 35) return { cls: "warn", text: d + i18n("days_off_roast_past_peak_but_still_worka") };
+  return { cls: "bad", text: d + i18n("days_off_roast_fading_still_fine_for_mil") };
+}
+function beanShotCount(name) { return state.shots.filter(function (s) { return s.bean === name; }).length; }
+
+function renderBeans() {
+  var list = $("beanList");
+  var dl = $("beanNames");
+  dl.innerHTML = state.beans.map(function (b) { return '<option value="' + esc(b.label) + '">'; }).join("");
+  if (!state.beans.length) {
+    list.innerHTML = i18n("no_beans_added_yet_add_the_bag_you_re_wo");
+    return;
+  }
+  list.innerHTML = state.beans.map(function (b) {
+    var fi = freshInfo(b);
+    var sub = [b.roaster, b.origin, processLabel(b.process), roastLabel(b.roast)].filter(Boolean).join(" · ");
+    var isCur = state.currentBeanId === b.id;
+    var html = '<article class="card bean-card' + (isCur ? " current" : "") + '">' +
+      '<p class="bean-name">' + esc(b.name) + (isCur ? i18n("on_the_grinder") : "") + "</p>" +
+      (sub ? '<p class="bean-sub">' + esc(sub) + "</p>" : "") +
+      (fi ? '<div class="fresh ' + fi.cls + '">' + esc(fi.text) + "</div>" : i18n("no_roast_date_add_one_next_bag_so_freshn")) +
+      (b.notes ? '<p class="shot-meta">“' + esc(b.notes) + '”</p>' : "") +
+      '<p class="shot-meta">' + beanShotCount(b.label) + " " + (beanShotCount(b.label) === 1 ? i18n("bean_shots_one") : i18n("bean_shots_other")) + "</p>" +
+      '<div class="grind-row"><div class="field"><label class="f" for="grind-' + b.id + '">' + i18n("grind_setting_worked") + "</label>" +
+      '<input type="text" id="grind-' + b.id + '" value="' + esc(b.grindSetting || "") + '" placeholder="' + i18n("eg_14") + '" /></div>' +
+      '<button class="btn ghost small" type="button" data-save-grind="' + b.id + '">' + i18n("save_btn") + "</button></div>" +
+      '<div class="shot-actions">' +
+      (isCur ? "" : '<button class="btn small" type="button" data-current="' + b.id + i18n("put_on_the_grinder")) +
+      '<button class="btn danger small" type="button" data-del-bean="' + b.id + i18n("remove_bean");
+    return html;
+  }).join("");
+  list.querySelectorAll("[data-save-grind]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = num(btn.getAttribute("data-save-grind"));
+      var bean = state.beans.filter(function (b) { return b.id === id; })[0];
+      if (bean) { bean.grindSetting = $("grind-" + id).value.trim(); saveState(); toast(i18n("grinder_setting_saved_for") + bean.name + "."); }
+    });
+  });
+  list.querySelectorAll("[data-current]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = num(btn.getAttribute("data-current"));
+      state.currentBeanId = id;
+      saveState();
+      var bean = state.beans.filter(function (b) { return b.id === id; })[0];
+      if (bean) {
+        $("fBean").value = bean.label;
+        if (bean.grindSetting) $("fGrind").value = bean.grindSetting;
+        toast(bean.name + i18n("is_on_the_grinder_it_s_filled_into_the_s"));
+      }
+      renderBeans();
+    });
+  });
+  list.querySelectorAll("[data-del-bean]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = num(btn.getAttribute("data-del-bean"));
+      if (btn.classList.contains("armed")) {
+        state.beans = state.beans.filter(function (b) { return b.id !== id; });
+        if (state.currentBeanId === id) state.currentBeanId = null;
+        renderAll(); toast(i18n("bean_removed_its_logged_shots_stay_in_yo"));
+      } else {
+        btn.classList.add("armed"); btn.textContent = i18n("tap_again_to_remove");
+        setTimeout(function () { btn.classList.remove("armed"); btn.textContent = i18n("remove_bean_2"); }, 3000);
+      }
+    });
+  });
+}
+
+$("beanForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var name = $("bName").value.trim();
+  if (!name) { toast(i18n("give_the_bean_a_name_first")); return; }
+  var roaster = $("bRoaster").value.trim();
+  var bean = {
+    id: nextId(), name: name, roaster: roaster,
+    origin: $("bOrigin").value.trim(),
+    process: $("bProcess").value, roast: $("bRoast").value,
+    roastDate: $("bRoastDate").value,
+    notes: $("bNotes").value.trim(), grindSetting: ""
+  };
+  bean.label = roaster ? name + " — " + roaster : name;
+  state.beans.push(bean);
+  if (state.beans.length === 1) { state.currentBeanId = bean.id; $("fBean").value = bean.label; }
+  e.target.reset();
+  renderAll();
+  toast(name + i18n("added_to_your_beans"));
+});
+
+/* ================= Wishlist ================= */
+function renderWish() {
+  saveState();
+  var box = $("wishList");
+  if (!state.wishlist.length) {
+    box.innerHTML = i18n("nothing_on_the_list_yet_hear_about_a_gre");
+    return;
+  }
+  box.innerHTML = state.wishlist.map(function (w) {
+    return '<div class="wish-item"><div class="nm">' + esc(w.name) + (w.note ? "<span>" + esc(w.note) + "</span>" : "") + "</div>" +
+      '<button class="btn ghost small" type="button" data-wish-move="' + w.id + i18n("bought_it") +
+      '<button class="btn danger small" type="button" data-wish-del="' + w.id + i18n("remove");
+  }).join("");
+  box.querySelectorAll("[data-wish-move]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = num(btn.getAttribute("data-wish-move"));
+      var w = state.wishlist.filter(function (x) { return x.id === id; })[0];
+      if (!w) return;
+      var bean = { id: nextId(), name: w.name, roaster: "", origin: "", process: "", roast: "", roastDate: "", notes: "", grindSetting: "", label: w.name };
+      state.beans.push(bean);
+      state.wishlist = state.wishlist.filter(function (x) { return x.id !== id; });
+      renderAll(); toast(w.name + i18n("moved_to_your_beans_add_its_roast_date_t"));
+    });
+  });
+  box.querySelectorAll("[data-wish-del]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = num(btn.getAttribute("data-wish-del"));
+      state.wishlist = state.wishlist.filter(function (x) { return x.id !== id; });
+      renderWish();
+    });
+  });
+}
+$("wishForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var name = $("wName").value.trim();
+  if (!name) return;
+  state.wishlist.push({ id: nextId(), name: name, note: "" });
+  $("wName").value = "";
+  renderWish(); toast(i18n("added_to_beans_to_try"));
+});
+
+/* ================= Recipes / fixes / wheel ================= */
+function renderRecipes() {
+  $("recipeGrid").innerHTML = RECIPES.map(function (r) {
+    return '<article class="card recipe"><h3>' + esc(r.name) + i18n("ratio_2") + esc(r.ratio) + "</div><dl>" +
+      i18n("dose_2") + esc(r.dose) + "</dd></div>" +
+      i18n("yield_2") + esc(r.yield_) + "</dd></div>" +
+      i18n("time_2") + esc(r.time) + "</dd></div>" +
+      i18n("milk_water") + esc(r.milk) + "</dd></div></dl>" +
+      "<p>" + esc(r.note) + "</p></article>";
+  }).join("");
+}
+function renderFixes() {
+  $("fixBody").innerHTML = FIXES.map(function (f) {
+    return '<tr><td class="sym">' + esc(f.sym) + "</td><td>" + esc(f.cause) + "</td><td>" + esc(f.fix) + "</td></tr>";
+  }).join("");
+}
+function polar(cx, cy, r, deg) {
+  var rad = (deg - 90) * Math.PI / 180;
+  return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+}
+function buildWheel() {
+  var svg = $("wheel");
+  var cx = 170, cy = 170, rO = 160, rI = 58;
+  var step = 360 / WHEEL.length;
+  var html = "";
+  WHEEL.forEach(function (w, i) {
+    var a0 = i * step + 1.5, a1 = (i + 1) * step - 1.5;
+    var p1 = polar(cx, cy, rO, a0), p2 = polar(cx, cy, rO, a1), p3 = polar(cx, cy, rI, a1), p4 = polar(cx, cy, rI, a0);
+    html += '<path data-wheel="' + i + '" d="M' + p1[0].toFixed(1) + " " + p1[1].toFixed(1) +
+      " A" + rO + " " + rO + " 0 0 1 " + p2[0].toFixed(1) + " " + p2[1].toFixed(1) +
+      " L" + p3[0].toFixed(1) + " " + p3[1].toFixed(1) +
+      " A" + rI + " " + rI + " 0 0 0 " + p4[0].toFixed(1) + " " + p4[1].toFixed(1) + ' Z" fill="' + w.color + '" opacity="0.88"><title>' + esc(w.name) + "</title></path>";
+    var mid = polar(cx, cy, (rO + rI) / 2, (a0 + a1) / 2);
+    var ang = (a0 + a1) / 2;
+    var rot = ang > 90 && ang < 270 ? ang + 180 : ang;
+    html += '<text x="' + mid[0].toFixed(1) + '" y="' + mid[1].toFixed(1) + '" font-size="12.5" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(' + rot.toFixed(0) + " " + mid[0].toFixed(1) + " " + mid[1].toFixed(1) + ')">' + esc(w.name.split(" ")[0]) + "</text>";
+  });
+  html += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (rI - 4) + '" fill="var(--surface)"/>' +
+          '<text x="' + cx + '" y="' + (cy - 6) + i18n("font_size_15_fill_var_ink_text_anchor_mi") +
+          '<text x="' + cx + '" y="' + (cy + 14) + i18n("font_size_15_fill_var_ink_text_anchor_mi_2");
+  svg.innerHTML = html;
+  svg.querySelectorAll("[data-wheel]").forEach(function (p) {
+    p.addEventListener("click", function () { selectWheel(num(p.getAttribute("data-wheel"))); });
+  });
+}
+function selectWheel(i) {
+  var w = WHEEL[i];
+  document.querySelectorAll("#wheel path").forEach(function (p) {
+    p.classList.toggle("sel", num(p.getAttribute("data-wheel")) === i);
+  });
+  $("wheelTitle").textContent = w.name;
+  $("wheelDesc").textContent = w.desc;
+  $("wheelChips").innerHTML = w.words.map(function (x) { return '<span class="chip static">' + esc(x) + "</span>"; }).join("");
+}
+
+/* ================= Export / import / clear ================= */
+function download(name, text, type) {
+  var blob = new Blob([text], { type: type });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+$("btnCsv").addEventListener("click", function () {
+  if (!state.shots.length) { toast(i18n("no_shots_to_export_yet")); return; }
+  var rows = [[i18n("date"), i18n("bean_2"), i18n("dose_g"), i18n("yield_g"), i18n("ratio_3"), i18n("time_s"), i18n("grind_4"), "temp_c", i18n("pre_infusion_s"), i18n("taste"), i18n("rating_2"), i18n("flavors_2"), i18n("notes_2"), i18n("change_next")]];
+  state.shots.forEach(function (s) {
+    rows.push([s.when, s.bean, s.dose, s.yieldOut, ratioOf(s).toFixed(2), s.time, s.grind, s.temp || "", s.pre || 0, tasteLabel(s.taste), s.rating, (s.flavors || []).map(flavorLabel).join("; "), s.notes, s.change]);
+  });
+  var csv = rows.map(function (r) {
+    return r.map(function (c) { return '"' + String(c == null ? "" : c).replace(/"/g, '""') + '"'; }).join(",");
+  }).join("\n");
+  download(i18n("espresso_log_csv"), csv, "text/csv");
+  toast(i18n("csv_downloaded_open_it_in_any_spreadshee"));
+});
+$("btnBackup").addEventListener("click", function () {
+  download(i18n("espresso_log_backup_json"), JSON.stringify(state, null, 2), "application/json");
+  toast(i18n("backup_downloaded_restore_it_any_time_fr"));
+});
+$("importFile").addEventListener("change", function () {
+  var f = this.files && this.files[0];
+  if (!f) return;
+  var reader = new FileReader();
+  reader.onload = function () {
+    try {
+      var data = JSON.parse(reader.result);
+      if (!data || !Array.isArray(data.shots) || !Array.isArray(data.beans)) throw new Error("shape");
+      state = { beans: data.beans || [], shots: data.shots || [], wishlist: data.wishlist || [], currentBeanId: data.currentBeanId || null };
+      state.shots.concat(state.beans, state.wishlist).forEach(function (x) { if (x.id >= uid) uid = x.id + 1; });
+      normalizeLoadedData();
+      renderAll();
+      toast(i18n("backup_restored") + state.shots.length + i18n("shots") + state.beans.length + i18n("beans"));
+    } catch (err) {
+      toast(i18n("that_file_doesn_t_look_like_a_backup_fro"));
+    }
+  };
+  reader.readAsText(f);
+  this.value = "";
+});
+$("btnClear").addEventListener("click", function () {
+  var btn = this;
+  if (btn.classList.contains("armed")) {
+    state = { beans: [], shots: [], wishlist: [], currentBeanId: null };
+    btn.classList.remove("armed"); btn.textContent = i18n("clear_all_data");
+    renderAll(); toast(i18n("all_data_cleared"));
+  } else {
+    btn.classList.add("armed"); btn.textContent = i18n("tap_again_this_wipes_everything");
+    setTimeout(function () { btn.classList.remove("armed"); btn.textContent = i18n("clear_all_data"); }, 3500);
+  }
+});
+
+/* ================= Init ================= */
+function renderAll() {
+  saveState();
+  renderHero(); renderAdvisor(); renderStats(); renderProfile(); renderFilter(); renderShots(); renderBeans(); renderWish();
+  lineChart($("chartTime"), state.shots.map(function (s) { return s.time; }), { band: [25, 30], dec: 0, label: i18n("extraction_time_per_shot_in_seconds") });
+  lineChart($("chartRatio"), state.shots.map(function (s) { return ratioOf(s); }), { band: [1.8, 2.2], dec: 1, label: i18n("brew_ratio_per_shot") });
+}
+setWhenDefault();
+setLang(lang);
+
+/* Splash screen: tap to skip, remove from the page after it fades */
+(function () {
+  var splash = document.getElementById("splash");
+  if (!splash) return;
+  splash.addEventListener("click", function () { splash.classList.add("gone"); });
+  setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 2600);
+})();
+</script>
+</body>
+</html>

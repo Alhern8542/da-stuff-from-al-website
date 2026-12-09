@@ -13,7 +13,11 @@
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; touch-action: manipulation; }
       button:active { filter: brightness(.94); transform: translateY(1px); }
-      
+      .shot-photo { width: 96px; height: 96px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); cursor: pointer; display: block; margin-top: 8px; }
+      .shot-photo.big { width: 100%; height: auto; max-height: 420px; }
+      .photo-preview { margin-top: 8px; }
+      .photo-preview img { width: 96px; height: 96px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); display: block; }
+      .photo-preview .btn { margin-top: 6px; }
       * { box-sizing: border-box; }
       :root {
         --bg: #f6f1ea;
@@ -445,6 +449,14 @@
               <div class="field">
                 <label class="f" for="fWhen" data-i18n="date_time">Date &amp; time</label>
                 <input type="datetime-local" id="fWhen" />
+              </div>
+              <div class="field">
+                <label class="f" for="fPhoto" data-i18n="photo">Photo</label>
+                <input type="file" id="fPhoto" accept="image/*" />
+                <div class="photo-preview" id="photoPreview" hidden>
+                  <img id="photoPreviewImg" alt="" />
+                  <button class="btn ghost small" type="button" id="btnRemovePhoto" data-i18n="photo_remove">Remove photo</button>
+                </div>
               </div>
               <button class="btn block" type="submit" data-i18n="save_this_shot">Save this shot</button>
             </form>
@@ -1476,6 +1488,22 @@ var STRINGS = {
   "en": "Pick a family",
   "es": "Elige una familia"
  },
+ "photo": {
+  "en": "Photo",
+  "es": "Foto"
+ },
+ "photo_add": {
+  "en": "Add a photo",
+  "es": "Añadir una foto"
+ },
+ "photo_remove": {
+  "en": "Remove photo",
+  "es": "Quitar foto"
+ },
+ "photo_tap_to_enlarge": {
+  "en": "Tap to enlarge",
+  "es": "Toca para ampliar"
+ },
  "pre_infusion_s": {
   "en": "pre_infusion_s",
   "es": "preinfusion_s"
@@ -2005,8 +2033,8 @@ function setLang(l) {
 document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
   b.addEventListener("click", function () {
     /* Let the pressed state paint first, then do the heavy re-render. */
-  requestAnimationFrame(function () { setLang(b.getAttribute("data-lang-btn")); });
-    });
+    requestAnimationFrame(function () { setLang(b.getAttribute("data-lang-btn")); });
+  });
 });
 /* ================= Theme (Light / Dark / System) ================= */
 var THEME_KEY = "grind-theme";
@@ -2289,6 +2317,39 @@ function setWhenDefault() {
   $("fWhen").value = d.toISOString().slice(0, 16);
 }
 
+/* ================= Shot photo ================= */
+var formPhoto = null;
+function clearPhoto() {
+  formPhoto = null;
+  var inp = $("fPhoto"); if (inp) inp.value = "";
+  var prev = $("photoPreview"); if (prev) prev.hidden = true;
+  var img = $("photoPreviewImg"); if (img) img.removeAttribute("src");
+}
+$("fPhoto").addEventListener("change", function () {
+  var file = $("fPhoto").files && $("fPhoto").files[0];
+  if (!file) { clearPhoto(); return; }
+  var reader = new FileReader();
+  reader.onload = function () {
+    var img = new Image();
+    img.onload = function () {
+      var max = 640, w = img.width, h = img.height;
+      if (w > max || h > max) {
+        var s = Math.min(max / w, max / h);
+        w = Math.round(w * s); h = Math.round(h * s);
+      }
+      var c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      formPhoto = c.toDataURL("image/jpeg", 0.75);
+      $("photoPreviewImg").src = formPhoto;
+      $("photoPreview").hidden = false;
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+$("btnRemovePhoto").addEventListener("click", clearPhoto);
+
 $("shotForm").addEventListener("submit", function (e) {
   e.preventDefault();
   var dose = num($("fDose").value), y = num($("fYield").value), t = num($("fTime").value);
@@ -2305,11 +2366,13 @@ $("shotForm").addEventListener("submit", function (e) {
     notes: $("fNotes").value.trim(),
     flavors: formState.notes.slice(),
     change: $("fChange").value.trim(),
+    photo: formPhoto,
     when: whenVal.toISOString()
   };
   state.shots.push(shot);
   /* Keep the working setup, clear the per-shot fields */
   $("fYield").value = ""; $("fTime").value = ""; $("fNotes").value = ""; $("fChange").value = "";
+  clearPhoto();
   formState.taste = ""; formState.rating = 0; formState.notes = [];
   $("tasteSeg").querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
   buildStars(); buildNoteChips(); setWhenDefault(); liveVerdict();
@@ -2548,12 +2611,16 @@ function renderShots() {
       '<div class="shot-nums"><span><b>' + s.dose + i18n("g_in_3") + s.yieldOut + i18n("g_out_ratio_1") + r.toFixed(1) + '</b></span><span><b>' + s.time + i18n("s_2") +
       (s.rating ? '<span class="star-show">' + starsStr(s.rating) + "</span>" : "") + " " + verdictBadge(s) + "</div>";
     if (meta.length) html += '<p class="shot-meta">' + meta.join(" · ") + "</p>";
+    if (s.photo) html += '<img class="shot-photo" src="' + s.photo + '" alt="' + i18n("photo_tap_to_enlarge") + '" />';
     if (s.flavors && s.flavors.length) html += i18n("flavors") + esc(s.flavors.map(flavorLabel).join(", ")) + "</p>";
     if (s.notes) html += '<p class="shot-meta">“' + esc(s.notes) + '”</p>';
     if (s.change) html += i18n("next_time") + esc(s.change) + "</p>";
     html += '<div class="shot-actions"><button class="btn danger small" type="button" data-del-shot="' + s.id + i18n("delete_shot");
     return html;
   }).join("");
+  list.querySelectorAll(".shot-photo").forEach(function (img) {
+    img.addEventListener("click", function () { img.classList.toggle("big"); });
+  });
   list.querySelectorAll("[data-del-shot]").forEach(function (b) {
     b.addEventListener("click", function () {
       var id = num(b.getAttribute("data-del-shot"));

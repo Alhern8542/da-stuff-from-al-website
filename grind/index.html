@@ -105,6 +105,20 @@
       #splash .word .dot { color: var(--accent); }
       #splash.gone { animation: none; opacity: 0; visibility: hidden; }
       @keyframes splashOut { to { opacity: 0; visibility: hidden; } }
+      /* License gate: lock screen for the hosted paid app (only over http/https) */
+      #gate { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; background: var(--bg); padding: 20px; }
+      #gate[hidden] { display: none; }
+      #gate .gate-card { max-width: 420px; width: 100%; text-align: center; }
+      #gate .word { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: clamp(56px, 16vw, 96px); line-height: 1; color: var(--ink); margin: 0 0 8px; }
+      #gate .word .dot { color: var(--accent); }
+      #gate h2 { margin: 0 0 8px; }
+      #gate .gate-key { display: flex; gap: 8px; margin: 16px 0 8px; }
+      #gate .gate-key input { flex: 1; min-width: 0; font-size: 17px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-transform: uppercase; }
+      #gate .gate-error { color: var(--accent); font-weight: 700; min-height: 1.4em; margin: 8px 0 0; }
+      #gate .gate-lang { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; }
+      #gate .gate-lang button { font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
+      #gate .gate-lang button.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+      body.gated .wrap { display: none; }
       .top-controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 14px; flex-wrap: wrap; }
       .lang-toggle, .theme-toggle { display: flex; gap: 6px; }
       .lang-toggle button, .theme-toggle button { font-family: "Public Sans", system-ui, sans-serif; font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
@@ -418,6 +432,24 @@
   </head>
   <body>
     <div id="splash" role="presentation" aria-hidden="true"><div class="word">Grind<span class="dot">.</span></div></div>
+    <div id="gate" hidden>
+      <div class="gate-card">
+        <div class="gate-lang" role="group" aria-label="Language / Idioma">
+          <button type="button" data-gate-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-gate-lang-btn="es" aria-pressed="false">ES</button>
+        </div>
+        <p class="word">Grind<span class="dot">.</span></p>
+        <h2 data-i18n="unlock_grind">Unlock Grind</h2>
+        <p class="sub" data-i18n="enter_the_license_key_from_your_gumro">Enter the license key from your Gumroad purchase.</p>
+        <div class="gate-key">
+          <input id="gateKey" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" data-i18n-ph="license_key" data-i18n-aria="license_key" placeholder="License key">
+          <button class="btn" type="button" id="gateUnlockBtn" data-i18n="unlock">Unlock</button>
+        </div>
+        <p class="gate-error" id="gateError" role="status" aria-live="polite"></p>
+        <p class="sub" data-i18n="where_s_my_key_your_key_is_in_your_gumr">Where's my key? It's in your Gumroad receipt email and on the download page.</p>
+        <p class="sub"><a href="https://dastufffromal.gumroad.com/" target="_blank" rel="noopener" data-i18n="get_grind_on_gumroad">Get Grind on Gumroad</a></p>
+      </div>
+    </div>
     <div class="wrap">
       <div class="top-controls">
         <div class="theme-toggle" role="group" aria-label="Theme / Tema">
@@ -780,15 +812,27 @@
           <h2 data-i18n="setup_home_screen">Setup</h2>
         </div>
         <div class="card">
-          <h3 data-i18n="put_it_on_your_home_screen">Install it like an app</h3>
-          <p class="sub" data-i18n="two_ways_to_put_it_on_your_home_screen">Tap Install when your browser offers it — it opens like an app, not a browser tab:</p>
+          <h3 data-i18n="put_it_on_your_home_screen">Install as app</h3>
+          <p class="sub" data-i18n="two_ways_to_put_it_on_your_home_screen">Opened Grind from our website? Install it so it opens like an app, not a browser tab:</p>
           <ul class="plain">
-            <li><b data-i18n="second_method_chrome_android">Chrome (Android)</b><span data-i18n="open_grind_tap_to_bookmark_it_then_long_">Open Grind, tap ⋮ → Install app. If it asks, choose Install, not Create shortcut.</span></li>
+            <li><b data-i18n="second_method_chrome_android">Chrome (Android)</b><span data-i18n="open_grind_tap_to_bookmark_it_then_long_">Open Grind, tap ⋮ → Install app.</span></li>
             <li><b>Samsung Internet</b><span data-i18n="open_grind_tap_the_menu_add_page_to_home">Open Grind, tap the + icon in the address bar if it shows. Otherwise tap the menu → Add page to → Home screen.</span></li>
             <li><b>Firefox (Android)</b><span data-i18n="firefox_android_install">Open Grind, tap ⋮ → Install, then confirm with Add.</span></li>
             <li><b>Edge (Android)</b><span data-i18n="edge_android_install">Open Grind, tap ⋮ → Add to phone → Install.</span></li>
             <li><b data-i18n="iphone_safari">iPhone (Safari)</b><span data-i18n="open_grind_in_safari_tap_share_add_to_">Open Grind in Safari, tap Share → Add to Home Screen, then Add. Leave Open as Web App on.</span></li>
             <li><b>Desktop (Chrome/Edge)</b><span data-i18n="desktop_install">Tap the install icon at the right of the address bar, or use the menu → Install page as app (Chrome) / Install this site as an app (Edge).</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 data-i18n="create_a_shortcut">Create a shortcut</h3>
+          <p class="sub" data-i18n="bought_the_file_open_it_in_your_browser">Bought the file? Open it in your browser first, then add it to your home screen:</p>
+          <ul class="plain">
+            <li><b data-i18n="second_method_chrome_android">Chrome (Android)</b><span data-i18n="open_the_file_in_chrome_then_tap_add">Open the file in Chrome, then tap ⋮ → Add to Home screen.</span></li>
+            <li><b>Samsung Internet</b><span data-i18n="open_the_file_then_tap_the_menu_add">Open the file, then tap the menu → Add page to → Home screen.</span></li>
+            <li><b>Firefox (Android)</b><span data-i18n="open_the_file_in_firefox_then_tap_add">Open the file in Firefox, then tap ⋮ → Add to Home screen.</span></li>
+            <li><b>Edge (Android)</b><span data-i18n="open_the_file_in_edge_then_tap_add">Open the file in Edge, then tap ⋮ → Add to Home screen.</span></li>
+            <li><b data-i18n="iphone_safari">iPhone (Safari)</b><span data-i18n="on_iphone_a_downloaded_file_only_open">On iPhone, a downloaded file only opens as a preview and the app won't run. Use Grind from a web address instead, or open the file on Android or a computer.</span></li>
+            <li><b>Desktop (Chrome/Edge)</b><span data-i18n="open_the_file_in_chrome_or_edge_then">Open the file in Chrome or Edge, then bookmark it — or in Chrome, use the menu → More tools → Create shortcut.</span></li>
           </ul>
           <p class="sub" data-i18n="your_shots_stay_saved_on_this_device_eit">Your shots stay saved on this device either way.</p>
         </div>
@@ -1001,6 +1045,10 @@ var STRINGS = {
   "en": "\">Bought it</button>",
   "es": "\">Ya lo compré</button>"
  },
+ "bought_the_file_open_it_in_your_browser": {
+  "en": "Bought the file? Open it in your browser first, then add it to your home screen:",
+  "es": "¿Compraste el archivo? Ábrelo primero en tu navegador y luego agrégalo a tu pantalla de inicio:"
+ },
  "brew_ratio": {
   "en": "Brew ratio",
   "es": "Proporción de preparación"
@@ -1032,6 +1080,54 @@ var STRINGS = {
  "check_the_group_gasket_and_shower_screen": {
   "en": "Check the group gasket and shower screen for wear; a hard, cracked gasket leaks and channels",
   "es": "Revisa el desgaste del empaque del grupo y la ducha; un empaque duro y agrietado gotea y canaliza"
+ },
+ "create_a_shortcut": {
+  "en": "Create a shortcut",
+  "es": "Crear un acceso directo"
+ },
+ "checking_your_key": {
+  "en": "Checking…",
+  "es": "Verificando…"
+ },
+ "couldn_t_reach_gumroad_check_your_conne": {
+  "en": "Couldn't reach Gumroad. Check your connection and try again.",
+  "es": "No se pudo conectar con Gumroad. Revisa tu conexión e inténtalo de nuevo."
+ },
+ "enter_a_license_key_first": {
+  "en": "Enter a license key first.",
+  "es": "Escribe primero una clave de licencia."
+ },
+ "enter_the_license_key_from_your_gumro": {
+  "en": "Enter the license key from your Gumroad purchase.",
+  "es": "Escribe la clave de licencia de tu compra en Gumroad."
+ },
+ "get_grind_on_gumroad": {
+  "en": "Get Grind on Gumroad",
+  "es": "Consigue Grind en Gumroad"
+ },
+ "license_key": {
+  "en": "License key",
+  "es": "Clave de licencia"
+ },
+ "that_key_didn_t_work_check_it_and_try_": {
+  "en": "That key didn't work. Check it and try again.",
+  "es": "Esa clave no funcionó. Revísala e inténtalo de nuevo."
+ },
+ "this_key_doesn_t_look_like_a_gumroad_k": {
+  "en": "That doesn't look like a Gumroad key — it should be four groups of eight letters and numbers.",
+  "es": "Eso no parece una clave de Gumroad: deben ser cuatro grupos de ocho letras y números."
+ },
+ "unlock": {
+  "en": "Unlock",
+  "es": "Desbloquear"
+ },
+ "unlock_grind": {
+  "en": "Unlock Grind",
+  "es": "Desbloquea Grind"
+ },
+ "where_s_my_key_your_key_is_in_your_gumr": {
+  "en": "Where's my key? It's in your Gumroad receipt email and on the download page.",
+  "es": "¿Dónde está mi clave? Está en el correo de recibo de Gumroad y en la página de descarga."
  },
  "clear_all_data": {
   "en": "Clear all data",
@@ -1561,6 +1657,10 @@ var STRINGS = {
   "en": "iPhone (Safari)",
   "es": "iPhone (Safari)"
  },
+ "on_iphone_a_downloaded_file_only_open": {
+  "en": "On iPhone, a downloaded file only opens as a preview and the app won't run. Use Grind from a web address instead, or open the file on Android or a computer.",
+  "es": "En iPhone, un archivo descargado solo se abre como vista previa y la app no funciona. Abre Grind desde una dirección web, o abre el archivo en Android o en una computadora."
+ },
  "on_iphone_the_shortcuts_app_puts_grind_o": {
   "en": "On iPhone, the Shortcuts app puts Grind on your home screen.",
   "es": "En iPhone, la app Atajos pone Grind en tu pantalla de inicio."
@@ -1594,8 +1694,28 @@ var STRINGS = {
   "es": "Abre Grind, toca ⋮ → Añadir al teléfono → Instalar."
  },
  "open_grind_tap_to_bookmark_it_then_long_": {
-  "en": "Open Grind, tap ⋮ → Install app. If it asks, choose Install, not Create shortcut.",
-  "es": "Abre Grind, toca ⋮ → Instalar app. Si te pregunta, elige Instalar, no Crear acceso directo."
+  "en": "Open Grind, tap ⋮ → Install app.",
+  "es": "Abre Grind, toca ⋮ → Instalar app."
+ },
+ "open_the_file_in_chrome_or_edge_then": {
+  "en": "Open the file in Chrome or Edge, then bookmark it — or in Chrome, use the menu → More tools → Create shortcut.",
+  "es": "Abre el archivo en Chrome o Edge y guárdalo en favoritos — o en Chrome, usa el menú → Más herramientas → Crear acceso directo."
+ },
+ "open_the_file_in_chrome_then_tap_add": {
+  "en": "Open the file in Chrome, then tap ⋮ → Add to Home screen.",
+  "es": "Abre el archivo en Chrome y toca ⋮ → Añadir a pantalla de inicio."
+ },
+ "open_the_file_in_edge_then_tap_add": {
+  "en": "Open the file in Edge, then tap ⋮ → Add to Home screen.",
+  "es": "Abre el archivo en Edge y toca ⋮ → Añadir a pantalla de inicio."
+ },
+ "open_the_file_in_firefox_then_tap_add": {
+  "en": "Open the file in Firefox, then tap ⋮ → Add to Home screen.",
+  "es": "Abre el archivo en Firefox y toca ⋮ → Añadir a pantalla de inicio."
+ },
+ "open_the_file_then_tap_the_menu_add": {
+  "en": "Open the file, then tap the menu → Add page to → Home screen.",
+  "es": "Abre el archivo y toca el menú → Añadir página a → Pantalla de inicio."
  },
  "open_the_shortcuts_app_and_tap": {
   "en": "Open the Shortcuts app and tap +",
@@ -1666,8 +1786,8 @@ var STRINGS = {
   "es": "Purga antes y después de vaporizar; limpia la leche de inmediato: se pega con el calor"
  },
  "put_it_on_your_home_screen": {
-  "en": "Install it like an app",
-  "es": "Instálala como una app"
+  "en": "Install as app",
+  "es": "Instalar como app"
  },
  "put_on_the_grinder": {
   "en": "\">Put on the grinder</button>",
@@ -2106,8 +2226,8 @@ var STRINGS = {
   "es": "Solución de problemas"
  },
  "two_ways_to_put_it_on_your_home_screen": {
-  "en": "Tap Install when your browser offers it — it opens like an app, not a browser tab:",
-  "es": "Toca Instalar cuando tu navegador lo ofrezca — se abre como una app, no como una pestaña del navegador:"
+  "en": "Opened Grind from our website? Install it so it opens like an app, not a browser tab:",
+  "es": "¿Abriste Grind desde nuestro sitio web? Instálalo para que se abra como una app, no como una pestaña del navegador:"
  },
  "under_extracted": {
   "en": "<span class=\"badge warn\">Under-extracted</span>",
@@ -3788,6 +3908,87 @@ setLang(lang);
   if (!splash) return;
   splash.addEventListener("click", function () { splash.classList.add("gone"); });
   setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 3100);
+})();
+
+/* License gate: the hosted paid app unlocks with a Gumroad license key.
+   File copies (Etsy downloads) never show the gate: it only runs over http/https.
+   Buyer keys are verified live with Gumroad (api.gumroad.com/v2/licenses/verify);
+   the owner key below unlocks without a check. */
+var GATE_KEY = "grind-unlocked-v1";
+var GATE_PRODUCTS = ["QroF1JiHIwHsCURs3PVZiQ==", "d2Hgcl1x9bmrPTR68j4Pbg==", "hL1Z-9WpCnXFE4FNKMHP9g=="];
+var GATE_OWNER_KEY = "GRIND-63B7-N9LF-KNSK";
+var GATE_VERIFY_URL = "https://api.gumroad.com/v2/licenses/verify";
+function gateIsHosted() { return window.location.protocol === "http:" || window.location.protocol === "https:"; }
+function gateStored() { try { var r = window.localStorage.getItem(GATE_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+function gateSave(key, product) { try { window.localStorage.setItem(GATE_KEY, JSON.stringify({ key: key, product: product || "", at: Date.now() })); } catch (e) {} }
+function gateClear() { try { window.localStorage.removeItem(GATE_KEY); } catch (e) {} }
+function gateNorm(k) { return String(k || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+function gateLooksLikeKey(k) { return /^[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}$/.test(String(k || "").trim().toUpperCase()); }
+function gateVerify(key, productId) {
+  var body = "product_id=" + encodeURIComponent(productId) + "&license_key=" + encodeURIComponent(key) + "&increment_uses_count=false";
+  return window.fetch(GATE_VERIFY_URL, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body }).then(function (res) { return res.json(); }).then(function (j) {
+    if (!j || j.success !== true) return { ok: false };
+    if (j.refunded || j.chargebacked || j.disputed) return { ok: false, bad: true };
+    return { ok: true };
+  });
+}
+function gateTryProducts(key, i) {
+  if (i >= GATE_PRODUCTS.length) return Promise.resolve({ ok: false });
+  return gateVerify(key, GATE_PRODUCTS[i]).then(function (r) {
+    if (r.ok) return { ok: true, product: GATE_PRODUCTS[i] };
+    if (r.bad) return { ok: false, bad: true };
+    return gateTryProducts(key, i + 1);
+  });
+}
+function gateShow() {
+  var g = document.getElementById("gate");
+  if (g) g.hidden = false;
+  document.body.classList.add("gated");
+}
+function gateHide() {
+  var g = document.getElementById("gate");
+  if (g) g.hidden = true;
+  document.body.classList.remove("gated");
+}
+function gateUnlock(key, product) { gateSave(key, product); gateHide(); }
+function gateError(msgKey) { var e = document.getElementById("gateError"); if (e) e.textContent = i18n(msgKey); }
+function gateSubmit() {
+  var input = document.getElementById("gateKey");
+  var btn = document.getElementById("gateUnlockBtn");
+  var raw = input ? input.value.trim() : "";
+  if (!raw) { gateError("enter_a_license_key_first"); return; }
+  if (gateNorm(raw) === gateNorm(GATE_OWNER_KEY)) { gateUnlock(raw, "owner"); return; }
+  if (!gateLooksLikeKey(raw)) { gateError("this_key_doesn_t_look_like_a_gumroad_k"); return; }
+  if (btn) { btn.disabled = true; btn.textContent = i18n("checking_your_key"); }
+  gateTryProducts(raw.toUpperCase(), 0).then(function (r) {
+    if (btn) { btn.disabled = false; btn.textContent = i18n("unlock"); }
+    if (r.ok) { gateUnlock(raw.toUpperCase(), r.product); return; }
+    gateError("that_key_didn_t_work_check_it_and_try_");
+  }).catch(function () {
+    if (btn) { btn.disabled = false; btn.textContent = i18n("unlock"); }
+    gateError("couldn_t_reach_gumroad_check_your_conne");
+  });
+}
+(function gateInit() {
+  if (!gateIsHosted()) return;
+  var btn = document.getElementById("gateUnlockBtn");
+  var input = document.getElementById("gateKey");
+  var gateLangBtns = document.querySelectorAll("[data-gate-lang-btn]");
+  function gateSyncLang() { gateLangBtns.forEach(function (b) { var on = b.getAttribute("data-gate-lang-btn") === lang; b.setAttribute("aria-pressed", on ? "true" : "false"); b.classList.toggle("active", on); }); }
+  gateLangBtns.forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-gate-lang-btn")); gateSyncLang(); }); });
+  gateSyncLang();
+  if (btn) btn.addEventListener("click", gateSubmit);
+  if (input) input.addEventListener("keydown", function (ev) { if (ev.key === "Enter") gateSubmit(); });
+  var stored = gateStored();
+  if (stored && stored.key) {
+    if (stored.product === "owner") return;
+    gateTryProducts(String(stored.key).toUpperCase(), 0).then(function (r) {
+      if (r.ok || !r.bad) return;
+      gateClear(); gateShow();
+    }).catch(function () {});
+    return;
+  }
+  gateShow();
 })();
 </script>
 </body>

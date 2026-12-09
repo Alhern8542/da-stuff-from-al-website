@@ -12,6 +12,8 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; touch-action: manipulation; }
+      button:active { filter: brightness(.94); transform: translateY(1px); }
+      
       * { box-sizing: border-box; }
       :root {
         --bg: #f6f1ea;
@@ -2001,7 +2003,10 @@ function setLang(l) {
   renderAll();
 }
 document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
-  b.addEventListener("click", function () { setLang(b.getAttribute("data-lang-btn")); });
+  b.addEventListener("click", function () {
+    /* Let the pressed state paint first, then do the heavy re-render. */
+  requestAnimationFrame(function () { setLang(b.getAttribute("data-lang-btn")); });
+    });
 });
 /* ================= Theme (Light / Dark / System) ================= */
 var THEME_KEY = "grind-theme";

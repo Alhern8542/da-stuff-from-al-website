@@ -315,6 +315,10 @@
       }
 
       ul.plain { list-style: none; margin: 0; padding: 0; }
+      ul.dots { list-style: disc; margin: 0; padding-left: 20px; }
+      ul.dots li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; }
+      ul.dots li:first-child { border-top: 0; }
+      ul.dots li b { display: block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 1px; }
       ul.plain li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; }
       ul.plain li:first-child { border-top: 0; }
       ul.plain li b { display: block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 1px; }
@@ -691,7 +695,7 @@
         <div class="grid two">
           <div class="card">
             <h3 data-i18n="every_day_you_pull_shots">Every day you pull shots</h3>
-            <ul class="plain">
+            <ul class="dots">
               <li><b data-i18n="after_each_shot">After each shot</b><span data-i18n="knock_out_the_puck_rinse_the_portafilter">Knock out the puck, rinse the portafilter, wipe the basket dry</span></li>
               <li><b data-i18n="group_head">Group head</b><span data-i18n="run_a_few_seconds_of_water_and_wipe_the_">Run a few seconds of water and wipe the shower screen with a cloth</span></li>
               <li><b data-i18n="steam_wand">Steam wand</b><span data-i18n="purge_before_and_after_steaming_wipe_mil">Purge before and after steaming; wipe milk off immediately — it bakes on</span></li>
@@ -700,7 +704,7 @@
           </div>
           <div class="card">
             <h3 data-i18n="weekly_monthly">Weekly &amp; monthly</h3>
-            <ul class="plain">
+            <ul class="dots">
               <li><b data-i18n="weekly">Weekly</b><span data-i18n="backflush_with_espresso_machine_detergen">Backflush with espresso-machine detergent; soak portafilter and baskets, scrub the grinder's chute</span></li>
               <li><b data-i18n="monthly">Monthly</b><span data-i18n="remove_and_scrub_the_shower_screen_brush">Remove and scrub the shower screen; brush out the grinder burrs; wipe the bean hopper</span></li>
               <li><b data-i18n="every_2_3_months">Every 2–3 months</b><span data-i18n="descale_if_your_water_is_hard_or_use_sof">Descale if your water is hard — or use soft water and descale far less often</span></li>

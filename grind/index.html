@@ -141,7 +141,6 @@
         color: var(--ink); font: inherit; font-weight: 600; font-size: 15px;
         padding: 8px 10px; border-radius: 999px; cursor: pointer; min-height: 40px; text-align: center;
       }
-      nav.tabs button:last-child { grid-column: 1 / -1; }
       nav.tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
       section.panel { display: none; }
@@ -446,6 +445,7 @@
         <button role="tab" aria-selected="false" data-tab="recipes" data-i18n="recipes">Recipes</button>
         <button role="tab" aria-selected="false" data-tab="guide" data-i18n="flavor_fixes_care">Flavor, fixes &amp; care</button>
         <button role="tab" aria-selected="false" data-tab="puzzles" data-i18n="puzzles">Puzzles</button>
+        <button role="tab" aria-selected="false" data-tab="setup" data-i18n="setup_home_screen">Setup</button>
       </nav>
 
       <!-- ============ LOG A SHOT ============ -->
@@ -704,23 +704,6 @@
 
       <!-- ============ GUIDE ============ -->
       <section class="panel" id="panel-guide" role="tabpanel">
-        <div class="section-head" style="text-align:center">
-          <h2 data-i18n="setup_home_screen">Setup</h2>
-        </div>
-        <div class="card">
-          <h3 data-i18n="put_it_on_your_home_screen">Install it like an app</h3>
-          <p class="sub" data-i18n="two_ways_to_put_it_on_your_home_screen">Tap Install when your browser offers it — it opens like an app, not a browser tab:</p>
-          <ul class="plain">
-            <li><b data-i18n="second_method_chrome_android">Chrome (Android)</b><span data-i18n="open_grind_tap_to_bookmark_it_then_long_">Open Grind, tap ⋮ → Install app. If it asks, choose Install, not Create shortcut.</span></li>
-            <li><b>Samsung Internet</b><span data-i18n="open_grind_tap_the_menu_add_page_to_home">Open Grind, tap the + icon in the address bar if it shows. Otherwise tap the menu → Add page to → Home screen.</span></li>
-            <li><b>Firefox (Android)</b><span data-i18n="firefox_android_install">Open Grind, tap ⋮ → Install, then confirm with Add.</span></li>
-            <li><b>Edge (Android)</b><span data-i18n="edge_android_install">Open Grind, tap ⋮ → Add to phone → Install.</span></li>
-            <li><b data-i18n="iphone_safari">iPhone (Safari)</b><span data-i18n="open_grind_in_safari_tap_share_add_to_">Open Grind in Safari, tap Share → Add to Home Screen, then Add. Leave Open as Web App on.</span></li>
-            <li><b>Desktop (Chrome/Edge)</b><span data-i18n="desktop_install">Tap the install icon at the right of the address bar, or use the menu → Install page as app (Chrome) / Install this site as an app (Edge).</span></li>
-          </ul>
-          <p class="sub" data-i18n="your_shots_stay_saved_on_this_device_eit">Your shots stay saved on this device either way.</p>
-        </div>
-
         <div class="section-head">
           <h2 data-i18n="flavor_wheel">Flavor wheel</h2>
           <p data-i18n="tap_a_family_to_see_the_words_tasters_us">Tap a family to see the words tasters use for it — then use them in your shot notes.</p>
@@ -789,6 +772,25 @@
           <p class="sub" id="puzHint"></p>
           <div id="puzBody"></div>
           <p id="puzStatus" style="margin-top:12px;font-weight:700"></p>
+        </div>
+      </section>
+
+            <section class="panel" id="panel-setup" role="tabpanel">
+<div class="section-head" style="text-align:center">
+          <h2 data-i18n="setup_home_screen">Setup</h2>
+        </div>
+        <div class="card">
+          <h3 data-i18n="put_it_on_your_home_screen">Install it like an app</h3>
+          <p class="sub" data-i18n="two_ways_to_put_it_on_your_home_screen">Tap Install when your browser offers it — it opens like an app, not a browser tab:</p>
+          <ul class="plain">
+            <li><b data-i18n="second_method_chrome_android">Chrome (Android)</b><span data-i18n="open_grind_tap_to_bookmark_it_then_long_">Open Grind, tap ⋮ → Install app. If it asks, choose Install, not Create shortcut.</span></li>
+            <li><b>Samsung Internet</b><span data-i18n="open_grind_tap_the_menu_add_page_to_home">Open Grind, tap the + icon in the address bar if it shows. Otherwise tap the menu → Add page to → Home screen.</span></li>
+            <li><b>Firefox (Android)</b><span data-i18n="firefox_android_install">Open Grind, tap ⋮ → Install, then confirm with Add.</span></li>
+            <li><b>Edge (Android)</b><span data-i18n="edge_android_install">Open Grind, tap ⋮ → Add to phone → Install.</span></li>
+            <li><b data-i18n="iphone_safari">iPhone (Safari)</b><span data-i18n="open_grind_in_safari_tap_share_add_to_">Open Grind in Safari, tap Share → Add to Home Screen, then Add. Leave Open as Web App on.</span></li>
+            <li><b>Desktop (Chrome/Edge)</b><span data-i18n="desktop_install">Tap the install icon at the right of the address bar, or use the menu → Install page as app (Chrome) / Install this site as an app (Edge).</span></li>
+          </ul>
+          <p class="sub" data-i18n="your_shots_stay_saved_on_this_device_eit">Your shots stay saved on this device either way.</p>
         </div>
       </section>
 

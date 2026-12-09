@@ -151,6 +151,7 @@
       .btn.ghost:hover { background: var(--accent-soft); }
       .btn.small { min-height: 38px; padding: 6px 14px; font-size: 14px; }
       .btn.danger { background: transparent; border-color: var(--bad); color: var(--bad); }
+      .btn:disabled { opacity: .45; }
       .btn.danger:hover { background: var(--bad-bg); }
       .btn.danger.armed { background: var(--bad); color: #fff; }
       .btn.block { width: 100%; }
@@ -484,6 +485,9 @@
           <h2 data-i18n="history_trends">History &amp; trends</h2>
           <p data-i18n="every_shot_you_ve_logged_and_whether_the">Every shot you've logged, and whether the dial-in is converging.</p>
         </div>
+        <div class="card">
+          <p data-i18n="history_trends_paid_teaser">History &amp; trends are part of the paid version.</p>
+        </div>
         <div class="stat-tiles" id="statTiles"></div>
         <div class="grid two" style="margin-top:16px">
           <div class="chart-box">
@@ -498,15 +502,10 @@
           </div>
         </div>
         <div class="toolbar" style="margin:22px 0 12px">
-          <select data-i18n-aria="filter_shots_by_bean" class="filter" id="beanFilter" aria-label="Filter shots by bean">
-            <option value="" data-i18n="all_beans">All beans</option>
-          </select>
-          <div class="spacer"></div>
-          <button class="btn ghost small" id="btnCsv" type="button" data-i18n="download_csv">Download CSV</button>
-          <button class="btn ghost small" id="btnBackup" type="button" data-i18n="download_backup">Download backup</button>
-          <label class="btn ghost small" for="importFile" style="cursor:pointer" data-i18n="restore_backup">Restore backup</label>
-          <input type="file" id="importFile" accept="application/json" class="hidden" />
-          <button class="btn danger small" id="btnClear" type="button" data-i18n="clear_all_data">Clear all data</button>
+          <button class="btn ghost small" type="button" disabled data-i18n="download_csv">Download CSV</button>
+          <button class="btn ghost small" type="button" disabled data-i18n="download_backup">Download backup</button>
+          <button class="btn ghost small" type="button" disabled data-i18n="restore_backup">Restore backup</button>
+          <button class="btn danger small" type="button" disabled data-i18n="clear_all_data">Clear all data</button>
         </div>
         <div class="grid" id="shotList"></div>
       </section>
@@ -699,7 +698,7 @@
       </section>
 
       <footer>
-        <p style="margin:0 0 6px"><span data-i18n="your_log_saves_automatically_in_this_bro">Your log saves automatically in this browser, on this device — close the file and everything is here when you come back. It lives in this browser only: a different browser or device starts empty, and clearing the browser's site data erases it. Download a backup from </span><strong data-i18n="history_trends">History &amp; trends</strong><span data-i18n="now_and_then_so_you_always_have_a_copy_y"> now and then so you always have a copy you own.</span></p>
+        <p style="margin:0 0 6px"><span data-i18n="your_log_saves_automatically_in_this_bro">Your log saves automatically in this browser, on this device — close the file and everything is here when you come back. It lives in this browser only: a different browser or device starts empty, and clearing the browser's site data erases it.</span></p>
         <p style="margin:0">Grind · Da-Stuff From Al</p>
         <p style="margin:6px 0 0">© 2026 Da-Stuff From Al</p>
       </footer>
@@ -1521,6 +1520,10 @@ var STRINGS = {
   "en": "Daily puzzles are part of the paid version.",
   "es": "Los rompecabezas diarios son parte de la versión de pago."
  },
+ "history_trends_paid_teaser": {
+  "en": "History & trends are part of the paid version.",
+  "es": "El historial y las tendencias son parte de la versión de pago."
+ },
  "ran_fast_at": {
   "en": "Ran fast at ",
   "es": "Salió rápido: "
@@ -1922,8 +1925,8 @@ var STRINGS = {
   "es": "<div class=\"card\"><h3>Tu mejor preparación</h3><p class=\"sub\">El tiro mejor calificado de tu registro — la receta a repetir.</p>"
  },
  "your_log_saves_automatically_in_this_bro": {
-  "en": "Your log saves automatically in this browser, on this device — close the file and everything is here when you come back. It lives in this browser only: a different browser or device starts empty, and clearing the browser's site data erases it. Download a backup from ",
-  "es": "Tu registro se guarda automáticamente en este navegador, en este dispositivo: cierra el archivo y todo estará aquí cuando vuelvas. Vive solo en este navegador: otro navegador u otro dispositivo empieza vacío, y borrar los datos del navegador lo elimina. Descarga una copia desde "
+  "en": "Your log saves automatically in this browser, on this device — close the file and everything is here when you come back. It lives in this browser only: a different browser or device starts empty, and clearing the browser's site data erases it. ",
+  "es": "Tu registro se guarda automáticamente en este navegador, en este dispositivo: cierra el archivo y todo estará aquí cuando vuelvas. Vive solo en este navegador: otro navegador u otro dispositivo empieza vacío, y borrar los datos del navegador lo elimina. "
  },
  "your_note": {
   "en": "<p class=\"shot-meta\" style=\"margin:8px 0 0\"><strong>Your note:</strong> ",
@@ -2246,6 +2249,8 @@ document.getElementById("fPhoto").addEventListener("click", function (e) {
   e.preventDefault();
   toast(i18n("photos_paid_teaser"));
 });
+document.querySelector('button[data-tab="history"]').addEventListener("click", function () { toast(i18n("history_trends_paid_teaser")); });
+document.getElementById("panel-history").addEventListener("click", function () { toast(i18n("history_trends_paid_teaser")); });
 
 /* ================= Shot form ================= */
 function buildStars() {
@@ -2434,8 +2439,15 @@ function renderAdvisor() {
   box.innerHTML = html;
 }
 
+/* Sample shots for the History showpiece in the free version — never the user's own log. */
+var DEMO_SHOTS = [
+  { id: 1, bean: "House Blend", dose: 18, yieldOut: 36, time: 27, taste: "balanced", rating: 4, grind: "", temp: "", pre: "", flavors: [], notes: "", change: "", when: new Date(Date.now() - 26 * 3600 * 1000).toISOString() },
+  { id: 2, bean: "House Blend", dose: 18, yieldOut: 38, time: 29, taste: "balanced", rating: 5, grind: "", temp: "", pre: "", flavors: [], notes: "Dialed in \u2014 sweet and syrupy.", change: "", when: new Date(Date.now() - 2 * 3600 * 1000).toISOString() }
+];
+
 function renderStats() {
-  var shots = state.shots;
+  /* History is paid-only in the free version: show the sample shots, not the user's log. */
+  var shots = DEMO_SHOTS;
   var box = $("statTiles");
   if (!shots.length) {
     box.innerHTML = "";
@@ -2582,6 +2594,7 @@ function beanNamesInShots() {
   return out;
 }
 function renderFilter() {
+  return; /* History is paid-only in the free version; panel is a static teaser. */
   var sel = $("beanFilter"), cur = sel.value;
   sel.innerHTML = i18n("all_beans_2") + beanNamesInShots().map(function (n) {
     return '<option' + (n === cur ? " selected" : "") + ">" + esc(n) + "</option>";
@@ -2589,17 +2602,9 @@ function renderFilter() {
 }
 
 function renderShots() {
+  /* History is paid-only in the free version: show two sample shots, not the user's log. No delete button — nothing on this page works. */
   var list = $("shotList");
-  var filter = $("beanFilter").value;
-  var shots = state.shots.slice().reverse().filter(function (s) { return !filter || s.bean === filter; });
-  if (!state.shots.length) {
-    list.innerHTML = i18n("no_shots_logged_yet_pull_a_shot_weigh_it");
-    return;
-  }
-  if (!shots.length) {
-    list.innerHTML = i18n("nothing_for_that_bean_no_logged_shots_ma");
-    return;
-  }
+  var shots = DEMO_SHOTS.slice().reverse();
   list.innerHTML = shots.map(function (s) {
     var r = ratioOf(s);
     var meta = [];
@@ -2614,23 +2619,9 @@ function renderShots() {
     if (s.flavors && s.flavors.length) html += i18n("flavors") + esc(s.flavors.map(flavorLabel).join(", ")) + "</p>";
     if (s.notes) html += '<p class="shot-meta">“' + esc(s.notes) + '”</p>';
     if (s.change) html += i18n("next_time") + esc(s.change) + "</p>";
-    html += '<div class="shot-actions"><button class="btn danger small" type="button" data-del-shot="' + s.id + i18n("delete_shot");
-    return html;
+    return html + "</article>";
   }).join("");
-  list.querySelectorAll("[data-del-shot]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var id = num(b.getAttribute("data-del-shot"));
-      if (b.classList.contains("armed")) {
-        state.shots = state.shots.filter(function (s) { return s.id !== id; });
-        renderAll(); toast(i18n("shot_deleted"));
-      } else {
-        b.classList.add("armed"); b.textContent = i18n("tap_again_to_delete");
-        setTimeout(function () { b.classList.remove("armed"); b.textContent = i18n("delete_shot_2"); }, 3000);
-      }
-    });
-  });
 }
-$("beanFilter").addEventListener("change", renderShots);
 
 /* ================= Beans ================= */
 function daysOffRoast(bean) {
@@ -2837,61 +2828,15 @@ function download(name, text, type) {
   document.body.appendChild(a); a.click();
   setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
 }
-$("btnCsv").addEventListener("click", function () {
-  if (!state.shots.length) { toast(i18n("no_shots_to_export_yet")); return; }
-  var rows = [[i18n("date"), i18n("bean_2"), i18n("dose_g"), i18n("yield_g"), i18n("ratio_3"), i18n("time_s"), i18n("grind_4"), "temp_c", i18n("pre_infusion_s"), i18n("taste"), i18n("rating_2"), i18n("flavors_2"), i18n("notes_2"), i18n("change_next")]];
-  state.shots.forEach(function (s) {
-    rows.push([s.when, s.bean, s.dose, s.yieldOut, ratioOf(s).toFixed(2), s.time, s.grind, s.temp || "", s.pre || 0, tasteLabel(s.taste), s.rating, (s.flavors || []).map(flavorLabel).join("; "), s.notes, s.change]);
-  });
-  var csv = rows.map(function (r) {
-    return r.map(function (c) { return '"' + String(c == null ? "" : c).replace(/"/g, '""') + '"'; }).join(",");
-  }).join("\n");
-  download(i18n("espresso_log_csv"), csv, "text/csv");
-  toast(i18n("csv_downloaded_open_it_in_any_spreadshee"));
-});
-$("btnBackup").addEventListener("click", function () {
-  download(i18n("espresso_log_backup_json"), JSON.stringify(state, null, 2), "application/json");
-  toast(i18n("backup_downloaded_restore_it_any_time_fr"));
-});
-$("importFile").addEventListener("change", function () {
-  var f = this.files && this.files[0];
-  if (!f) return;
-  var reader = new FileReader();
-  reader.onload = function () {
-    try {
-      var data = JSON.parse(reader.result);
-      if (!data || !Array.isArray(data.shots) || !Array.isArray(data.beans)) throw new Error("shape");
-      state = { beans: data.beans || [], shots: data.shots || [], wishlist: data.wishlist || [], currentBeanId: data.currentBeanId || null };
-      state.shots.concat(state.beans, state.wishlist).forEach(function (x) { if (x.id >= uid) uid = x.id + 1; });
-      normalizeLoadedData();
-      renderAll();
-      toast(i18n("backup_restored") + state.shots.length + i18n("shots") + state.beans.length + i18n("beans"));
-    } catch (err) {
-      toast(i18n("that_file_doesn_t_look_like_a_backup_fro"));
-    }
-  };
-  reader.readAsText(f);
-  this.value = "";
-});
-$("btnClear").addEventListener("click", function () {
-  var btn = this;
-  if (btn.classList.contains("armed")) {
-    state = { beans: [], shots: [], wishlist: [], currentBeanId: null };
-    btn.classList.remove("armed"); btn.textContent = i18n("clear_all_data");
-    renderAll(); toast(i18n("all_data_cleared"));
-  } else {
-    btn.classList.add("armed"); btn.textContent = i18n("tap_again_this_wipes_everything");
-    setTimeout(function () { btn.classList.remove("armed"); btn.textContent = i18n("clear_all_data"); }, 3500);
-  }
-});
 
 
 /* ================= Init ================= */
 function renderAll() {
   saveState();
   renderHero(); renderAdvisor(); renderStats(); renderProfile(); renderFilter(); renderShots(); renderBeans(); renderWish();
-  lineChart($("chartTime"), state.shots.map(function (s) { return s.time; }), { band: [25, 30], dec: 0, label: i18n("extraction_time_per_shot_in_seconds") });
-  lineChart($("chartRatio"), state.shots.map(function (s) { return ratioOf(s); }), { band: [1.8, 2.2], dec: 1, label: i18n("brew_ratio_per_shot") });
+  lineChart($("chartTime"), DEMO_SHOTS.map(function (s) { return s.time; }), { band: [25, 30], dec: 0, label: i18n("extraction_time_per_shot_in_seconds") });
+  lineChart($("chartRatio"), DEMO_SHOTS.map(ratioOf), { band: [1.8, 2.2], dec: 1, label: i18n("brew_ratio_per_shot") });
+  /* History charts are paid-only in the free version; panel is a static teaser. */
 }
 setWhenDefault();
 setLang(lang);

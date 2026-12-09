@@ -314,14 +314,10 @@
         table.fix td.sym { font-weight: 800; font-size: 16px; padding-top: 2px; }
       }
 
-      ul.care { list-style: none; margin: 0; padding: 0; }
-      ul.care li { padding: 9px 0 9px 30px; position: relative; border-top: 1px solid var(--line); font-size: 15px; }
-      ul.care li:first-child { border-top: 0; }
-      ul.care li::before {
-        content: ""; position: absolute; left: 2px; top: 13px; width: 14px; height: 14px;
-        border-radius: 4px; background: var(--accent-soft); border: 1.5px solid var(--accent);
-      }
-      ul.care li b { display: block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 1px; }
+      ul.dots { list-style: disc; margin: 0; padding-left: 20px; }
+      ul.dots li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; }
+      ul.dots li:first-child { border-top: 0; }
+      ul.dots li b { display: block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 1px; }
 
       .wish-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
       .wish-item:first-of-type { border-top: 0; }
@@ -344,6 +340,31 @@
 
       footer { margin-top: 40px; color: var(--muted); font-size: 14px; text-align: center; }
       .hidden { display: none !important; }
+
+      .puz-nav { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:4px 0 10px; }
+      .puz-nav .btn { padding:8px 10px; font-size:14px; }
+      .puz-date { text-align:center; white-space:nowrap; }
+      .puz-date .sub { font-size:13px; }
+      .ws-grid { display:grid; grid-template-columns:repeat(10,1fr); gap:3px; max-width:100%; margin:6px auto; }
+      .ws-cell { aspect-ratio:1; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); font-weight:700; font-size:16px; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
+      .ws-cell.sel { background:var(--accent); color:var(--on-accent); }
+      .ws-cell.found { background:var(--good-bg); color:var(--good); border-color:var(--good); }
+      .ws-words { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+      .ws-words span { padding:4px 10px; border-radius:999px; background:var(--chip); font-weight:700; font-size:14px; }
+      .ws-words span.done { text-decoration:line-through; opacity:.55; }
+      .puz-opt { display:block; width:100%; text-align:left; margin:6px 0; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-size:16px; cursor:pointer; }
+      .puz-opt.right { background:var(--good-bg); color:var(--good); border-color:var(--good); }
+      .puz-opt.wrong { background:var(--bad-bg); color:var(--bad); border-color:var(--bad); }
+      .puz-opt:disabled { cursor:default; }
+      .scr-row { display:flex; gap:8px; align-items:center; margin:10px 0; }
+      .scr-letters { font-size:19px; font-weight:800; letter-spacing:3px; min-width:105px; }
+      .scr-row input { flex:1; min-width:0; padding:10px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-size:16px; text-transform:uppercase; }
+      .scr-row input.wrong { border-color:var(--bad); background:var(--bad-bg); }
+      .scr-row.right .scr-letters { color:var(--good); }
+      .match-cols { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+      .match-item { display:block; width:100%; text-align:left; padding:10px; margin:0 0 8px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-size:15px; cursor:pointer; }
+      .match-item.sel { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+      .match-item.done { background:var(--good-bg); color:var(--good); border-color:var(--good); }
     </style>
   </head>
   <body>
@@ -374,6 +395,7 @@
         <button role="tab" aria-selected="false" data-tab="beans" data-i18n="beans_grinder">Beans &amp; grinder</button>
         <button role="tab" aria-selected="false" data-tab="recipes" data-i18n="recipes">Recipes</button>
         <button role="tab" aria-selected="false" data-tab="guide" data-i18n="flavor_fixes_care">Flavor, fixes &amp; care</button>
+        <button role="tab" aria-selected="false" data-tab="puzzles" data-i18n="puzzles">Puzzles</button>
       </nav>
 
       <!-- ============ LOG A SHOT ============ -->
@@ -472,7 +494,7 @@
             <div class="card">
               <h3 data-i18n="the_1_2_starting_point">The 1:2 starting point</h3>
               <p class="sub" style="margin-bottom:10px" data-i18n="new_bean_start_here_then_adjust_by_taste">New bean? Start here, then adjust by taste — not the other way around.</p>
-              <ul class="care">
+              <ul class="dots">
                 <li><b data-i18n="dose">Dose</b><span data-i18n="18g_in_the_basket_level_and_tamped_evenl">18g in the basket, level and tamped evenly</span></li>
                 <li><b data-i18n="yield">Yield</b><span data-i18n="36g_out_a_1_2_ratio">36g out — a 1:2 ratio</span></li>
                 <li><b data-i18n="time">Time</b><span data-i18n="25_30_seconds_from_pump_on">25–30 seconds from pump on</span></li>
@@ -622,14 +644,13 @@
 
       <!-- ============ GUIDE ============ -->
       <section class="panel" id="panel-guide" role="tabpanel">
-        <div class="section-head">
-          <h2 data-i18n="setup_home_screen">Setup &amp; home screen</h2>
-          <p data-i18n="grind_is_a_file_not_a_store_app_it_runs_">Grind runs on the web at dastufffromal.com/grind/ — no download, no store app. Your shots save on this device automatically.</p>
+        <div class="section-head" style="text-align:center">
+          <h2 data-i18n="setup_home_screen">Setup</h2>
         </div>
         <div class="card">
           <h3 data-i18n="put_it_on_your_home_screen">Put it on your home screen</h3>
           <p class="sub" data-i18n="two_ways_to_put_it_on_your_home_screen">How to put it on your home screen:</p>
-          <ul class="care">
+          <ul class="dots">
             <li><b data-i18n="second_method_chrome_android">Chrome (Android)</b><span data-i18n="open_grind_tap_to_bookmark_it_then_long_">Open Grind, tap ⋮ → Add to Home screen</span></li>
             <li><b>Samsung Internet</b><span data-i18n="open_grind_tap_the_menu_add_page_to_home">Open Grind, tap the menu → Add page to → Home screen</span></li>
             <li><b data-i18n="iphone_safari">iPhone (Safari)</b><span data-i18n="open_grind_in_safari_tap_share_add_to_">Open Grind in Safari, tap Share → Add to Home Screen</span></li>
@@ -670,7 +691,7 @@
         <div class="grid two">
           <div class="card">
             <h3 data-i18n="every_day_you_pull_shots">Every day you pull shots</h3>
-            <ul class="care">
+            <ul class="dots">
               <li><b data-i18n="after_each_shot">After each shot</b><span data-i18n="knock_out_the_puck_rinse_the_portafilter">Knock out the puck, rinse the portafilter, wipe the basket dry</span></li>
               <li><b data-i18n="group_head">Group head</b><span data-i18n="run_a_few_seconds_of_water_and_wipe_the_">Run a few seconds of water and wipe the shower screen with a cloth</span></li>
               <li><b data-i18n="steam_wand">Steam wand</b><span data-i18n="purge_before_and_after_steaming_wipe_mil">Purge before and after steaming; wipe milk off immediately — it bakes on</span></li>
@@ -679,13 +700,32 @@
           </div>
           <div class="card">
             <h3 data-i18n="weekly_monthly">Weekly &amp; monthly</h3>
-            <ul class="care">
+            <ul class="dots">
               <li><b data-i18n="weekly">Weekly</b><span data-i18n="backflush_with_espresso_machine_detergen">Backflush with espresso-machine detergent; soak portafilter and baskets, scrub the grinder's chute</span></li>
               <li><b data-i18n="monthly">Monthly</b><span data-i18n="remove_and_scrub_the_shower_screen_brush">Remove and scrub the shower screen; brush out the grinder burrs; wipe the bean hopper</span></li>
               <li><b data-i18n="every_2_3_months">Every 2–3 months</b><span data-i18n="descale_if_your_water_is_hard_or_use_sof">Descale if your water is hard — or use soft water and descale far less often</span></li>
               <li><b data-i18n="yearly">Yearly</b><span data-i18n="check_the_group_gasket_and_shower_screen">Check the group gasket and shower screen for wear; a hard, cracked gasket leaks and channels</span></li>
             </ul>
           </div>
+        </div>
+      </section>
+
+      <!-- ============ PUZZLES ============ -->
+      <section class="panel" id="panel-puzzles" role="tabpanel">
+        <div class="section-head">
+          <h2 data-i18n="daily_puzzle">Daily puzzle</h2>
+          <p data-i18n="a_new_coffee_puzzle_every_day_four_ki">A new coffee puzzle every day — four kinds that take turns all month. Play it with your coffee.</p>
+        </div>
+        <div class="card">
+          <div class="puz-nav">
+            <button type="button" class="btn" id="puzPrev">← <span data-i18n="yesterday">Yesterday</span></button>
+            <div class="puz-date"><strong id="puzDate"></strong><div class="sub" id="puzDayLabel"></div></div>
+            <button type="button" class="btn" id="puzNext"><span data-i18n="tomorrow">Tomorrow</span> →</button>
+          </div>
+          <h3 id="puzType"></h3>
+          <p class="sub" id="puzHint"></p>
+          <div id="puzBody"></div>
+          <p id="puzStatus" style="margin-top:12px;font-weight:700"></p>
         </div>
       </section>
 
@@ -719,6 +759,10 @@ var STRINGS = {
  "a_clean_machine_is_the_cheapest_upgrade_": {
   "en": "A clean machine is the cheapest upgrade there is. Old coffee oils go rancid and make every shot taste dirty.",
   "es": "Una máquina limpia es la mejora más barata que existe. Los aceites viejos del café se ponen rancios y hacen que cada tiro sepa sucio."
+ },
+ "a_new_coffee_puzzle_every_day_four_ki": {
+  "en": "A new coffee puzzle every day — four kinds that take turns all month. Play it with your coffee.",
+  "es": "Un rompecabezas de café cada día — cuatro tipos que se turnan todo el mes. Juégalo con tu café."
  },
  "across_all_beans": {
   "en": "</div><div class=\"n\">across all beans</div></div>",
@@ -935,6 +979,10 @@ var STRINGS = {
  "csv_downloaded_open_it_in_any_spreadshee": {
   "en": "CSV downloaded — open it in any spreadsheet.",
   "es": "CSV descargado: ábrelo en cualquier hoja de cálculo."
+ },
+ "daily_puzzle": {
+  "en": "Daily puzzle",
+  "es": "Rompecabezas del día"
  },
  "dark": {
   "en": "Dark",
@@ -1528,6 +1576,66 @@ var STRINGS = {
   "en": "\">Put on the grinder</button>",
   "es": "\">Poner en el molino</button>"
  },
+ "puzzle_check": {
+  "en": "Check",
+  "es": "Comprobar"
+ },
+ "puzzle_day_of_30": {
+  "en": "Day",
+  "es": "Día"
+ },
+ "puzzle_found": {
+  "en": "found",
+  "es": "encontradas"
+ },
+ "puzzle_match": {
+  "en": "Match it",
+  "es": "Relaciona"
+ },
+ "puzzle_of_30": {
+  "en": "of 30",
+  "es": "de 30"
+ },
+ "puzzle_score": {
+  "en": "Score",
+  "es": "Puntos"
+ },
+ "puzzle_scramble": {
+  "en": "Word scramble",
+  "es": "Palabras revueltas"
+ },
+ "puzzle_solved": {
+  "en": "Solved! Nice work.",
+  "es": "¡Resuelto! Buen trabajo."
+ },
+ "puzzle_tap_letters": {
+  "en": "Tap the first letter, then the last letter of a word.",
+  "es": "Toca la primera letra y luego la última de una palabra."
+ },
+ "puzzle_tap_pair": {
+  "en": "Tap a word, then the meaning that goes with it.",
+  "es": "Toca una palabra y luego su significado."
+ },
+ "puzzle_trivia": {
+  "en": "Coffee trivia",
+  "es": "Trivia de café"
+ },
+ "puzzle_unscramble_hint": {
+  "en": "Type the word the letters spell.",
+  "es": "Escribe la palabra que forman las letras."
+ },
+ "puzzle_word_search": {
+  "en": "Word search",
+  "es": "Sopa de letras"
+ },
+ "puzzle_your_answer": {
+  "en": "Your answer",
+  "es": "Tu respuesta"
+ },
+ "puzzles": {
+  "en": "Puzzles",
+  "es": "Juegos"
+ },
  "ran_fast_at": {
   "en": "Ran fast at ",
   "es": "Salió rápido: "
@@ -1665,8 +1773,8 @@ var STRINGS = {
   "es": "Segundos por tiro. La banda sombreada es la ventana de 25–30 s."
  },
  "setup_home_screen": {
-  "en": "Setup &amp; home screen",
-  "es": "Configuración y pantalla de inicio"
+  "en": "Setup",
+  "es": "Configuración"
  },
  "shot_deleted": {
   "en": "Shot deleted.",
@@ -1840,6 +1948,10 @@ var STRINGS = {
   "en": "Time (sec)",
   "es": "Tiempo (seg)"
  },
+ "tomorrow": {
+  "en": "Tomorrow",
+  "es": "Mañana"
+ },
  "top_match": {
   "en": "<div class=\"tile\"><div class=\"k\">Top match</div><div class=\"v\">",
   "es": "<div class=\"tile\"><div class=\"k\">Mejor coincidencia</div><div class=\"v\">"
@@ -1904,6 +2016,10 @@ var STRINGS = {
   "en": "Yearly",
   "es": "Anual"
  },
+ "yesterday": {
+  "en": "Yesterday",
+  "es": "Ayer"
+ },
  "yield": {
   "en": "Yield",
   "es": "Rendimiento"
@@ -1953,8 +2069,8 @@ var STRINGS = {
   "es": "<p class=\"last-shot\" style=\"margin-top:6px\">Tu nota para la próxima: <strong>"
  },
  "your_shots_stay_saved_on_this_device_eit": {
-  "en": "Your shots stay saved on this device either way — the shortcut just opens the same web address.",
-  "es": "Tus tiros quedan guardados en este dispositivo de cualquier forma — el acceso directo solo abre la misma dirección web."
+  "en": "The shortcut just opens the same web address.",
+  "es": "El acceso directo solo abre la misma dirección web."
  },
  "your_taste_profile": {
   "en": "Your taste profile",
@@ -2025,6 +2141,7 @@ function setLang(l) {
   buildStars(); buildNoteChips();
   renderRecipes(); renderFixes(); buildWheel(); selectWheel(0);
   renderAll();
+  renderPuzzle();
 }
 document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
   b.addEventListener("click", function () {
@@ -2884,6 +3001,227 @@ $("btnClear").addEventListener("click", function () {
     setTimeout(function () { btn.classList.remove("armed"); btn.textContent = i18n("clear_all_data"); }, 3500);
   }
 });
+
+
+/* ================= Daily puzzles ================= */
+var PUZZLE_DATA = {"match":[{"day":1,"pairs":[{"def_en":"Concentrated coffee brewed under high water pressure.","def_es":"Café concentrado preparado a alta presión de agua.","term_en":"Espresso","term_es":"Espresso"},{"def_en":"Golden foam layer sitting on top of fresh espresso.","def_es":"Capa de espuma dorada sobre un espresso fresco.","term_en":"Crema","term_es":"Crema"},{"def_en":"Handle holding the filter basket for brewing espresso.","def_es":"Mango que sostiene la canasta para hacer espresso.","term_en":"Portafilter","term_es":"Portafiltro"},{"def_en":"Tool used to compact coffee grounds inside the basket.","def_es":"Herramienta para compactar el café en la canasta.","term_en":"Tamper","term_es":"Prensador"},{"def_en":"Immersion brewer using a mesh plunger to filter grounds.","def_es":"Cafetera de inmersión con émbolo de malla.","term_en":"French Press","term_es":"Prensa francesa"},{"def_en":"Device brewing coffee using manual air plunger pressure.","def_es":"Dispositivo que elabora café mediante presión de aire.","term_en":"AeroPress","term_es":"AeroPress"}]},{"day":2,"pairs":[{"def_en":"Beans stripped of fruit pulp using water before drying.","def_es":"Granos despojados de pulpa con agua antes de secar.","term_en":"Washed Process","term_es":"Proceso lavado"},{"def_en":"Coffee cherries dried whole with fruit flesh intact.","def_es":"Cerezas de café secadas enteras con pulpa intacta.","term_en":"Natural Process","term_es":"Proceso natural"},{"def_en":"Beans dried with sticky fruit mucilage left attached.","def_es":"Granos secados con el mucílago pegajoso adherido.","term_en":"Honey Process","term_es":"Proceso honey"},{"def_en":"Coffee species known for smooth, nuanced, sweet flavors.","def_es":"Especie de café conocida por sabores suaves y dulces.","term_en":"Arabica","term_es":"Arábica"},{"def_en":"Coffee species with high caffeine and bold bitter notes.","def_es":"Especie de café rica en cafeína y notas amargas.","term_en":"Robusta","term_es":"Robusta"},{"def_en":"Single round coffee bean developing inside a cherry.","def_es":"Grano redondo único formado dentro de la cereza.","term_en":"Peaberry","term_es":"Caracolillo"}]},{"day":3,"pairs":[{"def_en":"Metal pipe outputting steam to heat and froth milk.","def_es":"Tubo metálico de vapor para calentar y espumar leche.","term_en":"Steam Wand","term_es":"Tubo de vapor"},{"def_en":"Short espresso shot extracted with less water.","def_es":"Espresso corto extraído con menor cantidad de agua.","term_en":"Ristretto","term_es":"Ristretto"},{"def_en":"Extended espresso shot pulled with more total water.","def_es":"Espresso largo preparado con mayor volumen de agua.","term_en":"Lungo","term_es":"Lungo"},{"def_en":"Espresso shot stained with a dollop of foam.","def_es":"Espresso manchado con una cucharada de espuma.","term_en":"Macchiato","term_es":"Macchiato"},{"def_en":"Espresso layered with smooth, finely steamed microfoam milk.","def_es":"Espresso mezclado con microespuma de leche sedosa.","term_en":"Flat White","term_es":"Flat White"},{"def_en":"Steamed milk textured with microscopic air bubbles.","def_es":"Leche al vapor texturizada con microburbujas de aire.","term_en":"Microfoam","term_es":"Microespuma"}]},{"day":4,"pairs":[{"def_en":"Popping sound signaling light roast stage during roasting.","def_es":"Sonido de pop que indica tueste claro al tostar.","term_en":"First Crack","term_es":"Primer crack"},{"def_en":"Snapping sound indicating dark roast oil migration.","def_es":"Sonido crujiente que marca tueste oscuro y aceites.","term_en":"Second Crack","term_es":"Segundo crack"},{"def_en":"Standardized procedure for evaluating coffee aromas and flavors.","def_es":"Procedimiento estandarizado para evaluar aromas y sabores del café.","term_en":"Cupping","term_es":"Catación"},{"def_en":"Pleasant bright note characteristic of high-altitude beans.","def_es":"Nota brillante y agradable de cafés de altura.","term_en":"Acidity","term_es":"Acidez"},{"def_en":"Tactile weight and texture of coffee in the mouth.","def_es":"Peso y textura táctil del café en boca.","term_en":"Body","term_es":"Cuerpo"},{"def_en":"Flavor lingering on the palate after swallowing coffee.","def_es":"Sabor que permanece en el paladar tras tragar.","term_en":"Aftertaste","term_es":"Posgusto"}]},{"day":5,"pairs":[{"def_en":"Hourglass glass vessel using thick paper filter cones.","def_es":"Cafetera de vidrio con forma de reloj de arena.","term_en":"Chemex","term_es":"Chemex"},{"def_en":"Kettle with narrow spout for precise pour control.","def_es":"Tetera de pico estrecho para control preciso del vertido.","term_en":"Gooseneck Kettle","term_es":"Tetera de cuello de cisne"},{"def_en":"Rapid bubbling phase when hot water hits fresh grounds.","def_es":"Fase de burbujeo cuando el agua toca café fresco.","term_en":"Bloom","term_es":"Floración"},{"def_en":"Particle dimensions ranging from coarse to fine powder.","def_es":"Dimensión de las partículas, de gruesas a finas.","term_en":"Grind Size","term_es":"Tamaño de molienda"},{"def_en":"Dissolving soluble flavor compounds into hot water.","def_es":"Disolución de compuestos de sabor en agua caliente.","term_en":"Extraction","term_es":"Extracción"},{"def_en":"Water creating uneven paths through coffee puck.","def_es":"Agua creando caminos desparejos en la pastilla.","term_en":"Channeling","term_es":"Canalización"}]},{"day":6,"pairs":[{"def_en":"Percentage measurement of total dissolved solids in coffee.","def_es":"Medida porcentual de sólidos disueltos totales.","term_en":"TDS","term_es":"TDS"},{"def_en":"Optical device measuring light refraction to calculate extraction.","def_es":"Dispositivo óptico para calcular la extracción del café.","term_en":"Refractometer","term_es":"Refractómetro"},{"def_en":"Paper-thin skin separating from coffee beans during roasting.","def_es":"Piel delgada que se desprende durante el tueste.","term_en":"Chaff","term_es":"Cascarilla"},{"def_en":"Coffee steeped in cold water over many hours.","def_es":"Café infusionado en agua fría durante muchas horas.","term_en":"Cold Brew","term_es":"Cold Brew"},{"def_en":"Cold coffee infused with nitrogen for velvety texture.","def_es":"Café frío infundido con nitrógeno para textura sedosa.","term_en":"Nitro Cold Brew","term_es":"Nitro Cold Brew"},{"def_en":"Dried coffee cherry skins brewed like herbal tea.","def_es":"Pieles de cereza secas infusionadas como té.","term_en":"Cascara","term_es":"Cáscara"}]},{"day":7,"pairs":[{"def_en":"Stovetop device pushing steam-pressurized water through coffee.","def_es":"Cafetera de estufa que sube agua a presión.","term_en":"Moka Pot","term_es":"Cafetera italiana"},{"def_en":"Vacuum brewer utilizing steam expansion and gravity force.","def_es":"Cafetera de vacío que usa presión de vapor.","term_en":"Siphon","term_es":"Sifón"},{"def_en":"Grinder crushing beans between abrasive surfaces uniformly.","def_es":"Molino que tritura granos uniformemente entre muelas.","term_en":"Burr Grinder","term_es":"Molino de muelas"},{"def_en":"Dry weight of coffee grounds used per recipe.","def_es":"Peso seco de café molido usado por receta.","term_en":"Dose","term_es":"Dosis"},{"def_en":"Final weight or volume of liquid brewed coffee.","def_es":"Peso o volumen final de café líquido servido.","term_en":"Yield","term_es":"Rendimiento"},{"def_en":"Environmental conditions shaping a coffee bean's unique flavor.","def_es":"Condiciones ambientales que moldean el sabor del grano.","term_en":"Terroir","term_es":"Terruño"}]}],"scramble":[{"day":1,"words":[{"en":"CAFE","es":"CAFE"},{"en":"BEAN","es":"GRANO"},{"en":"DRIP","es":"GOTEO"},{"en":"FOAM","es":"ESPUMA"},{"en":"MUG","es":"TAZA"},{"en":"SHOT","es":"DOSIS"}]},{"day":2,"words":[{"en":"ROAST","es":"TOSTADO"},{"en":"STEAM","es":"VAPOR"},{"en":"MILK","es":"LECHE"},{"en":"SWEET","es":"DULCE"},{"en":"COLD","es":"FRIO"},{"en":"MOKA","es":"MOKA"}]},{"day":3,"words":[{"en":"LATTE","es":"LATTE"},{"en":"FLAVOR","es":"SABOR"},{"en":"EXTRACT","es":"EXTRACTO"},{"en":"BLEND","es":"MEZCLA"},{"en":"ACID","es":"ACIDO"},{"en":"SEED","es":"SEMILLA"}]},{"day":4,"words":[{"en":"SCALE","es":"BASCULA"},{"en":"KETTLE","es":"HERVIDOR"},{"en":"SCOOP","es":"CUCHARA"},{"en":"PITCHER","es":"JARRA"},{"en":"TIMER","es":"RELOJ"},{"en":"SIEVE","es":"CEDAZO"}]},{"day":5,"words":[{"en":"BARISTA","es":"BARISTA"},{"en":"CORTADO","es":"CORTADO"},{"en":"SMOOTH","es":"SUAVE"},{"en":"BITTER","es":"AMARGO"},{"en":"BERRY","es":"CEREZA"},{"en":"HONEY","es":"MIEL"}]},{"day":6,"words":[{"en":"ICED","es":"HELADO"},{"en":"BREW","es":"COLADO"},{"en":"POUR","es":"VERTIDO"},{"en":"DECAF","es":"DESCAF"},{"en":"SYRUP","es":"JARABE"},{"en":"SPICE","es":"ESPECIA"}]},{"day":7,"words":[{"en":"ORIGIN","es":"ORIGEN"},{"en":"BODY","es":"CUERPO"},{"en":"RICH","es":"RICO"},{"en":"FLORAL","es":"FLORAL"},{"en":"NUTTY","es":"NUEZ"},{"en":"YIELD","es":"SALIDA"}]}],"trivia":[{"day":1,"questions":[{"answer":0,"options_en":["Ethiopia","Brazil","Italy","Vietnam"],"options_es":["Etiopía","Brasil","Italia","Vietnam"],"q_en":"Where did the Arabica coffee plant originate?","q_es":"¿Dónde se originó la planta de café Arábica?"},{"answer":1,"options_en":["Arabica","Robusta","Liberica","Excelsa"],"options_es":["Arábica","Robusta","Libérica","Excelsa"],"q_en":"Which coffee species generally contains more caffeine?","q_es":"¿Qué especie de café contiene generalmente más cafeína?"},{"answer":1,"options_en":["3 bars","9 bars","15 bars","20 bars"],"options_es":["3 bares","9 bares","15 bares","20 bares"],"q_en":"What is the standard pump pressure for extracting espresso?","q_es":"¿Cuál es la presión de bomba estándar para extraer un espresso?"},{"answer":1,"options_en":["80°C / 176°F","93°C / 200°F","100°C / 212°F","70°C / 158°F"],"options_es":["80°C / 176°F","93°C / 200°F","100°C / 212°F","70°C / 158°F"],"q_en":"What is the ideal water temperature for brewing coffee?","q_es":"¿Cuál es la temperatura ideal del agua para preparar café?"},{"answer":2,"options_en":["Dark roast","Medium-Dark roast","Light roast","French roast"],"options_es":["Tueste oscuro","Tueste medio-oscuro","Tueste claro","Tueste francés"],"q_en":"Which roast level generally retains the highest acidity?","q_es":"¿Qué nivel de tueste suele conservar la mayor acidez?"}]},{"day":2,"questions":[{"answer":1,"options_en":["1:1","1:2","1:5","1:10"],"options_es":["1:1","1:2","1:5","1:10"],"q_en":"What is the classic modern espresso brew ratio (coffee to liquid)?","q_es":"¿Cuál es la proporción clásica moderna de extracción de espresso (café a líquido)?"},{"answer":2,"options_en":["Sour","Sweet","Bitter","Salty"],"options_es":["Agrio","Dulce","Amargo","Salado"],"q_en":"Over-extracted coffee usually tastes...","q_es":"El café sobreextraído suele saber a..."},{"answer":2,"options_en":["Coarse","Medium","Fine","Extra Coarse"],"options_es":["Gruesa","Media","Fina","Extra gruesa"],"q_en":"Which grind size is appropriate for an espresso machine?","q_es":"¿Qué tamaño de molienda es adecuado para una máquina de espresso?"},{"answer":1,"options_en":["Added milk","Emulsified oils and CO2","Sugar","High heat"],"options_es":["Leche añadida","Aceites emulsionados y CO2","Azúcar","Alto calor"],"q_en":"What creates the crema layer on top of an espresso shot?","q_es":"¿Qué crea la capa de crema sobre un shot de espresso?"},{"answer":3,"options_en":["Extra Fine","Fine","Medium","Coarse"],"options_es":["Extra fina","Fina","Media","Gruesa"],"q_en":"Which grind size is best suited for a French Press?","q_es":"¿Qué tamaño de molienda es mejor para una prensa francesa?"}]},{"day":3,"questions":[{"answer":1,"options_en":["45-50°C / 113-122°F","60-65°C / 140-149°F","85-90°C / 185-194°F","100°C / 212°F"],"options_es":["45-50°C / 113-122°F","60-65°C / 140-149°F","85-90°C / 185-194°F","100°C / 212°F"],"q_en":"What is the ideal milk steaming temperature for milk drinks?","q_es":"¿Cuál es la temperatura ideal al vaporizar leche para bebidas con café?"},{"answer":1,"options_en":["Espresso and water","Equal parts espresso and warm milk","Espresso and cold cream","Pure filter coffee"],"options_es":["Espresso y agua","Partes iguales de espresso y leche tibia","Espresso y crema fría","Café de filtro puro"],"q_en":"What are the main components of a classic Cortado?","q_es":"¿Cuáles son los componentes principales de un Cortado clásico?"},{"answer":1,"options_en":["Sweet","Marked or stained","Strong","Foamy"],"options_es":["Dulce","Marcado o manchado","Fuerte","Espumoso"],"q_en":"What does the Italian word 'Macchiato' translate to?","q_es":"¿Qué significa la palabra italiana 'Macchiato'?"},{"answer":1,"options_en":["Steamed milk","Hot water","Cold brew","Tonic water"],"options_es":["Leche al vapor","Agua caliente","Cold brew","Agua tónica"],"q_en":"An Americano consists of espresso and...","q_es":"Un Americano consiste en espresso y..."},{"answer":2,"options_en":["Colombia","Ethiopia","Brazil","Vietnam"],"options_es":["Colombia","Etiopía","Brasil","Vietnam"],"q_en":"Which country is the world's largest producer of coffee?","q_es":"¿Qué país es el mayor productor de café del mundo?"}]},{"day":4,"questions":[{"answer":1,"options_en":["A root","The seed of a fruit cherry","A nut","A leaf stem"],"options_es":["Una raíz","La semilla de una cereza","Una nuez","Un tallo de hoja"],"q_en":"A coffee bean is botanically which part of the coffee plant?","q_es":"¿Qué parte de la planta es botánicamente un grano de café?"},{"answer":1,"options_en":["Acid","Caffeine","Sugar","Oil"],"options_es":["Ácido","Cafeína","Azúcar","Aceite"],"q_en":"What does the Swiss Water Process remove from coffee beans?","q_es":"¿Qué elimina el proceso Swiss Water de los granos de café?"},{"answer":0,"options_en":["Fruit and sweetness","High bitterness","Salty flavors","Ash and smoke"],"options_es":["Fruta y dulzor","Alto amargor","Sabores salados","Ceniza y humo"],"q_en":"Naturally processed (dry) coffee typically exhibits notes of...","q_es":"El café de proceso natural (seco) suele mostrar notas de..."},{"answer":3,"options_en":["4 minutes","30 minutes","2 hours","12-24 hours"],"options_es":["4 minutos","30 minutos","2 horas","12-24 horas"],"q_en":"What is the typical steeping time for traditional Cold Brew?","q_es":"¿Cuál es el tiempo típico de infusión del Cold Brew tradicional?"},{"answer":1,"options_en":["Over-extraction","Fast under-extracted flow","Machine clogs","Super thick crema"],"options_es":["Sobreextracción","Flujo rápido subextraído","La máquina se atasca","Crema muy espesa"],"q_en":"What happens if the grind size is too coarse for espresso?","q_es":"¿Qué ocurre si la molienda es demasiado gruesa para el espresso?"}]},{"day":5,"questions":[{"answer":0,"options_en":["Australia and New Zealand","Italy and France","USA and Canada","UK and Ireland"],"options_es":["Australia y Nueva Zelanda","Italia y Francia","EE. UU. y Canadá","Reino Unido e Irlanda"],"q_en":"Which two countries claim to have invented the Flat White coffee drink?","q_es":"¿Qué dos países afirman haber inventado la bebida de café Flat White?"},{"answer":0,"options_en":["Chocolate","Vanilla","Caramel","Hazelnut"],"options_es":["Chocolate","Vainilla","Caramelo","Avellana"],"q_en":"What flavor syrup is added to espresso and milk to make a Mocha?","q_es":"¿Qué jarabe de sabor se añade al espresso y leche para hacer un Mocha?"},{"answer":0,"options_en":["Alan Adler","Melitta Bentz","Luigi Bezzera","James Hoffmann"],"options_es":["Alan Adler","Melitta Bentz","Luigi Bezzera","James Hoffmann"],"q_en":"Who invented the AeroPress coffee maker in 2005?","q_es":"¿Quién inventó la cafetera AeroPress en 2005?"},{"answer":0,"options_en":["Coffea canephora","Coffea liberica","Coffea stenophylla","Coffea arabica"],"options_es":["Coffea canephora","Coffea liberica","Coffea stenophylla","Coffea arabica"],"q_en":"What is the botanical species name for Robusta coffee?","q_es":"¿Cuál es el nombre botánico de la especie del café Robusta?"},{"answer":0,"options_en":["Internal oils rise to the surface","They are sprayed with oil","Moisture gets trapped inside","Sugar coating melts"],"options_es":["Los aceites internos salen a la superficie","Se rocían con aceite","La humedad queda atrapada dentro","El azúcar se derrite"],"q_en":"Why do dark roast coffee beans appear shiny or oily?","q_es":"¿Por qué los granos de café de tueste oscuro se ven brillantes u oleosos?"}]},{"day":6,"questions":[{"answer":0,"options_en":["Espresso, steamed milk, milk foam","Espresso, hot water, milk foam","Espresso, chocolate, cream","Espresso, cold milk, sugar"],"options_es":["Espresso, leche vaporizada, espuma de leche","Espresso, agua caliente, espuma de leche","Espresso, chocolate, crema","Espresso, leche fría, azúcar"],"q_en":"What are the traditional equal parts in a standard Cappuccino?","q_es":"¿Cuáles son las partes iguales tradicionales de un Cappuccino estándar?"},{"answer":0,"options_en":["Tea made from dried coffee cherry husks","Finely ground dark roast coffee","A ceramic coffee mug","A commercial coffee roasting machine"],"options_es":["Té hecho de la cáscara seca del fruto del café","Café de tueste oscuro molido fino","Una taza de café de cerámica","Una máquina tostadora de café comercial"],"q_en":"What is 'Cascara' in the coffee industry?","q_es":"¿Qué es la 'Cáscara' en la industria del café?"},{"answer":0,"options_en":["25-30 seconds","5-10 seconds","1-2 minutes","4-5 minutes"],"options_es":["25-30 segundos","5-10 segundos","1-2 minutos","4-5 minutos"],"q_en":"What is the recommended extraction time for a standard shot of espresso?","q_es":"¿Cuál es el tiempo de extracción recomendado para un shot de espresso estándar?"},{"answer":0,"options_en":["Vietnam","Colombia","Ethiopia","Indonesia"],"options_es":["Vietnam","Colombia","Etiopía","Indonesia"],"q_en":"Which country is the second-largest coffee producer in the world?","q_es":"¿Qué país es el segundo mayor productor de café del mundo?"},{"answer":0,"options_en":["Airtight container in a cool, dark place","Open glass bowl on the counter","Inside the refrigerator","Paper bag next to the oven"],"options_es":["Recipiente hermético en un lugar fresco y oscuro","Tazón de vidrio abierto en la encimera","Dentro del refrigerador","Bolsa de papel junto al horno"],"q_en":"Where is the best place to store whole coffee beans at home?","q_es":"¿Cuál es el mejor lugar para guardar granos de café enteros en casa?"}]},{"day":7,"questions":[{"answer":0,"options_en":["First crack","Second pop","Thermal hiss","Chaff burn"],"options_es":["Primer crack (crujido)","Segundo pop","Silbido térmico","Quemado de cascarilla"],"q_en":"What roasting milestone signals that coffee beans are expanding and releasing steam?","q_es":"¿Qué hito del tueste indica que los granos de café se expanden y liberan vapor?"},{"answer":0,"options_en":["Affogato","Tiramisu","Gelato","Granita"],"options_es":["Affogato","Tiramisú","Gelato","Granita"],"q_en":"What Italian dessert consists of hot espresso poured over vanilla ice cream?","q_es":"¿Qué postre italiano consiste en espresso caliente servido sobre helado de vainilla?"},{"answer":0,"options_en":["Steam pressure pushes boiling water up","Gravity drips water downward","A manual piston forces water through","Cold immersion extraction"],"options_es":["La presión de vapor empuja el agua hirviendo hacia arriba","La gravedad deja caer el agua hacia abajo","Un pistón manual fuerza el paso del agua","Extracción por inmersión en frío"],"q_en":"How does a stove-top Moka Pot push water through coffee grounds?","q_es":"¿Cómo empuja el agua la cafetera Moka de estufa a través del café?"},{"answer":0,"options_en":["The silverskin shed from coffee beans during roasting","Burnt leftover coffee grounds","Natural oils secreted by roasting beans","Defective green beans removed before roasting"],"options_es":["La piel fina que se desprende de los granos durante el tueste","Residuos de café molido quemado","Aceites naturales secretados por los granos","Granos verdes defectuosos retirados antes del tueste"],"q_en":"What is 'chaff' in coffee roasting?","q_es":"¿Qué es el 'cisco' o 'cascarilla' (chaff) en el tueste del café?"},{"answer":0,"options_en":["A glass of plain milk","Espresso with steamed milk","A cup of drip coffee","An iced espresso drink"],"options_es":["Un vaso de leche sola","Espresso con leche vaporizada","Una taza de café de goteo","Una bebida de espresso helado"],"q_en":"If you order a 'Latte' in Italy, what will you most likely receive?","q_es":"Si pides un 'Latte' en Italia, ¿qué recibirás probablemente?"}]},{"day":8,"questions":[{"answer":0,"options_en":["Melitta Bentz","Achille Gaggia","Peter Schlumbohm","Luigi Bezzera"],"options_es":["Melitta Bentz","Achille Gaggia","Peter Schlumbohm","Luigi Bezzera"],"q_en":"Who invented the paper coffee filter in Germany in 1908?","q_es":"¿Quién inventó el filtro de papel para café en Alemania en 1908?"},{"answer":0,"options_en":["Drip coffee with a shot of espresso","Espresso with cherry syrup","Cold brew mixed with milk","Double shot of espresso over ice"],"options_es":["Café de goteo con un shot de espresso","Espresso con jarabe de cereza","Cold brew mezclado con leche","Doble shot de espresso con hielo"],"q_en":"What is a 'Red Eye' coffee drink?","q_es":"¿Qué es una bebida de café 'Red Eye'?"},{"answer":0,"options_en":["Fermented and washed off with water","Sun-dried until it flakes off","Burned off during roasting","Frozen and scraped away"],"options_es":["Fermentado y lavado con agua","Secado al sol hasta que se desprenda","Quemado durante el tueste","Congelado y raspado"],"q_en":"In washed (wet) coffee processing, how is the fruit mucilage removed?","q_es":"En el beneficio húmedo (lavado) del café, ¿cómo se elimina el mucílago?"},{"answer":0,"options_en":["97%","50%","75%","100%"],"options_es":["97%","50%","75%","100%"],"q_en":"Under US standards, what minimum percentage of caffeine must be removed for decaf coffee?","q_es":"Según las normas de EE. UU., ¿qué porcentaje mínimo de cafeína debe eliminarse del café descafeinado?"},{"answer":0,"options_en":["Hourglass glass flask with thick paper filter","Metal mesh piston filter","Pressurized electric pump","Copper boiling chamber"],"options_es":["Matraz de vidrio con forma de reloj de arena y filtro de papel grueso","Filtro de pistón con malla metálica","Bomba eléctrica presurizada","Cámara de ebullición de cobre"],"q_en":"What distinct feature characterizes a Chemex coffee maker?","q_es":"¿Qué característica distintiva define a una cafetera Chemex?"}]}],"wordSearch":[{"day":1,"words":[{"en":"ESPRESSO","es":"ESPRESSO"},{"en":"COFFEE","es":"CAFE"},{"en":"BEAN","es":"GRANO"},{"en":"ROAST","es":"TOSTADO"},{"en":"WATER","es":"AGUA"},{"en":"FILTER","es":"FILTRO"},{"en":"STEAM","es":"VAPOR"},{"en":"AROMA","es":"AROMA"}]},{"day":2,"words":[{"en":"LATTE","es":"LATTE"},{"en":"MOCHA","es":"MOKA"},{"en":"MACCHIATO","es":"MACCHIATO"},{"en":"AMERICANO","es":"AMERICANO"},{"en":"CORTADO","es":"CORTADO"},{"en":"LUNGO","es":"LUNGO"},{"en":"CREMA","es":"CREMA"},{"en":"ICED","es":"HELADO"}]},{"day":3,"words":[{"en":"GRINDER","es":"MOLINO"},{"en":"TAMPER","es":"PRENSADOR"},{"en":"KETTLE","es":"HERVIDOR"},{"en":"SCALE","es":"BASCULA"},{"en":"CARAFE","es":"JARRA"},{"en":"POT","es":"CAFETERA"},{"en":"MUG","es":"TAZA"},{"en":"SCOOP","es":"CUCHARA"}]},{"day":4,"words":[{"en":"SWEET","es":"DULCE"},{"en":"BITTER","es":"AMARGO"},{"en":"FRUITY","es":"FRUTAL"},{"en":"ACIDIC","es":"ACIDO"},{"en":"NUTTY","es":"NUEZ"},{"en":"SMOOTH","es":"SUAVE"},{"en":"RICH","es":"RICO"},{"en":"CHOCOLATE","es":"CHOCOLATE"}]},{"day":5,"words":[{"en":"ARABICA","es":"ARABICA"},{"en":"ROBUSTA","es":"ROBUSTA"},{"en":"BERRY","es":"CEREZA"},{"en":"HARVEST","es":"COSECHA"},{"en":"DRY","es":"SECO"},{"en":"WASHED","es":"LAVADO"},{"en":"ORIGIN","es":"ORIGEN"},{"en":"SINGLE","es":"UNICO"}]},{"day":6,"words":[{"en":"BARISTA","es":"BARISTA"},{"en":"FOAM","es":"ESPUMA"},{"en":"MILK","es":"LECHE"},{"en":"SYRUP","es":"JARABE"},{"en":"SHAKE","es":"BATIDO"},{"en":"POUR","es":"VERTIDO"},{"en":"EXTRACTION","es":"EXTRACCION"},{"en":"BLOOM","es":"FLORECER"}]},{"day":7,"words":[{"en":"AEROPRESS","es":"AEROPRESS"},{"en":"CHEMEX","es":"CHEMEX"},{"en":"SIPHON","es":"SIFON"},{"en":"FLIPPED","es":"INVERTIDO"},{"en":"INFUSION","es":"INFUSION"},{"en":"STEEP","es":"REMOJO"},{"en":"BREW","es":"COLADO"},{"en":"PRESS","es":"PRENSA"}]},{"day":8,"words":[{"en":"DARK","es":"OSCURO"},{"en":"LIGHT","es":"CLARO"},{"en":"MEDIUM","es":"MEDIO"},{"en":"BLEND","es":"MEZCLA"},{"en":"BODY","es":"CUERPO"},{"en":"TASTE","es":"SABOR"},{"en":"FLAVOR","es":"MATIZ"},{"en":"AFTERTASTE","es":"RETROGUSTO"}]}]};
+
+var PUZ_KEY = "grind-puzzles-solved";
+var puzOffset = 0;
+var puzState = null;
+function puzDayDate(off) { var d = new Date(); d.setDate(d.getDate() + off); return d; }
+function puzDayIndex(d) { var start = new Date(d.getFullYear(), 0, 0); return Math.floor((d - start) / 86400000) % 30; }
+function puzDateKey(d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+function puzSolvedList() { try { return JSON.parse(window.localStorage.getItem(PUZ_KEY) || "[]"); } catch (e) { return []; } }
+function puzIsSolved(d) { return puzSolvedList().indexOf(puzDateKey(d)) >= 0; }
+function puzMarkSolved(d) { var s = puzSolvedList(); var k = puzDateKey(d); if (s.indexOf(k) < 0) { s.push(k); try { window.localStorage.setItem(PUZ_KEY, JSON.stringify(s)); } catch (e) {} } }
+function puzShuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function puzFinish(d) { puzMarkSolved(d); var st = $("puzStatus"); if (st) st.textContent = "\u2713 " + i18n("puzzle_solved"); toast(i18n("puzzle_solved")); }
+
+function puzBuildGrid(words) {
+  var N = 10, grid = [], r, c, i;
+  for (r = 0; r < N; r++) { grid.push([]); for (c = 0; c < N; c++) grid[r].push(""); }
+  var dirs = [[0,1],[1,0],[1,1],[0,-1],[-1,0],[-1,-1],[1,-1],[-1,1]];
+  var placed = [];
+  words.forEach(function (w) {
+    var ok = false, tries = 0;
+    while (!ok && tries < 200) {
+      tries++;
+      var dir = dirs[Math.floor(Math.random() * dirs.length)];
+      var sr = Math.floor(Math.random() * N), sc = Math.floor(Math.random() * N);
+      var er = sr + dir[0] * (w.length - 1), ec = sc + dir[1] * (w.length - 1);
+      if (er < 0 || er >= N || ec < 0 || ec >= N) continue;
+      var fit = true;
+      for (i = 0; i < w.length; i++) { var ch = grid[sr + dir[0] * i][sc + dir[1] * i]; if (ch !== "" && ch !== w[i]) { fit = false; break; } }
+      if (!fit) continue;
+      var cells = [];
+      for (i = 0; i < w.length; i++) { grid[sr + dir[0] * i][sc + dir[1] * i] = w[i]; cells.push((sr + dir[0] * i) + "," + (sc + dir[1] * i)); }
+      placed.push({ word: w, cells: cells }); ok = true;
+    }
+    if (!ok) placed.push({ word: w, cells: [] });
+  });
+  var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  for (r = 0; r < N; r++) for (c = 0; c < N; c++) if (!grid[r][c]) grid[r][c] = letters[Math.floor(Math.random() * 26)];
+  return { grid: grid, placed: placed };
+}
+
+function puzRenderSearch(words) {
+  var body = $("puzBody"); body.innerHTML = "";
+  var g = puzBuildGrid(words);
+  var foundCount = 0;
+  var gridEl = document.createElement("div"); gridEl.className = "ws-grid";
+  var cells = {};
+  for (var r = 0; r < 10; r++) for (var c = 0; c < 10; c++) {
+    (function (r, c) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "ws-cell"; b.textContent = g.grid[r][c];
+      b.addEventListener("click", function () { if (puzState && puzState.tap) puzState.tap(r, c); });
+      gridEl.appendChild(b); cells[r + "," + c] = b;
+    })(r, c);
+  }
+  body.appendChild(gridEl);
+  var list = document.createElement("div"); list.className = "ws-words";
+  var wordEls = {};
+  words.forEach(function (w) { var s = document.createElement("span"); s.textContent = w; list.appendChild(s); wordEls[w] = s; });
+  body.appendChild(list);
+  var status = document.createElement("p"); status.className = "sub"; body.appendChild(status);
+  function refreshStatus() { status.textContent = foundCount + " / " + words.length + " " + i18n("puzzle_found"); }
+  refreshStatus();
+  puzState = { kind: "search", start: null, found: {},
+    tap: function (r, c) {
+      var st = puzState;
+      if (!st.start) { st.start = [r, c]; cells[r + "," + c].classList.add("sel"); return; }
+      var s = st.start; st.start = null;
+      cells[s[0] + "," + s[1]].classList.remove("sel");
+      if (s[0] === r && s[1] === c) return;
+      var dr = r - s[0], dc = c - s[1];
+      if (!(dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc))) return;
+      var len = Math.max(Math.abs(dr), Math.abs(dc)) + 1;
+      var stepR = dr === 0 ? 0 : dr / Math.abs(dr), stepC = dc === 0 ? 0 : dc / Math.abs(dc);
+      var letters = "";
+      for (var i = 0; i < len; i++) letters += g.grid[s[0] + stepR * i][s[1] + stepC * i];
+      var rev = letters.split("").reverse().join("");
+      var hit = null;
+      st.placed.forEach(function (p) { if (!st.found[p.word] && (p.word === letters || p.word === rev)) hit = p; });
+      if (!hit) return;
+      st.found[hit.word] = true; foundCount++;
+      hit.cells.forEach(function (k) { cells[k].classList.add("found"); });
+      wordEls[hit.word].classList.add("done");
+      refreshStatus();
+      if (foundCount === words.length) puzFinish(puzDayDate(puzOffset));
+    }
+  };
+  puzState.placed = g.placed;
+}
+
+function puzRenderTrivia(set) {
+  var body = $("puzBody"); body.innerHTML = "";
+  var answered = 0, correct = 0;
+  var status = document.createElement("p"); status.className = "sub";
+  set.questions.forEach(function (q, qi) {
+    var box = document.createElement("div"); box.style.marginBottom = "14px";
+    var h = document.createElement("p");
+    h.innerHTML = "<strong>" + (qi + 1) + ". " + esc(lang === "es" ? q.q_es : q.q_en) + "</strong>";
+    box.appendChild(h);
+    var opts = lang === "es" ? q.options_es : q.options_en;
+    opts.forEach(function (opt, oi) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "puz-opt"; b.textContent = opt;
+      b.addEventListener("click", function () {
+        if (b.disabled) return;
+        var btns = box.querySelectorAll(".puz-opt");
+        btns.forEach(function (x) { x.disabled = true; });
+        if (oi === q.answer) { b.classList.add("right"); correct++; }
+        else { b.classList.add("wrong"); btns[q.answer].classList.add("right"); }
+        answered++;
+        status.textContent = i18n("puzzle_score") + ": " + correct + " / " + set.questions.length;
+        if (answered === set.questions.length) puzFinish(puzDayDate(puzOffset));
+      });
+      box.appendChild(b);
+    });
+    body.appendChild(box);
+  });
+  body.appendChild(status);
+  puzState = { kind: "trivia" };
+}
+
+function puzScrambleWord(w) {
+  var s = w, tries = 0;
+  while (s === w && tries < 10) { s = puzShuffle(w.split("")).join(""); tries++; }
+  return s;
+}
+
+function puzRenderScramble(words) {
+  var body = $("puzBody"); body.innerHTML = "";
+  var done = 0;
+  var status = document.createElement("p"); status.className = "sub";
+  words.forEach(function (w) {
+    var row = document.createElement("div"); row.className = "scr-row";
+    var sc = document.createElement("div"); sc.className = "scr-letters"; sc.textContent = puzScrambleWord(w); row.appendChild(sc);
+    var inp = document.createElement("input"); inp.type = "text"; inp.placeholder = i18n("puzzle_your_answer"); row.appendChild(inp);
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn"; btn.textContent = i18n("puzzle_check");
+    btn.addEventListener("click", function () {
+      if (inp.value.trim().toUpperCase() === w) {
+        inp.disabled = true; btn.disabled = true; btn.textContent = "\u2713";
+        row.classList.add("right"); done++;
+        status.textContent = done + " / " + words.length + " " + i18n("puzzle_found");
+        if (done === words.length) puzFinish(puzDayDate(puzOffset));
+      } else { inp.classList.add("wrong"); setTimeout(function () { inp.classList.remove("wrong"); }, 600); }
+    });
+    row.appendChild(btn);
+    body.appendChild(row);
+  });
+  body.appendChild(status);
+  status.textContent = "0 / " + words.length + " " + i18n("puzzle_found");
+  puzState = { kind: "scramble" };
+}
+
+function puzRenderMatch(set) {
+  var body = $("puzBody"); body.innerHTML = "";
+  var terms = puzShuffle(set.pairs.map(function (p, i) { return { i: i, t: lang === "es" ? p.term_es : p.term_en }; }));
+  var defs = puzShuffle(set.pairs.map(function (p, i) { return { i: i, d: lang === "es" ? p.def_es : p.def_en }; }));
+  var done = 0, selTerm = null, selDef = null;
+  var wrap = document.createElement("div"); wrap.className = "match-cols";
+  var colT = document.createElement("div"), colD = document.createElement("div");
+  wrap.appendChild(colT); wrap.appendChild(colD); body.appendChild(wrap);
+  var termEls = {}, defEls = {};
+  function checkPair() {
+    if (selTerm === null || selDef === null) return;
+    if (selTerm === selDef) {
+      termEls[selTerm].classList.add("done"); defEls[selDef].classList.add("done");
+      termEls[selTerm].disabled = true; defEls[selDef].disabled = true;
+      done++;
+      if (done === set.pairs.length) puzFinish(puzDayDate(puzOffset));
+    } else {
+      termEls[selTerm].classList.remove("sel"); defEls[selDef].classList.remove("sel");
+    }
+    selTerm = null; selDef = null;
+  }
+  terms.forEach(function (o) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "match-item"; b.textContent = o.t;
+    b.addEventListener("click", function () { if (b.disabled) return; if (selTerm !== null) termEls[selTerm].classList.remove("sel"); selTerm = o.i; b.classList.add("sel"); checkPair(); });
+    colT.appendChild(b); termEls[o.i] = b;
+  });
+  defs.forEach(function (o) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "match-item"; b.textContent = o.d;
+    b.addEventListener("click", function () { if (b.disabled) return; if (selDef !== null) defEls[selDef].classList.remove("sel"); selDef = o.i; b.classList.add("sel"); checkPair(); });
+    colD.appendChild(b); defEls[o.i] = b;
+  });
+  puzState = { kind: "match" };
+}
+
+function renderPuzzle() {
+  var dateEl = $("puzDate"); if (!dateEl) return;
+  var d = puzDayDate(puzOffset);
+  var idx = puzDayIndex(d);
+  var type = idx % 4;
+  dateEl.textContent = d.toLocaleDateString(lang === "es" ? "es-ES" : "en-US", { month: "short", day: "numeric" });
+  $("puzDayLabel").textContent = i18n("puzzle_day_of_30") + " " + (idx + 1) + " " + i18n("puzzle_of_30");
+  $("puzPrev").disabled = puzOffset <= -29;
+  $("puzNext").disabled = puzOffset >= 0;
+  var typeEl = $("puzType"), hintEl = $("puzHint"), st = $("puzStatus");
+  st.textContent = puzIsSolved(d) ? "\u2713 " + i18n("puzzle_solved") : "";
+  var lg = lang === "es" ? "es" : "en";
+  if (type === 0) {
+    typeEl.textContent = i18n("puzzle_word_search");
+    hintEl.textContent = i18n("puzzle_tap_letters");
+    puzRenderSearch(PUZZLE_DATA.wordSearch[Math.floor(idx / 4)].words.map(function (w) { return w[lg]; }));
+  } else if (type === 1) {
+    typeEl.textContent = i18n("puzzle_trivia");
+    hintEl.textContent = "";
+    puzRenderTrivia(PUZZLE_DATA.trivia[Math.floor((idx - 1) / 4)]);
+  } else if (type === 2) {
+    typeEl.textContent = i18n("puzzle_scramble");
+    hintEl.textContent = i18n("puzzle_unscramble_hint");
+    puzRenderScramble(PUZZLE_DATA.scramble[Math.floor((idx - 2) / 4)].words.map(function (w) { return w[lg]; }));
+  } else {
+    typeEl.textContent = i18n("puzzle_match");
+    hintEl.textContent = i18n("puzzle_tap_pair");
+    puzRenderMatch(PUZZLE_DATA.match[Math.floor((idx - 3) / 4)]);
+  }
+}
+$("puzPrev").addEventListener("click", function () { if (puzOffset > -29) { puzOffset--; renderPuzzle(); } });
+$("puzNext").addEventListener("click", function () { if (puzOffset < 0) { puzOffset++; renderPuzzle(); } });
 
 /* ================= Init ================= */
 function renderAll() {

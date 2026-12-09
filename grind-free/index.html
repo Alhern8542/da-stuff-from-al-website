@@ -106,6 +106,7 @@
       .timer-card h3 { margin: 0 0 2px; }
       .timer-display { font-size: 56px; font-weight: 800; line-height: 1.1; margin: 6px 0 10px; font-variant-numeric: tabular-nums; }
       .timer-display .timer-unit { font-size: 20px; font-weight: 700; color: var(--muted); }
+      .timer-row { display: flex; gap: 8px; flex-wrap: wrap; }
       @media (prefers-color-scheme: dark) { nav.tabs button[aria-selected="true"] { color: #1d1208; } }
 
       section.panel { display: none; }
@@ -370,8 +371,13 @@
             <p class="sub" data-i18n="weigh_in_weigh_out_time_it_the_ratio_and">Weigh in, weigh out, time it. The ratio and a first verdict fill in as you type.</p>
             <div class="timer-card">
               <h3 data-i18n="shot_timer">Shot timer</h3>
+              <p class="sub" data-i18n="tap_start_pull_your_shot_tap_stop">Tap Start, pull your shot, tap Stop.</p>
               <div class="timer-display"><span>0.0</span><span class="timer-unit"> s</span></div>
-              <p class="sub" data-i18n="live_shot_timer_paid_teaser">Live shot timer is part of the paid version.</p>
+              <div class="timer-row">
+                <button class="btn" type="button" data-timer-teaser data-i18n="start">Start</button>
+                <button class="btn ghost" type="button" data-timer-teaser data-i18n="stop">Stop</button>
+                <button class="btn ghost" type="button" data-timer-teaser data-i18n="reset">Reset</button>
+              </div>
             </div>
             <form id="shotForm" novalidate>
               <div class="field">
@@ -440,6 +446,10 @@
               <div class="field">
                 <label class="f" for="fWhen" data-i18n="date_time">Date &amp; time</label>
                 <input type="datetime-local" id="fWhen" />
+              </div>
+              <div class="field">
+                <label class="f" for="fPhoto" data-i18n="photo">Photo</label>
+                <input type="file" id="fPhoto" accept="image/*" />
               </div>
               <button class="btn block" type="submit" data-i18n="save_this_shot">Save this shot</button>
             </form>
@@ -1947,6 +1957,30 @@ var STRINGS = {
   "en": "Live shot timer is part of the paid version.",
   "es": "El temporizador en vivo es parte de la versión de pago."
  },
+ "tap_start_pull_your_shot_tap_stop": {
+  "en": "Tap Start, pull your shot, tap Stop.",
+  "es": "Toca Iniciar, prepara tu tiro y toca Parar."
+ },
+ "start": {
+  "en": "Start",
+  "es": "Iniciar"
+ },
+ "stop": {
+  "en": "Stop",
+  "es": "Parar"
+ },
+ "reset": {
+  "en": "Reset",
+  "es": "Reiniciar"
+ },
+ "photo": {
+  "en": "Photo",
+  "es": "Foto"
+ },
+ "photos_paid_teaser": {
+  "en": "Photos are part of the paid version.",
+  "es": "Las fotos son parte de la versión de pago."
+ },
  "theme_light": {
   "en": "Light",
   "es": "Claro"
@@ -2204,6 +2238,13 @@ function goTab(name) {
 /* ================= Theme teaser (free version: paid only) ================= */
 document.querySelectorAll("[data-theme-btn]").forEach(function (b) {
   b.addEventListener("click", function () { toast(i18n("theme_paid_teaser")); });
+});
+document.querySelectorAll("[data-timer-teaser]").forEach(function (b) {
+  b.addEventListener("click", function () { toast(i18n("live_shot_timer_paid_teaser")); });
+});
+document.getElementById("fPhoto").addEventListener("click", function (e) {
+  e.preventDefault();
+  toast(i18n("photos_paid_teaser"));
 });
 
 /* ================= Shot form ================= */

@@ -331,6 +331,12 @@
       .theme-toggle button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
       @media (prefers-color-scheme: dark) { .theme-toggle button.active { color: #1d1208; } }
       @media (prefers-color-scheme: dark) { .lang-toggle button.active { color: #1d1208; } }
+
+      .upgrade-banner { background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 14px; padding: 16px 18px; margin: 14px 0 4px; text-align: center; box-shadow: var(--shadow); }
+      .upgrade-banner p { margin: 0 0 10px; font-size: 17px; }
+      .upgrade-banner .btn { text-decoration: none; }
+      .unlock-link { margin-top: 10px; }
+      .unlock-link .btn { text-decoration: none; }
     </style>
   </head>
   <body>
@@ -352,6 +358,11 @@
         <div class="hero-stats" id="heroStats"></div>
         <p class="save-note" id="saveNote" role="status"></p>
       </header>
+
+      <div class="upgrade-banner">
+        <p><strong data-i18n="upgrade_banner_title">You're using the free version.</strong> <span data-i18n="upgrade_banner_text">Unlock the live timer, history charts, photos, themes, and puzzles.</span></p>
+        <a class="btn" href="https://dastufffromal.com/grind/" data-i18n="unlock_all_features">Unlock all features</a>
+      </div>
 
       <nav data-i18n-aria="app_sections" class="tabs" role="tablist" aria-label="App sections">
         <button role="tab" aria-selected="true" data-tab="log" data-i18n="log_a_shot">Log a shot</button>
@@ -379,6 +390,7 @@
                 <button class="btn ghost" type="button" data-timer-teaser data-i18n="stop">Stop</button>
                 <button class="btn ghost" type="button" data-timer-teaser data-i18n="reset">Reset</button>
               </div>
+                <p class="unlock-link"><a class="btn ghost small" href="https://dastufffromal.com/grind/" data-i18n="unlock_timer">Unlock the live timer</a></p>
             </div>
             <form id="shotForm" novalidate>
               <div class="field">
@@ -487,6 +499,7 @@
         </div>
         <div class="card">
           <p data-i18n="history_trends_paid_teaser">History &amp; trends are part of the paid version.</p>
+          <p class="unlock-link"><a class="btn small" href="https://dastufffromal.com/grind/" data-i18n="unlock_history">Unlock History &amp; trends</a></p>
         </div>
         <div class="stat-tiles" id="statTiles"></div>
         <div class="grid two" style="margin-top:16px">
@@ -675,6 +688,7 @@
         </div>
         <div class="card">
           <p data-i18n="puzzles_paid_teaser">Daily puzzles are part of the paid version.</p>
+          <p class="unlock-link"><a class="btn small" href="https://dastufffromal.com/grind/" data-i18n="unlock_puzzles">Unlock puzzles</a></p>
         </div>
       </section>
 
@@ -2016,6 +2030,31 @@ var STRINGS = {
   "en": "Open Grind in Safari, tap Share → Add to Home Screen, then Add. Leave Open as Web App on.",
   "es": "Abre Grind en Safari, toca Compartir → Añadir a pantalla de inicio y luego Añadir. Deja activado Abrir como app web."
  }
+,
+  "unlock_all_features": {
+   "en": "Unlock all features",
+   "es": "Desbloquea todas las funciones"
+  },
+  "unlock_history": {
+   "en": "Unlock History & trends",
+   "es": "Desbloquea Historial y tendencias"
+  },
+  "unlock_puzzles": {
+   "en": "Unlock puzzles",
+   "es": "Desbloquea los juegos"
+  },
+  "unlock_timer": {
+   "en": "Unlock the live timer",
+   "es": "Desbloquea el temporizador en vivo"
+  },
+  "upgrade_banner_text": {
+   "en": "Unlock the live timer, history charts, photos, themes, and puzzles.",
+   "es": "Desbloquea el temporizador en vivo, los gráficos de historial, las fotos, los temas y los rompecabezas."
+  },
+  "upgrade_banner_title": {
+   "en": "You're using the free version.",
+   "es": "Estás usando la versión gratis."
+  },
 };
 function i18n(key) { var s = STRINGS[key]; if (!s) return key; var v = s[lang]; return v == null ? s.en : v; }
 /* Stored values stay in English (canonical); only the display is translated. */

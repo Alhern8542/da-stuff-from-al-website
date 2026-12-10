@@ -294,6 +294,12 @@
   .hero-head .hero-kicker::after{flex:0 0 120px}
   .hero-head .hero-logo{margin:22px auto 8px; max-width:640px}
   .hero-head .hero-slogan{margin:10px auto 0; text-align:center}
+
+  .lang-toggle{display:inline-flex; align-items:center; border:1px solid var(--line-strong); border-radius:999px; overflow:hidden; margin-left:8px; align-self:center}
+  .lang-toggle button{font-family:var(--sans); font-size:12px; font-weight:700; letter-spacing:.12em; padding:8px 11px; border:0; background:transparent; color:var(--cream-80); cursor:pointer}
+  .lang-toggle button[aria-pressed="true"]{background:var(--cream); color:var(--esp-900)}
+  .hero-note{font-size:13.5px; color:var(--cream-60); margin:10px 0 0; line-height:1.55; max-width:540px}
+  .grind-note{font-size:14px; color:var(--cream-60); margin:14px 0 0; line-height:1.55}
 </style>
 </head>
 <body>
@@ -311,6 +317,10 @@
       <a href="#shop">Mugs &amp; Posters</a>
       <a href="https://dastufffromal.gumroad.com/l/wxhlx" target="_blank" rel="noopener" lang="es">En español</a>
       <a class="cta" href="https://dastufffromal.gumroad.com/" target="_blank" rel="noopener">Shop</a>
+      <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
     </nav>
   </div>
 </header>
@@ -336,7 +346,9 @@
           <a class="btn btn-ghost" href="#collection">Browse the Collection</a>
         </div>
         <p class="hero-price">From <b>$6.99</b> — English or Español <b>$7.99</b> each, both <b>$11.99</b>.</p>
+        <p class="hero-note">The $6.99 option is the license key alone — the full bundle with printable PDFs is $7.99.</p>
         <a class="btn btn-solid hero-free-btn" href="/choose-grind/">Try Grind Free</a>
+        <p class="hero-note">Free includes the log, recipes, bean notes and more — live timer, history charts, photos, themes and puzzles are paid-only.</p>
         <div class="hero-meta" aria-label="Shop at a glance">
           <div><b>17</b><span>Pages in the bundle</span></div>
           <div><b>8</b><span>Classic recipes</span></div>
@@ -413,6 +425,7 @@
           <a class="btn btn-solid" href="/grind/">Buy or Unlock Grind</a>
           <a class="btn btn-ghost" href="/choose-grind/">Try Grind Free</a>
         </div>
+        <p class="grind-note">Free includes the log, recipes, bean notes and more — live timer, history charts, photos, themes and puzzles are paid-only.</p>
       </div>
     </div>
     <figure class="app-shot" style="margin:36px 0 0">
@@ -578,12 +591,12 @@
         <h3>The Menu Poster</h3>
         <p>The eight classic recipes, dose, yield, time and milk — an 18×24″ matte print for the coffee corner. Four kept designs.</p>
         <ul class="price-lines">
-          <li>Version 9 — 18×24″ matte <b>$24.99</b></li>
-          <li>Version 10 — 18×24″ matte <b>$24.99</b></li>
-          <li>Version 13 — 18×24″ matte <b>$24.99</b></li>
-          <li>Version 14 — 18×24″ matte <b>$24.99</b></li>
+          <li>Brown — no photos — 18×24″ matte <b>$24.99</b></li>
+          <li>Brown — with drink photos — 18×24″ matte <b>$24.99</b></li>
+          <li>Cream — no photos — 18×24″ matte <b>$24.99</b></li>
+          <li>Cream — with drink photos — 18×24″ matte <b>$24.99</b></li>
         </ul>
-        <a class="text-link" href="https://dastufffromal.printify.me/product/35447633" target="_blank" rel="noopener">See Version 9 on Printify →</a>
+        <a class="text-link" href="https://dastufffromal.printify.me/" target="_blank" rel="noopener">See the posters on Printify →</a>
       </div>
     </div>
   </section>
@@ -648,5 +661,48 @@
     showAll();
   }
 </script>
+
+<script>
+(function(){
+  var I18N = {"Collection": "Colección", "Recipes": "Recetas", "Mugs & Posters": "Tazas y pósteres", "Da-Stuff From Al · Espresso, Taken Seriously": "Da-Stuff From Al · Espresso, tomado en serio", "“How serious do you take your coffee?”": "“¿Qué tan en serio te tomas tu café?”", "Get The Grind App": "Consigue la app The Grind", "Browse the Collection": "Explora la colección", "Try Grind Free": "Prueba Grind gratis", "Pages in the bundle": "Páginas en el paquete", "Classic recipes": "Recetas clásicas", "Stores, one shop": "Tiendas, un solo negocio", "Plate Nº 1 — The Extraction": "Lámina N.º 1 — La extracción", "The Grind App": "La app The Grind", "The flagship. A complete home-barista system — it saves on your device, exports CSV, and backs up and restores your logs.": "El producto estrella. Un sistema completo para baristas en casa: guarda en tu dispositivo, exporta CSV y respalda y restaura tus registros.", "Da-Stuff From Al Presents": "Da-Stuff From Al presenta", "How serious do you take your coffee?": "¿Qué tan en serio te tomas tu café?", "17 pages + hosted app": "17 páginas + app alojada", "English Edition": "Edición en inglés", "The full 17-page bundle": "El paquete completo de 17 páginas", "Combo — Both Languages": "Combo — Ambos idiomas", "English + Español, one price": "English + Español, un solo precio", "Buy or Unlock Grind": "Compra o desbloquea Grind", "Inside The Grind App — your history, ratios and trends at a glance. Sample shots shown.": "Dentro de la app The Grind: tu historial, proporciones y tendencias de un vistazo. Se muestran extracciones de muestra.", "Three Plates": "Tres láminas", "The ritual, in order — the bean, the shot, the pour. Everything in the shop exists to serve these three moments.": "El ritual, en orden: el grano, la extracción, el vertido. Todo en la tienda existe para servir a estos tres momentos.", "Plate I": "Lámina I", "The Bean": "El grano", "Where it starts. Bean notes and the grinder log keep every bag's best setting on record.": "Donde todo empieza. Las notas sobre granos y el registro del molino mantienen guardada la mejor molienda de cada bolsa.", "See bean notes in the app →": "Ver notas sobre granos en la app →", "Plate II": "Lámina II", "The Shot": "La extracción", "Two even streams, honey-thick. The dial-in log in The Grind App is how you get them on purpose, not by luck.": "Dos caídas parejas, con la densidad de la miel. El registro de ajuste en la app The Grind es como las obtienes a propósito, no por suerte.", "See the dial-in log →": "Ver el registro de ajuste →", "Plate III": "Lámina III", "The Pour": "El vertido", "Rosetta in a black cup. The recipe pages spec the milk for macchiato, cortado, cappuccino and latte.": "Una roseta en una taza negra. Las páginas de recetas especifican la leche para Macchiato, Cortado, Cappuccino y Latte.", "See the 8 classic recipes →": "Ver las 8 recetas clásicas →", "The Collection": "La colección", "Every digital title, indexed. Filter by kind, then buy on Gumroad or Etsy — same products, your choice of checkout.": "Cada título digital, indexado. Filtra por tipo y compra en Gumroad o Etsy: mismos productos, la plataforma de pago que tú elijas.", "All": "Todos", "Logs & Apps": "Registros y apps", "Books & Puzzles": "Libros y rompecabezas", "Calendars": "Calendarios", "17-page printable bundle + hosted app": "Paquete imprimible de 17 páginas + app alojada", "Both languages in one bundle": "Ambos idiomas en un solo paquete", "Adult Hard-Puzzles Edition · 20-page PDF + Daily Puzzle App": "Edición de rompecabezas difíciles para adultos · PDF de 20 páginas + App de rompecabezas diario", "30 pages · cover + 29 pictures": "30 páginas · portada + 29 imágenes", "Color by number · 25 pages, art + tracker each month": "Colorea por números · 25 páginas, arte + seguimiento cada mes", "Color by number · 25 pages": "Colorea por números · 25 páginas", "Color by number · a little each day, complete by month's end": "Colorea por números · un poco cada día, complétalo al final del mes", "All three calendars — saves $2.98 vs. buying separately": "Los tres calendarios: ahorras $2.98 vs. comprarlos por separado", "The Eight Classics": "Las ocho clásicas", "The recipes at the heart of The Grind App — the same eight that hang on the coffee menu poster.": "Las recetas en el corazón de la app The Grind: las mismas ocho que cuelgan en el póster del menú de café.", "The reference shot. 25–30 seconds, 1:2.": "La extracción de referencia. 25–30 segundos, 1:2.", "Shorter and sweeter. 1:1.5, same grind window.": "Más corto y más dulce. 1:1.5, mismo rango de molienda.", "Longer and lighter. 1:3, let it run.": "Más largo y más ligero. 1:3, déjalo fluir.", "1:2 classic": "Clásico 1:2", "Espresso lengthened with hot water.": "Espresso alargado con agua caliente.", "marked shot": "shot manchado", "A shot marked with a spoon of foam.": "Un Espresso manchado con una cucharada de espuma.", "1:1 milk": "Leche 1:1", "Equal parts espresso and warm milk, small glass.": "Partes iguales de Espresso y leche tibia, vaso pequeño.", "thirds": "en tercios", "Espresso, steamed milk, foam — in thirds.": "Espresso, leche vaporizada, espuma: en tercios.", "milk-forward": "con más leche", "Silky steamed milk over a double shot.": "Sedosa leche vaporizada sobre un Espresso doble.", "The House Pour": "El vertido de la casa", "Equal parts espresso and hot water — stronger and more direct than the classic 1:2. It's the way it's poured here, and the first variation the log teaches you to record.": "Partes iguales de Espresso y agua caliente: más fuerte y más directo que el clásico 1:2. Es la forma en que se sirve aquí y la primera variación que el registro te enseña a anotar.", "Hot Water": "Agua caliente", "Printed to order through Printify. The Grind mark and the slogan, on the cup and on the wall.": "Impreso bajo pedido a través de Printify. La marca Grind y el lema, en la taza y en la pared.", "The Mugs": "Las tazas", "Ten styles in the Grind and slogan designs.": "Diez estilos con los diseños de Grind y el lema.", "Shop all mugs on Printify →": "Ver todas las tazas en Printify →", "The Menu Poster": "El póster del menú", "The eight classic recipes, dose, yield, time and milk — an 18×24″ matte print for the coffee corner. Four kept designs.": "Las ocho recetas clásicas, dosis, rendimiento, tiempo y leche: una impresión mate de 18×24″ para el rincón del café. Cuatro diseños disponibles.", "One shop, four doors — and the Page. Pick the checkout you already trust.": "Una tienda, cuatro puertas... y la página. Elige la plataforma de pago en la que ya confías.", "Digital originals →": "Originales digitales →", "Digital + printed →": "Digital + impreso →", "Mugs & posters →": "Tazas y pósteres →", "Designs on everything →": "Diseños en todo →", "Da-Stuff From Al Page →": "Página de Da-Stuff From Al →", "Self-taught home barista gear — dial-in logs, bean notes, recipes and puzzles, built for people who weigh their shots. How serious do you take your coffee?": "Herramientas para baristas autodidactas en casa: registros de ajuste, notas sobre granos, recetas y rompecabezas, creados para personas que pesan sus extracciones. ¿Qué tan en serio te tomas tu café?", "Guides, logs & apps for the home barista — a 17-page dial-in system, coffee books and puzzles, color-by-number calendars, and mugs and posters for the coffee corner. One shop, every storefront, no shortcuts.": "Guías, registros y apps para el barista en casa: un sistema de ajuste de 17 páginas, libros y rompecabezas de café, calendarios de colorea por números, y tazas y pósteres para el rincón del café. Una tienda, todos los escaparates, sin atajos.", "From": "Desde", "— English or Español": "— inglés o español", "each, both": "cada uno, ambos", "Shop": "Tienda", "Guides": "Guías", "Logs": "Registros", "Dial In": "Calibra", "Taste": "Prueba", "Adjust": "Ajusta", "Repeat": "Repite", "Guides, Logs & Apps": "Guías, registros y apps", "Dial-In Log": "Registro de ajuste", "Bean Notes · Recipes": "Notas de granos · Recetas", "Troubleshooting": "Solución de problemas", "Dial-in log — dose, yield, time, notes": "Registro de ajuste: dosis, rendimiento, tiempo, notas", "Bean notes for every bag you open": "Notas de granos para cada bolsa que abres", "Eight classic recipes, spec'd out": "Ocho recetas clásicas, con especificaciones", "Machine care card": "Tarjeta de cuidado de la máquina", "Flavor wheel for tasting notes": "Rueda de sabores para notas de cata", "Grinder log, setting by setting": "Registro del molino, molienda por molienda", "Wishlist for the next upgrade": "Lista de deseos para la próxima mejora", "Troubleshooting — sour, bitter, channeled": "Solución de problemas: ácido, amargo, canalizado", "Learning booklet to tie it together": "Folleto de aprendizaje para unir todo", "The Grind App — English": "The Grind App — Inglés", "Coffee Activity Book": "Libro de actividades de café", "Coffee Time — Color by Number": "Coffee Time — Colorea por números", "2027 Coffee Calendar": "Calendario de café 2027", "2027 Botanical Garden Calendar": "Calendario del jardín botánico 2027", "2027 Mandalas Calendar": "Calendario de mandalas 2027", "2027 Calendars Bundle": "Paquete de calendarios 2027", "Classic 11 oz": "Clásico 11 oz", "Classic 15 oz": "Clásico 15 oz", "Glass 10 oz": "Vaso 10 oz", "1 part": "1 parte", "The $6.99 option is the license key alone — the full bundle with printable PDFs is $7.99.": "La opción de $6.99 es solo la clave de licencia; el paquete completo con PDF imprimibles cuesta $7.99.", "Free includes the log, recipes, bean notes and more — live timer, history charts, photos, themes and puzzles are paid-only.": "Gratis incluye el registro, las recetas, las notas de granos y más. El temporizador en vivo, los gráficos de historial, las fotos, los temas y los rompecabezas son de pago.", "Brown — no photos — 18×24″ matte": "Marrón, sin fotos — mate de 18×24″", "Brown — with drink photos — 18×24″ matte": "Marrón, con fotos de bebidas — mate de 18×24″", "Cream — no photos — 18×24″ matte": "Crema, sin fotos — mate de 18×24″", "Cream — with drink photos — 18×24″ matte": "Crema, con fotos de bebidas — mate de 18×24″", "See the posters on Printify →": "Ver los pósteres en Printify →"};
+  var REV = {};
+  Object.keys(I18N).forEach(function(k){ REV[I18N[k]] = k; });
+  var KEY = 'dastuff-lang';
+  function swapText(lang){
+    var map = lang === 'es' ? I18N : REV;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(n){
+      var t = n.nodeValue;
+      var trim = t.trim();
+      if (!trim || n.parentNode.closest('script,style')) return;
+      if (Object.prototype.hasOwnProperty.call(map, trim)) {
+        var lead = t.slice(0, t.length - t.trimStart().length);
+        var trail = t.slice(t.trimEnd().length);
+        n.nodeValue = lead + map[trim] + trail;
+      }
+    });
+  }
+  function setLang(lang){
+    if (lang !== 'es') lang = 'en';
+    var cur = document.documentElement.getAttribute('data-lang') || 'en';
+    if (cur !== lang) swapText(lang);
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-toggle button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+    });
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+  document.querySelectorAll('.lang-toggle button').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
+  });
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved === 'es') setLang('es');
+})();
+</script>
+
 </body>
 </html>

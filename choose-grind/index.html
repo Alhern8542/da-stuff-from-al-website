@@ -292,15 +292,15 @@
   .choose .sec-head{max-width:720px; margin:0 auto}
   .choose .sec-head p{color:var(--cream-60); margin:14px auto 0; font-size:17px; line-height:1.6}
   .choice-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:960px; margin:clamp(30px,4vw,44px) auto 0}
-  .choice-card{border:1px solid var(--line-strong); background:var(--esp-900); padding:30px 28px 28px}
+  .choice-card{border:1px solid var(--line-strong); background:var(--esp-900); padding:30px 28px 28px; text-align:center}
   .choice-card.paid{border-color:var(--copper); box-shadow:0 24px 60px rgba(0,0,0,.5)}
   .choice-tag{font-size:12px; font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:var(--copper-soft)}
   .choice-card h3{font-family:var(--serif); font-size:32px; line-height:1.1; margin:10px 0 4px; color:var(--cream)}
   .choice-price{font-size:17px; color:var(--cream); margin:0 0 6px}
   .choice-price b{font-size:26px}
-  .choice-card ul{margin:18px 0 24px; padding:0; list-style:none; color:var(--cream-80); font-size:15.5px; line-height:1.55}
-  .choice-card ul li{padding:5px 0 5px 26px; position:relative}
-  .choice-card ul li::before{content:"\2713"; position:absolute; left:2px; color:var(--copper-soft); font-weight:700}
+  .choice-card ul{display:inline-block; text-align:center; margin:18px auto 24px; padding:0; list-style:none; color:var(--cream-80); font-size:15.5px; line-height:1.55}
+  .choice-card ul li{padding:5px 0; position:relative}
+  .choice-card ul li::before{content:"\2713"; position:static; margin-right:6px; color:var(--copper-soft); font-weight:700}
   .choice-card .btn{width:100%}
   .choice-note{margin:16px 0 0; font-size:14px; color:var(--cream-60); text-align:center}
   .choice-note a{color:var(--cream)}

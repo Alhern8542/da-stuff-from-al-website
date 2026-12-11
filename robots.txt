@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dastufffromal.com/sitemap.xml

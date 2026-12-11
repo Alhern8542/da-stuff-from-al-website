@@ -180,6 +180,7 @@
       .section-head { margin: 26px 0 12px; }
       .section-head h2 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 28px; margin: 0 0 4px; }
       .section-head p { color: var(--muted); margin: 0; }
+    #panel-puzzles .section-head { text-align: center; }
 
       label.f { display: block; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
       .field { margin-bottom: 14px; }
@@ -794,12 +795,12 @@
       <section class="panel" id="panel-puzzles" role="tabpanel">
         <div class="section-head">
           <h2 data-i18n="daily_puzzle">Daily puzzle</h2>
-          <p data-i18n="a_new_coffee_puzzle_every_day_four_ki">A new puzzle every day — seven kinds that take turns over 60 days. Play it with your coffee.</p>
+          <p data-i18n="a_new_coffee_puzzle_every_day_four_ki">A new puzzle every day. Play it with your coffee.</p>
         </div>
         <div class="card">
           <div class="puz-nav">
             <button type="button" class="btn" id="puzPrev">← <span data-i18n="yesterday">Yesterday</span></button>
-            <div class="puz-date"><strong id="puzDate"></strong><div class="sub" id="puzDayLabel"></div></div>
+            <div class="puz-date"><strong id="puzDate"></strong></div>
             <button type="button" class="btn" id="puzNext"><span data-i18n="tomorrow">Tomorrow</span> →</button>
           </div>
           <h3 id="puzType"></h3>
@@ -872,8 +873,8 @@ var STRINGS = {
   "es": "Una máquina limpia es la mejora más barata que existe. Los aceites viejos del café se ponen rancios y hacen que cada tiro sepa sucio."
  },
  "a_new_coffee_puzzle_every_day_four_ki": {
-  "en": "A new puzzle every day — seven kinds that take turns over 60 days. Play it with your coffee.",
-  "es": "Un rompecabezas nuevo cada día — siete tipos que se turnan durante 60 días. Juégalo con tu café."
+  "en": "A new puzzle every day. Play it with your coffee.",
+  "es": "Un rompecabezas nuevo cada día. Juégalo con tu café."
  },
  "across_all_beans": {
   "en": "</div><div class=\"n\">across all beans</div></div>",
@@ -1811,10 +1812,6 @@ var STRINGS = {
   "en": "Tap a cell to type. Tap it again to switch direction.",
   "es": "Toca una celda para escribir. Tócala otra vez para cambiar de dirección."
  },
- "puzzle_day_of_60": {
-  "en": "Day",
-  "es": "Día"
- },
  "puzzle_down": {
   "en": "Down",
   "es": "Verticales"
@@ -1846,10 +1843,6 @@ var STRINGS = {
  "puzzle_maze_show_path": {
   "en": "Show the solution path",
   "es": "Mostrar la solución"
- },
- "puzzle_of_60": {
-  "en": "of 60",
-  "es": "de 60"
  },
  "puzzle_score": {
   "en": "Score",
@@ -3855,7 +3848,6 @@ function renderPuzzle() {
   var type = idx % 7;
   var set = Math.floor(idx / 7);
   dateEl.textContent = d.toLocaleDateString(lang === "es" ? "es-ES" : "en-US", { month: "short", day: "numeric" });
-  $("puzDayLabel").textContent = i18n("puzzle_day_of_60") + " " + (idx + 1) + " " + i18n("puzzle_of_60");
   $("puzPrev").disabled = puzOffset <= -59;
   $("puzNext").disabled = puzOffset >= 0;
   var typeEl = $("puzType"), hintEl = $("puzHint"), st = $("puzStatus");

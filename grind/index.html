@@ -1,15 +1,6 @@
 <!doctype html>
 <html lang="en">
   <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-8FTKRGW8VV"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-8FTKRGW8VV');
-</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
@@ -2568,13 +2559,15 @@ function loadState() {
   }
 }
 function saveState() {
-  if (!storageOK) { updateSaveNote(false); return; }
+  if (!storageOK) { updateSaveNote(false); return false; }
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     updateSaveNote(true);
+    return true;
   } catch (err) {
     storageOK = false;
     updateSaveNote(false);
+    return false;
   }
 }
 function updateSaveNote(saved) {
@@ -2790,6 +2783,11 @@ $("shotForm").addEventListener("submit", function (e) {
     when: whenVal.toISOString()
   };
   state.shots.push(shot);
+  if (!saveState()) {
+    state.shots.pop();
+    toast(lang === "es" ? "No se guardó — el almacenamiento está lleno. Quita la foto o descarga un respaldo y vuelve a guardar." : "Not saved — storage is full. Remove the photo or download a backup, then save again.");
+    return;
+  }
   /* Keep the working setup, clear the per-shot fields */
   $("fYield").value = ""; $("fTime").value = ""; $("fNotes").value = ""; $("fChange").value = "";
   clearPhoto();
@@ -3285,6 +3283,10 @@ $("importFile").addEventListener("change", function () {
     try {
       var data = JSON.parse(reader.result);
       if (!data || !Array.isArray(data.shots) || !Array.isArray(data.beans)) throw new Error("shape");
+      var msg = (lang === "es"
+        ? "¿Reemplazar tus " + state.shots.length + " tiros y " + state.beans.length + " granos con los " + data.shots.length + " tiros y " + data.beans.length + " granos de este respaldo? Esto no se puede deshacer."
+        : "Replace your " + state.shots.length + " shots and " + state.beans.length + " beans with " + data.shots.length + " shots and " + data.beans.length + " beans from this backup? This cannot be undone.");
+      if (!window.confirm(msg)) return;
       state = { beans: data.beans || [], shots: data.shots || [], wishlist: data.wishlist || [], currentBeanId: data.currentBeanId || null };
       state.shots.concat(state.beans, state.wishlist).forEach(function (x) { if (x.id >= uid) uid = x.id + 1; });
       normalizeLoadedData();
@@ -3893,7 +3895,7 @@ function renderPuzzle() {
   var d = puzDayDate(puzOffset);
   var idx = puzDayIndex(d);
   var type = idx % 7;
-  var set = Math.floor(idx / 7);
+  var set = Math.floor(idx / 7); if (set > 7 && type === 6) set = set % 8;
   dateEl.textContent = d.toLocaleDateString(lang === "es" ? "es-ES" : "en-US", { month: "short", day: "numeric" });
   $("puzPrev").disabled = puzOffset <= -59;
   $("puzNext").disabled = puzOffset >= 0;
@@ -3954,10 +3956,9 @@ setLang(lang);
 /* License gate: the hosted paid app unlocks with a Gumroad license key.
    File copies (Etsy downloads) never show the gate: it only runs over http/https.
    Buyer keys are verified live with Gumroad (api.gumroad.com/v2/licenses/verify);
-   the owner key below unlocks without a check. */
+   */
 var GATE_KEY = "grind-unlocked-v1";
 var GATE_PRODUCTS = ["QroF1JiHIwHsCURs3PVZiQ==", "d2Hgcl1x9bmrPTR68j4Pbg==", "hL1Z-9WpCnXFE4FNKMHP9g==", "BZQfBhqa1ikyQPtwZz2V3Q=="];
-var GATE_OWNER_KEY = "GRIND-63B7-N9LF-KNSK";
 var GATE_VERIFY_URL = "https://api.gumroad.com/v2/licenses/verify";
 function gateIsHosted() { return window.location.protocol === "http:" || window.location.protocol === "https:"; }
 function gateStored() { try { var r = window.localStorage.getItem(GATE_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
@@ -3998,7 +3999,6 @@ function gateSubmit() {
   var btn = document.getElementById("gateUnlockBtn");
   var raw = input ? input.value.trim() : "";
   if (!raw) { gateError("enter_a_license_key_first"); return; }
-  if (gateNorm(raw) === gateNorm(GATE_OWNER_KEY)) { gateUnlock(raw, "owner"); return; }
   if (!gateLooksLikeKey(raw)) { gateError("this_key_doesn_t_look_like_a_gumroad_k"); return; }
   if (btn) { btn.disabled = true; btn.textContent = i18n("checking_your_key"); }
   gateTryProducts(raw.toUpperCase(), 0).then(function (r) {

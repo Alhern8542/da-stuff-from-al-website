@@ -4020,7 +4020,7 @@ function gateHide() {
   document.body.classList.remove("gated");
 }
 function gateUnlock(key, product) { gateSave(key, product); gateHide();
-  if (typeof toast === "function") setTimeout(function () { toast(lang === "es" ? "Ya desbloqueaste la app. Registra tu primer tiro — dosis, rendimiento, tiempo. El asesor te dice el siguiente paso." : "You're unlocked. Log your first shot — dose, yield, time. The advisor tells you the next move."); }, 400);
+  if (typeof toast === "function") setTimeout(function () { toast(lang === "es" ? "¡Ya estás dentro! Grind completo desbloqueado: cronometra tu próximo tiro y mira cómo crecen tus tendencias." : "You're in. Full Grind unlocked: time your next shot and watch your trends build."); }, 400);
 }
 function gateError(msgKey) { var e = document.getElementById("gateError"); if (e) e.textContent = i18n(msgKey); }
 function gateSubmit() {

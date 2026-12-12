@@ -375,7 +375,7 @@
         <p class="hero-price">App License Key: <b>$6.99</b> | Full PDF Bundle + Key: <b>$7.99</b> | Both Languages: <b>$11.99</b></p>
         <a class="btn btn-solid hero-free-btn" href="/choose-grind/">Try Grind Free</a>
         <p class="hero-note">Free includes the log, recipes, bean notes and more — live timer, history charts, photos, themes and puzzles are paid-only.</p>
-        <p class="hero-note counter-line" id="free-counter" hidden>Join <b class="counter-num">0</b> people who tried Grind free.</p>
+        <p class="hero-note counter-line" id="free-counter" hidden></p>
         
         <div class="hero-meta" aria-label="Shop at a glance">
           <div><b>17</b><span>Pages in the bundle</span></div>
@@ -779,8 +779,13 @@
       var n = d && typeof d.count === 'number' ? d.count : null;
       if (n === null || n < 0) return;
       if (n >= 1) {
-        var num = document.querySelector('#free-counter .counter-num');
-        if (num) num.textContent = n.toLocaleString('en-US');
+        var el = document.getElementById('free-counter');
+        if (el) {
+          var es = document.documentElement.getAttribute('data-lang') === 'es';
+          el.innerHTML = es
+            ? 'Únete a <b class="counter-num">' + n.toLocaleString('es') + '</b> ' + (n === 1 ? 'persona que probó' : 'personas que probaron') + ' Grind gratis.'
+            : 'Join <b class="counter-num">' + n.toLocaleString('en-US') + '</b> ' + (n === 1 ? 'person' : 'people') + ' who tried Grind free.';
+        }
         show('free-counter');
       }
       /* at 0 both lines stay hidden — the count shows only once someone has tried it */

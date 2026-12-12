@@ -430,7 +430,8 @@
       .cw-clue { padding:7px 10px; border-radius:8px; font-size:15px; cursor:pointer; text-align:left; width:100%; background:none; border:0; color:var(--ink); }
       .cw-clue.sel { background:var(--chip); }
       .cw-clue.done { text-decoration:line-through; opacity:.55; }
-    </style>
+    @media (max-width:640px){.timer-card{padding:10px}.timer-display{font-size:44px}.timer-card .sub{display:none}#panel-log .card>.sub{display:none}}
+</style>
   </head>
   <body>
     <div id="splash" role="presentation" aria-hidden="true"><div class="word">Grind<span class="dot">.</span></div></div>
@@ -2409,7 +2410,7 @@ document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
   });
 });
 /* ================= Shot timer ================= */
-var timerStartAt = 0, timerInt = null;
+var timerStartAt = 0, timerInt = null, timerWake = null;
 function timerFmt(ms) { return (ms / 1000).toFixed(1); }
 function timerTick() { $("timerDigits").textContent = timerFmt(Date.now() - timerStartAt); }
 $("timerStartBtn").addEventListener("click", function () {
@@ -2417,6 +2418,7 @@ $("timerStartBtn").addEventListener("click", function () {
   $("timerDigits").textContent = "0.0";
   if (timerInt) clearInterval(timerInt);
   timerInt = setInterval(timerTick, 100);
+  if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (w) { timerWake = w; }).catch(function () {});
   $("timerStartBtn").disabled = true;
   $("timerStopBtn").disabled = false;
   buzz(25);
@@ -2424,6 +2426,7 @@ $("timerStartBtn").addEventListener("click", function () {
 $("timerStopBtn").addEventListener("click", function () {
   if (!timerInt) return;
   clearInterval(timerInt); timerInt = null;
+  if (timerWake) { timerWake.release().catch(function () {}); timerWake = null; }
   var ms = Date.now() - timerStartAt;
   $("timerDigits").textContent = timerFmt(ms);
   $("fTime").value = Math.round(ms / 1000);
@@ -2434,8 +2437,10 @@ $("timerStopBtn").addEventListener("click", function () {
 });
 $("timerResetBtn").addEventListener("click", function () {
   if (timerInt) { clearInterval(timerInt); timerInt = null; }
+  if (timerWake) { timerWake.release().catch(function () {}); timerWake = null; }
   timerStartAt = 0;
   $("timerDigits").textContent = "0.0";
+  $("fTime").value = ""; liveVerdict();
   $("timerStartBtn").disabled = false;
   $("timerStopBtn").disabled = true;
 });
@@ -2674,13 +2679,13 @@ function assess(dose, yieldOut, time, taste) {
   var issues = [], good = [];
   var ratio = dose > 0 ? yieldOut / dose : 0;
   if (time > 0) {
-    if (time < 22) issues.push(i18n("ran_fast_at") + time + i18n("s_under_extraction_territory"));
-    else if (time > 33) issues.push(i18n("ran_slow_at") + time + i18n("s_over_extraction_territory"));
+    if (time < 25) issues.push(i18n("ran_fast_at") + time + i18n("s_under_extraction_territory"));
+    else if (time > 30) issues.push(i18n("ran_slow_at") + time + i18n("s_over_extraction_territory"));
     else good.push(i18n("time_is_in_the_25_30s_window_s_neighborh"));
   }
   if (ratio > 0) {
-    if (ratio < 1.6) issues.push(i18n("ratio_1") + ratio.toFixed(1) + i18n("is_tight_ristretto_range_can_taste_inten"));
-    else if (ratio > 2.4) issues.push(i18n("ratio_1") + ratio.toFixed(1) + i18n("is_long_risks_thin_bitter_cups"));
+    if (ratio < 1.8) issues.push(i18n("ratio_1") + ratio.toFixed(1) + i18n("is_tight_ristretto_range_can_taste_inten"));
+    else if (ratio > 2.2) issues.push(i18n("ratio_1") + ratio.toFixed(1) + i18n("is_long_risks_thin_bitter_cups"));
     else good.push(i18n("ratio_1") + ratio.toFixed(1) + i18n("sits_in_the_classic_range"));
   }
   if (taste === "sour") issues.push(i18n("tastes_sour_the_classic_under_extraction"));
@@ -2754,6 +2759,8 @@ $("fPhoto").addEventListener("change", function () {
       c.width = w; c.height = h;
       c.getContext("2d").drawImage(img, 0, 0, w, h);
       formPhoto = c.toDataURL("image/jpeg", 0.75);
+      if (formPhoto.length > 350000) formPhoto = c.toDataURL("image/jpeg", 0.5);
+      if (formPhoto.length > 350000) { formPhoto = ""; toast(lang === "es" ? "Esa foto es demasiado grande para guardarla aquí. Se omitió — tu tiro se guarda de todos modos." : "That photo is too large to save here. It was skipped — your shot still saves."); return; }
       $("photoPreviewImg").src = formPhoto;
       $("photoPreview").hidden = false;
     };
@@ -3992,7 +3999,9 @@ function gateHide() {
   if (g) g.hidden = true;
   document.body.classList.remove("gated");
 }
-function gateUnlock(key, product) { gateSave(key, product); gateHide(); }
+function gateUnlock(key, product) { gateSave(key, product); gateHide();
+  if (typeof toast === "function") setTimeout(function () { toast(lang === "es" ? "Ya desbloqueaste la app. Registra tu primer tiro — dosis, rendimiento, tiempo. El asesor te dice el siguiente paso." : "You're unlocked. Log your first shot — dose, yield, time. The advisor tells you the next move."); }, 400);
+}
 function gateError(msgKey) { var e = document.getElementById("gateError"); if (e) e.textContent = i18n(msgKey); }
 function gateSubmit() {
   var input = document.getElementById("gateKey");

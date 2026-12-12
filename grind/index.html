@@ -484,6 +484,7 @@
         <div class="grid two wide-left">
           <div class="card">
             <h2 data-i18n="log_a_shot">Log a shot</h2>
+            <div class="verdict" id="firstShotCard" hidden></div>
             <p class="sub" data-i18n="weigh_in_weigh_out_time_it_the_ratio_and">Weigh in, weigh out, time it. The ratio and a first verdict fill in as you type.</p>
             <div class="timer-card">
               <h3 data-i18n="shot_timer">Shot timer</h3>
@@ -512,7 +513,7 @@
                 </div>
                 <div class="field">
                   <label class="f" for="fTime" data-i18n="time_sec">Time (sec)</label>
-                  <input type="number" id="fTime" inputmode="decimal" step="1" min="0" placeholder="28" required />
+                  <input type="number" id="fTime" inputmode="decimal" step="0.1" min="0" placeholder="28" required />
                 </div>
               </div>
               <div class="live-readout">
@@ -2429,7 +2430,7 @@ $("timerStopBtn").addEventListener("click", function () {
   if (timerWake) { timerWake.release().catch(function () {}); timerWake = null; }
   var ms = Date.now() - timerStartAt;
   $("timerDigits").textContent = timerFmt(ms);
-  $("fTime").value = Math.round(ms / 1000);
+  $("fTime").value = (ms / 1000).toFixed(1); $("fTime").style.outline = "3px solid var(--accent, #b7791f)"; setTimeout(function () { $("fTime").style.outline = ""; }, 900);
   liveVerdict();
   $("timerStartBtn").disabled = false;
   $("timerStopBtn").disabled = true;
@@ -2696,18 +2697,18 @@ function assess(dose, yieldOut, time, taste) {
 function adviceFor(dose, yieldOut, time, taste) {
   var tips = [];
   var ratio = dose > 0 ? yieldOut / dose : 0;
-  var under = (taste === "sour") || time > 0 && time < 22;
-  var over = (taste === "bitter") || time > 0 && time > 33;
+  var under = (taste === "sour") || time > 0 && time < 25;
+  var over = (taste === "bitter") || time > 0 && time > 30;
   if (under && over) {
     tips.push(i18n("fast_and_bitter_or_slow_and_sour_togethe"));
   } else if (under) {
     tips.push(i18n("grind_one_step_finer_and_keep_dose_and_y"));
-    if (ratio > 0 && ratio < 1.9) tips.push(i18n("or_hold_the_grind_and_stretch_the_yield_"));
+    if (ratio > 0 && ratio < 1.8) tips.push(i18n("or_hold_the_grind_and_stretch_the_yield_"));
   } else if (over) {
     tips.push(i18n("grind_one_step_coarser_and_keep_everythi"));
-    if (ratio > 2.1) tips.push(i18n("or_hold_the_grind_and_cut_the_yield_towa"));
+    if (ratio > 2.2) tips.push(i18n("or_hold_the_grind_and_cut_the_yield_towa"));
   }
-  if (time >= 22 && time <= 33 && ratio >= 1.6 && ratio <= 2.4 && taste === "balanced") {
+  if (time >= 25 && time <= 30 && ratio >= 1.8 && ratio <= 2.2 && taste === "balanced") {
     tips.push(i18n("this_is_a_dialed_in_shot_write_down_the_"));
   }
   if (tips.length === 0) tips.push(i18n("change_one_variable_next_shot_grind_firs"));
@@ -2859,8 +2860,9 @@ function renderAdvisor() {
   box.innerHTML = html;
 }
 
+function filteredShots() { var f = $("beanFilter") ? $("beanFilter").value : ""; return f ? state.shots.filter(function (x) { return x.bean === f; }) : state.shots; }
 function renderStats() {
-  var shots = state.shots;
+  var shots = filteredShots();
   var box = $("statTiles");
   if (!shots.length) {
     box.innerHTML = "";
@@ -3059,7 +3061,7 @@ function renderShots() {
     });
   });
 }
-$("beanFilter").addEventListener("change", renderShots);
+$("beanFilter").addEventListener("change", renderAll);
 
 /* ================= Beans ================= */
 function daysOffRoast(bean) {
@@ -3077,7 +3079,11 @@ function freshInfo(bean) {
   if (d <= 35) return { cls: "warn", text: d + i18n("days_off_roast_past_peak_but_still_worka") };
   return { cls: "bad", text: d + i18n("days_off_roast_fading_still_fine_for_mil") };
 }
-function beanShotCount(name) { return state.shots.filter(function (s) { return s.bean === name; }).length; }
+function beanShotCount(name) {
+  var bean = state.beans.filter(function (b) { return b.label === name; })[0];
+  var names = [name, bean ? bean.name : ""].map(function (x) { return (x || "").trim().toLowerCase(); });
+  return state.shots.filter(function (s) { return names.indexOf((s.bean || "").trim().toLowerCase()) >= 0; }).length;
+}
 
 function renderBeans() {
   var list = $("beanList");
@@ -3945,11 +3951,25 @@ $("puzNext").addEventListener("click", function () { if (puzOffset < 0) { puzOff
 /* ================= Init ================= */
 function renderAll() {
   saveState();
+  var fsc = $("firstShotCard");
+  if (fsc) { fsc.hidden = state.shots.length > 0; fsc.textContent = lang === "es" ? "Tu primer tiro: inicia el temporizador, anota la dosis y el rendimiento, y toca Guardar. El asesor te dice el siguiente paso." : "Your first shot: start the timer, enter dose and yield, tap Save. The advisor tells you the next move."; }
   renderHero(); renderAdvisor(); renderStats(); renderProfile(); renderFilter(); renderShots(); renderBeans(); renderWish();
-  lineChart($("chartTime"), state.shots.map(function (s) { return s.time; }), { band: [25, 30], dec: 0, label: i18n("extraction_time_per_shot_in_seconds") });
-  lineChart($("chartRatio"), state.shots.map(function (s) { return ratioOf(s); }), { band: [1.8, 2.2], dec: 1, label: i18n("brew_ratio_per_shot") });
+  lineChart($("chartTime"), filteredShots().map(function (s) { return s.time; }), { band: [25, 30], dec: 0, label: i18n("extraction_time_per_shot_in_seconds") });
+  lineChart($("chartRatio"), filteredShots().map(function (s) { return ratioOf(s); }), { band: [1.8, 2.2], dec: 1, label: i18n("brew_ratio_per_shot") });
 }
 setWhenDefault();
+(function () {
+  var ids = ["fTemp", "fPre", "fNotes", "fChange", "fWhen", "fPhoto"];
+  var fields = ids.map(function (id) { var el = $(id); return el ? el.closest(".field") : null; }).filter(Boolean);
+  if (!fields.length) return;
+  var det = document.createElement("details");
+  var sum = document.createElement("summary");
+  sum.textContent = lang === "es" ? "Más detalles" : "More details";
+  sum.style.cssText = "cursor:pointer;font-weight:600;padding:10px 0";
+  det.appendChild(sum);
+  fields[0].parentNode.insertBefore(det, fields[0]);
+  fields.forEach(function (f) { det.appendChild(f); });
+})();
 setLang(lang);
 
 /* Splash screen: tap to skip, remove from the page after it fades */

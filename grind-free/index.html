@@ -2350,13 +2350,13 @@ function assess(dose, yieldOut, time, taste) {
   var issues = [], good = [];
   var ratio = dose > 0 ? yieldOut / dose : 0;
   if (time > 0) {
-    if (time < 22) issues.push(i18n("ran_fast_at") + time + i18n("s_under_extraction_territory"));
-    else if (time > 33) issues.push(i18n("ran_slow_at") + time + i18n("s_over_extraction_territory"));
+    if (time < 25) issues.push(i18n("ran_fast_at") + time + i18n("s_under_extraction_territory"));
+    else if (time > 30) issues.push(i18n("ran_slow_at") + time + i18n("s_over_extraction_territory"));
     else good.push(i18n("time_is_in_the_25_30s_window_s_neighborh"));
   }
   if (ratio > 0) {
-    if (ratio < 1.6) issues.push(i18n("ratio_1") + ratio.toFixed(1) + i18n("is_tight_ristretto_range_can_taste_inten"));
-    else if (ratio > 2.4) issues.push(i18n("ratio_1") + ratio.toFixed(1) + i18n("is_long_risks_thin_bitter_cups"));
+    if (ratio < 1.8) issues.push(i18n("ratio_1") + ratio.toFixed(1) + i18n("is_tight_ristretto_range_can_taste_inten"));
+    else if (ratio > 2.2) issues.push(i18n("ratio_1") + ratio.toFixed(1) + i18n("is_long_risks_thin_bitter_cups"));
     else good.push(i18n("ratio_1") + ratio.toFixed(1) + i18n("sits_in_the_classic_range"));
   }
   if (taste === "sour") issues.push(i18n("tastes_sour_the_classic_under_extraction"));
@@ -2367,8 +2367,8 @@ function assess(dose, yieldOut, time, taste) {
 function adviceFor(dose, yieldOut, time, taste) {
   var tips = [];
   var ratio = dose > 0 ? yieldOut / dose : 0;
-  var under = (taste === "sour") || time > 0 && time < 22;
-  var over = (taste === "bitter") || time > 0 && time > 33;
+  var under = (taste === "sour") || time > 0 && time < 25;
+  var over = (taste === "bitter") || time > 0 && time > 30;
   if (under && over) {
     tips.push(i18n("fast_and_bitter_or_slow_and_sour_togethe"));
   } else if (under) {
@@ -2688,7 +2688,11 @@ function freshInfo(bean) {
   if (d <= 35) return { cls: "warn", text: d + i18n("days_off_roast_past_peak_but_still_worka") };
   return { cls: "bad", text: d + i18n("days_off_roast_fading_still_fine_for_mil") };
 }
-function beanShotCount(name) { return state.shots.filter(function (s) { return s.bean === name; }).length; }
+function beanShotCount(name) {
+  var bean = state.beans.filter(function (b) { return b.label === name; })[0];
+  var names = [name, bean ? bean.name : ""].map(function (x) { return (x || "").trim().toLowerCase(); });
+  return state.shots.filter(function (s) { return names.indexOf((s.bean || "").trim().toLowerCase()) >= 0; }).length;
+}
 
 function renderBeans() {
   var list = $("beanList");
@@ -2901,6 +2905,9 @@ $("importFile").addEventListener("change", function () {
     try {
       var data = JSON.parse(reader.result);
       if (!data || !Array.isArray(data.shots) || !Array.isArray(data.beans)) throw new Error("shape");
+      if (!window.confirm(lang === "es"
+        ? "¿Reemplazar tus " + state.shots.length + " tiros y " + state.beans.length + " bolsas con " + data.shots.length + " tiros y " + data.beans.length + " bolsas de esta copia? No se puede deshacer."
+        : "Replace your " + state.shots.length + " shots and " + state.beans.length + " beans with " + data.shots.length + " shots and " + data.beans.length + " beans from this backup? This cannot be undone.")) return;
       state = { beans: data.beans || [], shots: data.shots || [], wishlist: data.wishlist || [], currentBeanId: data.currentBeanId || null };
       state.shots.concat(state.beans, state.wishlist).forEach(function (x) { if (x.id >= uid) uid = x.id + 1; });
       normalizeLoadedData();

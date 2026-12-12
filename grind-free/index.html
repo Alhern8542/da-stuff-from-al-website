@@ -524,10 +524,11 @@
           </div>
         </div>
         <div class="toolbar" style="margin:22px 0 12px">
-          <button class="btn ghost small" type="button" disabled data-i18n="download_csv">Download CSV</button>
-          <button class="btn ghost small" type="button" disabled data-i18n="download_backup">Download backup</button>
-          <button class="btn ghost small" type="button" disabled data-i18n="restore_backup">Restore backup</button>
-          <button class="btn danger small" type="button" disabled data-i18n="clear_all_data">Clear all data</button>
+          <button class="btn ghost small" id="btnCsv" type="button" data-i18n="download_csv">Download CSV</button>
+          <button class="btn ghost small" id="btnBackup" type="button" data-i18n="download_backup">Download backup</button>
+          <label class="btn ghost small" for="importFile" style="cursor:pointer" data-i18n="restore_backup">Restore backup</label>
+          <input type="file" id="importFile" accept="application/json" class="hidden" />
+          <button class="btn danger small" id="btnClear" type="button" data-i18n="clear_all_data">Clear all data</button>
         </div>
         <div class="grid" id="shotList"></div>
       </section>
@@ -2876,6 +2877,53 @@ function download(name, text, type) {
   document.body.appendChild(a); a.click();
   setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
 }
+$("btnCsv").addEventListener("click", function () {
+  if (!state.shots.length) { toast(i18n("no_shots_to_export_yet")); return; }
+  var rows = [[i18n("date"), i18n("bean_2"), i18n("dose_g"), i18n("yield_g"), i18n("ratio_3"), i18n("time_s"), i18n("grind_4"), "temp_c", i18n("pre_infusion_s"), i18n("taste"), i18n("rating_2"), i18n("flavors_2"), i18n("notes_2"), i18n("change_next")]];
+  state.shots.forEach(function (s) {
+    rows.push([s.when, s.bean, s.dose, s.yieldOut, ratioOf(s).toFixed(2), s.time, s.grind, s.temp || "", s.pre || 0, tasteLabel(s.taste), s.rating, (s.flavors || []).map(flavorLabel).join("; "), s.notes, s.change]);
+  });
+  var csv = rows.map(function (r) {
+    return r.map(function (c) { return '"' + String(c == null ? "" : c).replace(/"/g, '""') + '"'; }).join(",");
+  }).join("\n");
+  download(i18n("espresso_log_csv"), csv, "text/csv");
+  toast(i18n("csv_downloaded_open_it_in_any_spreadshee"));
+});
+$("btnBackup").addEventListener("click", function () {
+  download(i18n("espresso_log_backup_json"), JSON.stringify(state, null, 2), "application/json");
+  toast(i18n("backup_downloaded_restore_it_any_time_fr"));
+});
+$("importFile").addEventListener("change", function () {
+  var f = this.files && this.files[0];
+  if (!f) return;
+  var reader = new FileReader();
+  reader.onload = function () {
+    try {
+      var data = JSON.parse(reader.result);
+      if (!data || !Array.isArray(data.shots) || !Array.isArray(data.beans)) throw new Error("shape");
+      state = { beans: data.beans || [], shots: data.shots || [], wishlist: data.wishlist || [], currentBeanId: data.currentBeanId || null };
+      state.shots.concat(state.beans, state.wishlist).forEach(function (x) { if (x.id >= uid) uid = x.id + 1; });
+      normalizeLoadedData();
+      renderAll();
+      toast(i18n("backup_restored") + state.shots.length + i18n("shots") + state.beans.length + i18n("beans"));
+    } catch (err) {
+      toast(i18n("that_file_doesn_t_look_like_a_backup_fro"));
+    }
+  };
+  reader.readAsText(f);
+  this.value = "";
+});
+$("btnClear").addEventListener("click", function () {
+  var btn = this;
+  if (btn.classList.contains("armed")) {
+    state = { beans: [], shots: [], wishlist: [], currentBeanId: null };
+    btn.classList.remove("armed"); btn.textContent = i18n("clear_all_data");
+    renderAll(); toast(i18n("all_data_cleared"));
+  } else {
+    btn.classList.add("armed"); btn.textContent = i18n("tap_again_this_wipes_everything");
+    setTimeout(function () { btn.classList.remove("armed"); btn.textContent = i18n("clear_all_data"); }, 3500);
+  }
+});
 
 
 /* ================= Init ================= */
